@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "guicedee": "2.4.2",
+  "guicedee": "2.6.0",
   "jdk": 25,
   "baseline": "MicroProfile 7.1 component coverage; JWT 2.2 additionally matches GuicedEE API",
   "suites": [
@@ -12,7 +12,7 @@
       "runtime": "config",
       "engine": "testng",
       "category": "platform",
-      "runtimeGroup": "com.guicedee.microprofile"
+      "runtimeGroup": "guiced.net"
     },
     {
       "id": "health",
@@ -41,7 +41,7 @@
       "engine": "testng",
       "category": "platform",
       "classifier": "tests",
-      "runtimeGroup": "com.guicedee.microprofile"
+      "runtimeGroup": "guiced.net"
     },
     {
       "id": "openapi",
@@ -139,7 +139,7 @@
       "group": "org.eclipse.microprofile.telemetry",
       "artifact": "microprofile-telemetry-tracing-tck",
       "version": "2.1",
-      "runtime": "guiced-telemetry",
+      "runtime": "telemetry",
       "engine": "testng",
       "category": "platform"
     },
@@ -148,7 +148,7 @@
       "group": "org.eclipse.microprofile.telemetry",
       "artifact": "microprofile-telemetry-metrics-tck",
       "version": "2.1",
-      "runtime": "guiced-telemetry",
+      "runtime": "telemetry",
       "engine": "testng",
       "category": "platform"
     },
@@ -157,7 +157,7 @@
       "group": "org.eclipse.microprofile.telemetry",
       "artifact": "microprofile-telemetry-logs-tck",
       "version": "2.1",
-      "runtime": "guiced-telemetry",
+      "runtime": "telemetry",
       "engine": "testng",
       "category": "platform"
     },

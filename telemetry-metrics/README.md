@@ -1,7 +1,7 @@
 # telemetry-metrics
 
 Official artifact: `org.eclipse.microprofile.telemetry:microprofile-telemetry-metrics-tck:2.1`.
-GuicedEE runtime: `com.guicedee:guiced-telemetry:2.4.1`. Engine: testng.
+GuicedEE runtime: `guiced.net:telemetry:2.6.0`. Engine: testng.
 
 Selection: All inventoried concrete test classes, including nested and inherited tests.
 

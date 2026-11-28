@@ -4,7 +4,7 @@ Official TCK modules, a diagnostic GuicedEE deployment adapter, and a durable ba
 
 ## Coverage
 
-The reactor contains a shared harness and 26 suite modules. [matrix.json](matrix.json) pins every coordinate, version and engine. [reports/inventory.json](reports/inventory.json) records upstream JAR hashes, concrete test candidates and annotated methods. Factories and data providers determine actual invocation counts at runtime.
+The `guiced.net.tck` reactor contains a shared harness and 26 suite modules. [matrix.json](matrix.json) pins every coordinate, version and engine. [reports/inventory.json](reports/inventory.json) records upstream JAR hashes, concrete test candidates and annotated methods. Factories and data providers determine actual invocation counts at runtime.
 
 | Area | Modules |
 | --- | --- |

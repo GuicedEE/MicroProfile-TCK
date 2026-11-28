@@ -5,7 +5,6 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
-NS={'m':'http://maven.apache.org/POM/4.0.0'}
 REQUIRED={'config','health','fault-tolerance','jwt','openapi','rest-client','context-propagation','graphql',
           'reactive-messaging','reactive-streams','lra','metrics-api','metrics-rest','metrics-optional',
           'telemetry-tracing','telemetry-metrics','telemetry-logs','core-profile','cdi-lite','cdi-lang-model',
@@ -13,10 +12,15 @@ REQUIRED={'config','health','fault-tolerance','jwt','openapi','rest-client','con
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--inventory',default='reports/inventory.json');args=parser.parse_args()
-    suites=json.loads((ROOT/'matrix.json').read_text())['suites']
+    matrix=json.loads((ROOT/'matrix.json').read_text())
+    suites=matrix['suites']
     ids=[s['id'] for s in suites]
     assert len(ids)==len(set(ids)) and set(ids)==REQUIRED,'Suite matrix is incomplete or contains duplicates'
-    modules={e.text for e in ET.parse(ROOT/'pom.xml').findall('m:modules/m:module',NS)}
+    reactor=ET.parse(ROOT/'pom.xml')
+    group=reactor.findtext('{*}groupId')
+    assert group=='guiced.net.tck','Unexpected TCK reactor group'
+    assert reactor.findtext('{*}properties/{*}guicedee.version')==matrix['guicedee'],'Runtime version drift'
+    modules={e.text for e in reactor.findall('{*}subprojects/{*}subproject')}
     assert modules==REQUIRED|{'harness'},'Reactor and matrix differ'
     inventories={r['id']:r for r in json.loads((ROOT/args.inventory).read_text())}
     committed=json.loads((ROOT/'reports/inventory.json').read_text())
@@ -27,18 +31,23 @@ def main():
         assert 'error' not in inventory,(name,'inventory failed')
         assert 'testFailureIgnore' not in text,(name,'failure suppression')
         assert suite['engine']=='sigtest' or '<skipTests>true' not in text,(name,'tests disabled')
+        assert tree.findtext('{*}parent/{*}groupId')==group,(name,'TCK parent group drift')
+        dependencies=tree.findall('{*}dependencies/{*}dependency')
+        runtime=(suite.get('runtimeGroup','guiced.net'),suite['runtime'],'${guicedee.version}')
+        assert any(tuple(d.findtext('{*}'+tag) for tag in ('groupId','artifactId','version'))==runtime
+                   for d in dependencies),(name,'GuicedEE runtime coordinate drift')
         if suite.get('signature'):
             assert inventory['signatureClasses']>0
             continue
-        matches=[d for d in tree.findall('m:dependencies/m:dependency',NS)
-                 if d.findtext('m:groupId',namespaces=NS)==suite['group'] and d.findtext('m:artifactId',namespaces=NS)==suite['artifact']
-                 and d.findtext('m:classifier',default=None,namespaces=NS)==suite.get('classifier')]
-        assert matches and matches[0].findtext('m:version',namespaces=NS)==suite['version'],(name,'TCK coordinate drift')
+        matches=[d for d in dependencies
+                 if d.findtext('{*}groupId')==suite['group'] and d.findtext('{*}artifactId')==suite['artifact']
+                 and d.findtext('{*}classifier')==suite.get('classifier')]
+        assert matches and matches[0].findtext('{*}version')==suite['version'],(name,'TCK coordinate drift')
         if name=='cdi-lite':
             assert 'cdi-lite-tck-suite-10.0.1.xml' in text
         else:
             expected={suite['factory'].replace('.','/')+'.java'} if suite.get('factory') else {c['name'].replace('.','/')+'.java' for c in inventory['candidateClasses']}
-            selected={e.text for e in tree.findall('.//m:includes/m:include',NS)}
+            selected={e.text for e in tree.findall('.//{*}includes/{*}include')}
             assert expected and selected==expected,(name,'test selection differs from inventory')
         if suite.get('factory'):
             assert (ROOT/name/'src/test/java'/(suite['factory'].replace('.','/')+'.java')).exists()

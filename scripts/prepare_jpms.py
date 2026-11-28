@@ -12,9 +12,9 @@ def main():
     folder=ROOT/'target/jpms-cdi';folder.mkdir(parents=True,exist_ok=True)
     version=json.loads((ROOT/'matrix.json').read_text())['guicedee']
     pom=f'''<project xmlns="http://maven.apache.org/POM/4.0.0"><modelVersion>4.0.0</modelVersion>
-<groupId>com.guicedee.tck</groupId><artifactId>cdi-runtime-resolution</artifactId><version>1</version>
-<dependencies><dependency><groupId>com.guicedee</groupId><artifactId>inject</artifactId><version>{version}</version></dependency>
-<dependency><groupId>com.guicedee</groupId><artifactId>cdi</artifactId><version>{version}</version></dependency></dependencies></project>'''
+<groupId>guiced.net.tck</groupId><artifactId>cdi-runtime-resolution</artifactId><version>1</version>
+<dependencies><dependency><groupId>guiced.net</groupId><artifactId>inject</artifactId><version>{version}</version></dependency>
+<dependency><groupId>guiced.net</groupId><artifactId>cdi</artifactId><version>{version}</version></dependency></dependencies></project>'''
     (folder/'pom.xml').write_text(pom)
     with (folder/'resolve.log').open('w') as log:
         subprocess.run([shutil.which('mvn'),'-B','-ntp','-f',str(folder/'pom.xml'),

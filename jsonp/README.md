@@ -1,7 +1,7 @@
 # jsonp
 
 Official artifact: `jakarta.json:jakarta.json-tck-tests:2.1.1`.
-GuicedEE runtime: `com.guicedee:rest:2.4.1`. Engine: junit5.
+GuicedEE runtime: `guiced.net:rest:2.6.0`. Engine: junit5.
 
 Selection: All inventoried concrete test classes, including nested and inherited tests.
 

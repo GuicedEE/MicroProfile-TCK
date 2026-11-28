@@ -1,7 +1,7 @@
 # rest-client
 
 Official artifact: `org.eclipse.microprofile.rest.client:microprofile-rest-client-tck:4.0`.
-GuicedEE runtime: `com.guicedee:rest-client:2.4.1`. Engine: testng.
+GuicedEE runtime: `guiced.net:rest-client:2.6.0`. Engine: testng.
 
 Selection: All inventoried concrete test classes, including nested and inherited tests.
 
