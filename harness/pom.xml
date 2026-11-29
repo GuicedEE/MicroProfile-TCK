@@ -17,12 +17,12 @@
     <dependency>
       <groupId>guiced.net</groupId>
       <artifactId>inject</artifactId>
-      <version>${guicedee.version}</version>
+      <version>${guiced.version}</version>
     </dependency>
     <dependency>
       <groupId>guiced.net</groupId>
       <artifactId>cdi</artifactId>
-      <version>${guicedee.version}</version>
+      <version>${guiced.version}</version>
     </dependency>
     <dependency>
       <groupId>org.jboss.arquillian.container</groupId>

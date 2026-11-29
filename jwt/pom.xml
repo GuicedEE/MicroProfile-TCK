@@ -31,7 +31,7 @@
     <dependency>
       <groupId>guiced.net</groupId>
       <artifactId>jwt</artifactId>
-      <version>${guicedee.version}</version>
+      <version>${guiced.version}</version>
       <scope>test</scope>
     </dependency>
     <dependency>

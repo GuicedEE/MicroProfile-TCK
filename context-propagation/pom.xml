@@ -24,7 +24,7 @@
     <dependency>
       <groupId>guiced.net</groupId>
       <artifactId>vertx</artifactId>
-      <version>${guicedee.version}</version>
+      <version>${guiced.version}</version>
       <scope>test</scope>
     </dependency>
     <dependency>

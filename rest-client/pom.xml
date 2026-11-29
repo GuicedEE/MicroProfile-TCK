@@ -54,7 +54,7 @@
     <dependency>
       <groupId>guiced.net</groupId>
       <artifactId>rest-client</artifactId>
-      <version>${guicedee.version}</version>
+      <version>${guiced.version}</version>
       <scope>test</scope>
     </dependency>
     <dependency>

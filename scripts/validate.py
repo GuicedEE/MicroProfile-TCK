@@ -19,7 +19,7 @@ def main():
     reactor=ET.parse(ROOT/'pom.xml')
     group=reactor.findtext('{*}groupId')
     assert group=='guiced.net.tck','Unexpected TCK reactor group'
-    assert reactor.findtext('{*}properties/{*}guicedee.version')==matrix['guicedee'],'Runtime version drift'
+    assert reactor.findtext('{*}properties/{*}guiced.version')==matrix['guicedee'],'Runtime version drift'
     modules={e.text for e in reactor.findall('{*}subprojects/{*}subproject')}
     assert modules==REQUIRED|{'harness'},'Reactor and matrix differ'
     inventories={r['id']:r for r in json.loads((ROOT/args.inventory).read_text())}
@@ -33,7 +33,7 @@ def main():
         assert suite['engine']=='sigtest' or '<skipTests>true' not in text,(name,'tests disabled')
         assert tree.findtext('{*}parent/{*}groupId')==group,(name,'TCK parent group drift')
         dependencies=tree.findall('{*}dependencies/{*}dependency')
-        runtime=(suite.get('runtimeGroup','guiced.net'),suite['runtime'],'${guicedee.version}')
+        runtime=(suite.get('runtimeGroup','guiced.net'),suite['runtime'],'${guiced.version}')
         assert any(tuple(d.findtext('{*}'+tag) for tag in ('groupId','artifactId','version'))==runtime
                    for d in dependencies),(name,'Guiced runtime coordinate drift')
         if suite.get('signature'):
