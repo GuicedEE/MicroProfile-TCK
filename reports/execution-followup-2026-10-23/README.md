@@ -1,6 +1,6 @@
 # TCK execution follow-up: 23 October 2026
 
-This follow-up changes TCK execution only. No GuicedEE implementation fixes were made. The original 26-suite baseline is preserved unchanged.
+This follow-up changes TCK execution only. No Guiced implementation fixes were made. The original 26-suite baseline is preserved unchanged.
 
 ## Hosted baseline
 
@@ -23,7 +23,7 @@ Separate processes per class address the scheduler timeout gap. They do not prov
 ## Verification and CI
 
 - 13 Python regression checks pass, covering selection integrity, official group-selection protection, timeout cleanup, aggregation, duplicate reports and failure classification.
-- An integration run through run_tcks.py with class isolation completed the official JSON-P pluggability class: 18 reported tests passed. This is an execution check, not a GuicedEE compatibility claim.
+- An integration run through run_tcks.py with class isolation completed the official JSON-P pluggability class: 18 reported tests passed. This is an execution check, not a Guiced compatibility claim.
 - The 26-suite inventory/coordinate/engine validation passes.
 - GitHub Actions now selects class isolation for REST Client, retaining all other suites and failure behavior. The updated hosted workflow has not yet been validated by this local follow-up.
 

@@ -35,7 +35,7 @@ def main():
         dependencies=tree.findall('{*}dependencies/{*}dependency')
         runtime=(suite.get('runtimeGroup','guiced.net'),suite['runtime'],'${guicedee.version}')
         assert any(tuple(d.findtext('{*}'+tag) for tag in ('groupId','artifactId','version'))==runtime
-                   for d in dependencies),(name,'GuicedEE runtime coordinate drift')
+                   for d in dependencies),(name,'Guiced runtime coordinate drift')
         if suite.get('signature'):
             assert inventory['signatureClasses']>0
             continue

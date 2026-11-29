@@ -9,4 +9,4 @@
 - REST Client publisher timeout intervention is recorded in the baseline README and HARNESS-005.
 - Raw build output is retained in target/research/final-test-compile.log. CI configuration is supplied; hosted execution has not been validated by this local baseline.
 
-No GuicedEE implementation changes were made in this phase.
+No Guiced implementation changes were made in this phase.

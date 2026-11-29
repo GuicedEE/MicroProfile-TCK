@@ -18,6 +18,6 @@ public final class GuicedEEContexts implements Contexts<Context> {
     @Override public void setInactive(Context context) { throw unsupported("setInactive"); }
     @Override public void destroyContext(Context context) { throw unsupported("destroyContext"); }
     private static UnsupportedOperationException unsupported(String operation) {
-        return new UnsupportedOperationException("HARNESS-CDI-CONTEXT: no verified GuicedEE lifecycle hook for " + operation);
+        return new UnsupportedOperationException("HARNESS-CDI-CONTEXT: no verified Guiced lifecycle hook for " + operation);
     }
 }

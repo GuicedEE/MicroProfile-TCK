@@ -1,7 +1,7 @@
 # annotations-signature
 
 Official artifact: `jakarta.annotation:jakarta.annotation-api:3.0.0`.
-GuicedEE runtime: `guiced.net:cdi:2.7.0-SNAPSHOT`. Engine: sigtest.
+Guiced runtime: `guiced.net:cdi:2.7.0-SNAPSHOT`. Engine: sigtest.
 
 Selection: target/core-profile/core-profile-tck-10.0.1/artifacts/common-annotations-10.0.1-sigtest-jdk11.sig
 

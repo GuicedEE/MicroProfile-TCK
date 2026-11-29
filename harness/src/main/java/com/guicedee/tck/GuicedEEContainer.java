@@ -31,13 +31,13 @@ public final class GuicedEEContainer implements DeployableContainer<GuicedEEConf
     public void stop() throws LifecycleException {
         if (bootAttempted) {
             try { IGuiceContext.instance().destroy(); }
-            catch (RuntimeException failure) { throw new LifecycleException("GuicedEE shutdown failed", failure); }
+            catch (RuntimeException failure) { throw new LifecycleException("Guiced shutdown failed", failure); }
             finally { bootAttempted = false; }
         }
     }
     public ProtocolDescription getDefaultProtocol() { return new ProtocolDescription("Local"); }
     public ProtocolMetaData deploy(Archive<?> archive) throws DeploymentException {
-        if (used) throw new DeploymentException("HARNESS-ISOLATION: GuicedEE shutdown is terminal; multiple deployments require separate runtime processes");
+        if (used) throw new DeploymentException("HARNESS-ISOLATION: Guiced shutdown is terminal; multiple deployments require separate runtime processes");
         used = true;
         if (!archive.getName().endsWith(".war") && !archive.getName().endsWith(".jar"))
             throw new DeploymentException("HARNESS-ARCHIVE: unsupported archive type " + archive.getName());
@@ -68,15 +68,15 @@ public final class GuicedEEContainer implements DeployableContainer<GuicedEEConf
             context.getLoadingFinished().toCompletionStage().toCompletableFuture().get(30, TimeUnit.SECONDS);
             deployed = true;
             return new ProtocolMetaData().addContext(new HTTPContext(configuration.getHost(), configuration.getPort())
-                .add(new Servlet("GuicedEE", "/")));
+                .add(new Servlet("Guiced", "/")));
         } catch (Exception failure) {
-            throw new DeploymentException("GuicedEE deployment failed for " + archive.getName(), failure);
+            throw new DeploymentException("Guiced deployment failed for " + archive.getName(), failure);
         }
     }
     public void undeploy(Archive<?> archive) throws DeploymentException {
         deployed = false;
         try { stop(); }
-        catch (LifecycleException failure) { throw new DeploymentException("GuicedEE undeployment failed", failure); }
+        catch (LifecycleException failure) { throw new DeploymentException("Guiced undeployment failed", failure); }
         finally {
             if (originalLoader != null) Thread.currentThread().setContextClassLoader(originalLoader);
             if (deploymentLoader != null) try { deploymentLoader.close(); } catch (IOException ignored) { }

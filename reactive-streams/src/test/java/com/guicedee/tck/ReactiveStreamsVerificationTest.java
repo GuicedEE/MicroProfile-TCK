@@ -10,6 +10,6 @@ public final class ReactiveStreamsVerificationTest extends ReactiveStreamsTck<Re
     public ReactiveStreamsVerificationTest() { super(new TestEnvironment()); }
     protected ReactiveStreamsEngine createEngine() {
         return ServiceLoader.load(ReactiveStreamsEngine.class).findFirst()
-            .orElseThrow(() -> new IllegalStateException("No ReactiveStreamsEngine supplied by the GuicedEE runtime"));
+            .orElseThrow(() -> new IllegalStateException("No ReactiveStreamsEngine supplied by the Guiced runtime"));
     }
 }

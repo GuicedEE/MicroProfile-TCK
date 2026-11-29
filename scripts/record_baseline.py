@@ -48,7 +48,7 @@ def main():
     (out/'cases.jsonl').write_text(''.join(json.dumps(c)+'\n' for c in cases))
     for source in ['matrix.json','reports/inventory.json']:
         (out/Path(source).name).write_bytes((ROOT/source).read_bytes())
-    lines=['# Baseline: 23 October 2026','','GuicedEE 2.4.1; Java 25. No GuicedEE implementation fixes applied.','',
+    lines=['# Baseline: 23 October 2026','','Guiced 2.4.1; Java 25. No Guiced implementation fixes applied.','',
            'This is a composite diagnostic baseline. Each suite names its exact run; corrected harness runs replace earlier wiring failures. '
            'Raw test counts include lifecycle/configuration entries emitted by the upstream test engines. They are not a count of specification assertions.','',
            '| Suite | Status | Passed | Failed | Skipped |','| --- | --- | ---: | ---: | ---: |']

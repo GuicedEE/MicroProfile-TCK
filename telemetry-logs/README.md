@@ -1,7 +1,7 @@
 # telemetry-logs
 
 Official artifact: `org.eclipse.microprofile.telemetry:microprofile-telemetry-logs-tck:2.1`.
-GuicedEE runtime: `guiced.net:telemetry:2.7.0-SNAPSHOT`. Engine: testng.
+Guiced runtime: `guiced.net:telemetry:2.7.0-SNAPSHOT`. Engine: testng.
 
 Selection: All inventoried concrete test classes, including nested and inherited tests.
 

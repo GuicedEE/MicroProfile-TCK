@@ -137,7 +137,7 @@ def main():
                  if suite['id'] in args.isolate_suite else pool.submit(execute,suite,run,args.timeout,ports[suite['id']],jvm_args_file=args.jvm_args_file) for suite in suites]
         rows=[f.result() for f in futures]
     (run/'summary.json').write_text(json.dumps(rows,indent=2)+'\n')
-    lines=['# TCK baseline '+run_id,'','Diagnostic results only. No GuicedEE implementation fixes applied.','',
+    lines=['# TCK baseline '+run_id,'','Diagnostic results only. No Guiced implementation fixes applied.','',
            '| Suite | Status | Passed | Failed | Skipped |','| --- | --- | ---: | ---: | ---: |']
     for r in rows:lines.append(f"| {r['id']} | {r['status']} | {r['counts']['passed']} | {r['counts']['failed']} | {r['counts']['skipped']} |")
     lines+=['','A skipped or unexecuted test is not a pass. `PASSED_DIAGNOSTIC` is not certification.','',

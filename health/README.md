@@ -1,7 +1,7 @@
 # health
 
 Official artifact: `org.eclipse.microprofile.health:microprofile-health-tck:4.0.2`.
-GuicedEE runtime: `guiced.net:health:2.7.0-SNAPSHOT`. Engine: testng.
+Guiced runtime: `guiced.net:health:2.7.0-SNAPSHOT`. Engine: testng.
 
 Selection: All inventoried concrete test classes, including nested and inherited tests.
 

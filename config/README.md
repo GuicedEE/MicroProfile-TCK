@@ -1,7 +1,7 @@
 # config
 
 Official artifact: `org.eclipse.microprofile.config:microprofile-config-tck:3.1.2`.
-GuicedEE runtime: `guiced.net:config:2.7.0-SNAPSHOT`. Engine: testng.
+Guiced runtime: `guiced.net:config:2.7.0-SNAPSHOT`. Engine: testng.
 
 Selection: All inventoried concrete test classes, including nested and inherited tests.
 

@@ -1,7 +1,7 @@
 # jakarta-inject
 
 Official artifact: `jakarta.inject:jakarta.inject-tck:2.0.1`.
-GuicedEE runtime: `guiced.net:cdi:2.7.0-SNAPSHOT`. Engine: junit4.
+Guiced runtime: `guiced.net:cdi:2.7.0-SNAPSHOT`. Engine: junit4.
 
 Selection: com.guicedee.tck.InjectionVerificationTest
 

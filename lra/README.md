@@ -1,7 +1,7 @@
 # lra
 
 Official artifact: `org.eclipse.microprofile.lra:microprofile-lra-tck:2.0.2`.
-GuicedEE runtime: `guiced.net:rest:2.7.0-SNAPSHOT`. Engine: junit4.
+Guiced runtime: `guiced.net:rest:2.7.0-SNAPSHOT`. Engine: junit4.
 
 Selection: All inventoried concrete test classes, including nested and inherited tests.
 

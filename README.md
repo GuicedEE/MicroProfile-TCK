@@ -1,6 +1,6 @@
-# GuicedEE MicroProfile TCK
+# Guiced MicroProfile TCK
 
-Official TCK modules, a diagnostic GuicedEE deployment adapter, and a durable baseline of failures to investigate before changing GuicedEE functionality.
+Official TCK modules, a diagnostic Guiced deployment adapter, and a durable baseline of failures to investigate before changing Guiced functionality.
 
 ## Coverage
 
@@ -14,7 +14,7 @@ The `guiced.net.tck` reactor contains a shared harness and 26 suite modules. [ma
 | Legacy Metrics | API, REST, optional |
 | Jakarta Core prerequisites | Core integration, CDI Lite, CDI language model, REST, JSON-B, JSON-P, JSON-P pluggability, injection, annotations signatures |
 
-The platform reference is [MicroProfile 7.1](https://microprofile.io/releases/7-1/). JWT 2.2 follows GuicedEE's current API. This is a diagnostic matrix, not a claim that GuicedEE's Jakarta API versions align with Core Profile 10. The signature check makes that mismatch visible. Jakarta REST runs the full published test artifact, a superset of Core requirements. CDI Lite uses the official Core Profile selection, excluding upstream `cdi-full` and `se` groups.
+The platform reference is [MicroProfile 7.1](https://microprofile.io/releases/7-1/). JWT 2.2 follows Guiced's current API. This is a diagnostic matrix, not a claim that Guiced's Jakarta API versions align with Core Profile 10. The signature check makes that mismatch visible. Jakarta REST runs the full published test artifact, a superset of Core requirements. CDI Lite uses the official Core Profile selection, excluding upstream `cdi-full` and `se` groups.
 
 ## Run
 
@@ -71,17 +71,17 @@ The recorder refuses an incomplete suite set. Lifecycle failures, skipped method
 
 ## Harness boundaries
 
-The Arquillian adapter starts the real GuicedEE runtime, exports official deployment archives, enriches test objects through its injector, and exposes HTTP metadata. It does not add replacement CDI, REST Client, JSON-B or Reactive Streams implementations.
+The Arquillian adapter starts the real Guiced runtime, exports official deployment archives, enriches test objects through its injector, and exposes HTTP metadata. It does not add replacement CDI, REST Client, JSON-B or Reactive Streams implementations.
 
-This adapter remains diagnostic, not certification-ready. The deployment loader is parent-first; the default lane uses the classpath and the optional CDI lane resolves runtime modules through JPMS. The adapter does not yet isolate deployment classes from the entire TCK JAR, provide separate server JVMs for multiple deployments within a class, or implement web.xml semantics. CDI porting hooks are registered, but unsupported proxy/context operations fail explicitly. These are work-register items. A second deployment fails because GuicedEE shutdown is terminal. Isolation acceptance tests are required before passing assertions can support compatibility claims.
+This adapter remains diagnostic, not certification-ready. The deployment loader is parent-first; the default lane uses the classpath and the optional CDI lane resolves runtime modules through JPMS. The adapter does not yet isolate deployment classes from the entire TCK JAR, provide separate server JVMs for multiple deployments within a class, or implement web.xml semantics. CDI porting hooks are registered, but unsupported proxy/context operations fail explicitly. These are work-register items. A second deployment fails because Guiced shutdown is terminal. Isolation acceptance tests are required before passing assertions can support compatibility claims.
 
-Some upstream TCKs declare their APIs as provided dependencies. The harness supplies these test APIs, not implementations; their presence does not prove GuicedEE bundles them. The signature suite separately checks the annotations API version currently supplied by GuicedEE.
+Some upstream TCKs declare their APIs as provided dependencies. The harness supplies these test APIs, not implementations; their presence does not prove Guiced bundles them. The signature suite separately checks the annotations API version currently supplied by Guiced.
 
 `prepare_core.py` downloads the [official Core Profile distribution](https://download.eclipse.org/jakartaee/coreprofile/10.0/jakarta-core-profile-tck-10.0.1.zip), verifies its pinned SHA-256 and installs its support artifacts locally. Upstream binaries and tests are not rewritten or committed.
 
 ## Change policy
 
-During baseline establishment, edit this repository only. GuicedEE implementation repairs are a later phase. Do not suppress failures, introduce reference implementations to obtain green results, or treat missing reports as success. Distinguish harness defects, API-version mismatches and confirmed runtime failures.
+During baseline establishment, edit this repository only. Guiced implementation repairs are a later phase. Do not suppress failures, introduce reference implementations to obtain green results, or treat missing reports as success. Distinguish harness defects, API-version mismatches and confirmed runtime failures.
 
 ## DevSuite and license
 

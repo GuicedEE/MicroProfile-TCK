@@ -1,6 +1,6 @@
 # CDI Lite follow-up: 23 October 2026
 
-The official CDI Lite selection is now discoverable and attempted in separate class processes in both classpath and JPMS modes. No GuicedEE implementation functionality was changed. This remains diagnostic evidence, not a compatibility claim.
+The official CDI Lite selection is now discoverable and attempted in separate class processes in both classpath and JPMS modes. No Guiced implementation functionality was changed. This remains diagnostic evidence, not a compatibility claim.
 
 ## Selection and execution
 
@@ -20,7 +20,7 @@ The classpath run was interrupted after 143 completed classes. Those immutable c
 - Registered Beans, Contexts and EL porting adapters through the official configuration properties and enabled CDI Lite mode.
 - Delegated supported operations to actual runtime APIs; unverified proxy introspection and context lifecycle operations fail explicitly. No reference implementation or replacement provider was added.
 - Partitioned the official suite without changing its selected method set, avoiding terminal runtime reuse between test classes.
-- Resolved the unchanged GuicedEE runtime's actual JPMS graph while leaving Arquillian on the test classpath. This gets past the classpath-specific MissingScopeAnnotation startup failure.
+- Resolved the unchanged Guiced runtime's actual JPMS graph while leaving Arquillian on the test classpath. This gets past the classpath-specific MissingScopeAnnotation startup failure.
 - Replaced null CDI test-method parameters with typed lookup, qualifier recognition, resolution and contextual reference access through BeanContainer only.
 
 An early parameter probe used createAnnotatedType, which belongs to CDI Full. That run was stopped and marked SUPERSEDED; its results are not included here or treated as Lite runtime findings. The corrected adapter follows the [CDI 4.0 Lite/Full API boundary](https://jakarta.ee/specifications/cdi/4.0/jakarta-cdi-spec-4.0.html).

@@ -1,7 +1,7 @@
 # jwt
 
 Official artifact: `org.eclipse.microprofile.jwt:microprofile-jwt-auth-tck:2.2:tests`.
-GuicedEE runtime: `guiced.net:jwt:2.7.0-SNAPSHOT`. Engine: testng.
+Guiced runtime: `guiced.net:jwt:2.7.0-SNAPSHOT`. Engine: testng.
 
 Selection: All inventoried concrete test classes, including nested and inherited tests.
 

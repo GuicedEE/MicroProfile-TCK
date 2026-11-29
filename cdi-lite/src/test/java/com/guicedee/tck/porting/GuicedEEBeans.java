@@ -6,7 +6,7 @@ import org.jboss.cdi.tck.spi.Beans;
 /** Diagnostic porting only: never invent proxy semantics for the runtime under test. */
 public final class GuicedEEBeans implements Beans {
     @Override public boolean isProxy(Object instance) {
-        throw new UnsupportedOperationException("HARNESS-CDI-PROXY: no verified GuicedEE CDI client-proxy introspection hook");
+        throw new UnsupportedOperationException("HARNESS-CDI-PROXY: no verified Guiced CDI client-proxy introspection hook");
     }
 
     @Override public byte[] passivate(Object instance) throws IOException {

@@ -1,7 +1,7 @@
 # reactive-messaging
 
 Official artifact: `org.eclipse.microprofile.reactive.messaging:microprofile-reactive-messaging-tck:3.0.1`.
-GuicedEE runtime: `guiced.net:vertx:2.7.0-SNAPSHOT`. Engine: junit4.
+Guiced runtime: `guiced.net:vertx:2.7.0-SNAPSHOT`. Engine: junit4.
 
 Selection: All inventoried concrete test classes, including nested and inherited tests.
 

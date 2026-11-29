@@ -1,7 +1,7 @@
 # fault-tolerance
 
 Official artifact: `org.eclipse.microprofile.fault-tolerance:microprofile-fault-tolerance-tck:4.1.2`.
-GuicedEE runtime: `guiced.net:fault-tolerance:2.7.0-SNAPSHOT`. Engine: testng.
+Guiced runtime: `guiced.net:fault-tolerance:2.7.0-SNAPSHOT`. Engine: testng.
 
 Selection: All inventoried concrete test classes, including nested and inherited tests.
 

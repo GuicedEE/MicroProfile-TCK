@@ -1,6 +1,6 @@
 # Baseline: 23 October 2026
 
-GuicedEE 2.4.1; Java 25. No GuicedEE implementation fixes applied.
+Guiced 2.4.1; Java 25. No Guiced implementation fixes applied.
 
 This is a composite diagnostic baseline. Each suite names its exact run; corrected harness runs replace earlier wiring failures. Raw test counts include lifecycle/configuration entries emitted by the upstream test engines. They are not a count of specification assertions.
 
