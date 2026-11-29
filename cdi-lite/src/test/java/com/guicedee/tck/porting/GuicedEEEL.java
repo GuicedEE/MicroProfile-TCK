@@ -12,18 +12,32 @@ public final class GuicedEEEL implements EL {
     private ExpressionFactory factory(BeanManager manager) {
         return manager.wrapExpressionFactory(ExpressionFactory.newInstance());
     }
-    @Override public ELContext createELContext(BeanManager manager) {
+
+    @Override
+    public ELContext createELContext(BeanManager manager) {
         var context = new StandardELContext(factory(manager));
         context.addELResolver(manager.getELResolver());
         return context;
     }
-    @Override public <T> T evaluateValueExpression(BeanManager manager, String expression, Class<T> expectedType) {
+
+    @Override
+    public <T> T evaluateValueExpression(BeanManager manager, String expression, Class<T> expectedType) {
         var context = createELContext(manager);
-        return (T) factory(manager).createValueExpression(context, expression, expectedType).getValue(context);
+        return (T) factory(manager)
+                .createValueExpression(context, expression, expectedType)
+                .getValue(context);
     }
-    @Override public <T> T evaluateMethodExpression(BeanManager manager, String expression, Class<T> expectedType,
-                                                  Class<?>[] parameterTypes, Object[] parameters) {
+
+    @Override
+    public <T> T evaluateMethodExpression(
+            BeanManager manager,
+            String expression,
+            Class<T> expectedType,
+            Class<?>[] parameterTypes,
+            Object[] parameters) {
         var context = createELContext(manager);
-        return (T) factory(manager).createMethodExpression(context, expression, expectedType, parameterTypes).invoke(context, parameters);
+        return (T) factory(manager)
+                .createMethodExpression(context, expression, expectedType, parameterTypes)
+                .invoke(context, parameters);
     }
 }

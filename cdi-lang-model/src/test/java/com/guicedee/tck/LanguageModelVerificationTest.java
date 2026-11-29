@@ -14,14 +14,20 @@ public final class LanguageModelVerificationTest extends Arquillian {
     @Deployment
     public static WebArchive deployment() {
         return ShrinkWrap.create(WebArchive.class, "language-model.war")
-            .addClasses(LanguageModelVerificationTest.class, LangModelExtension.class)
-            .addPackages(true, LangModelVerifier.class.getPackage())
-            .addAsServiceProvider(BuildCompatibleExtension.class, LangModelExtension.class)
-            .addAsWebInfResource(new StringAsset("<beans xmlns=\"https://jakarta.ee/xml/ns/jakartaee\" bean-discovery-mode=\"all\" version=\"4.0\"/>"), "beans.xml");
+                .addClasses(LanguageModelVerificationTest.class, LangModelExtension.class)
+                .addPackages(true, LangModelVerifier.class.getPackage())
+                .addAsServiceProvider(BuildCompatibleExtension.class, LangModelExtension.class)
+                .addAsWebInfResource(
+                        new StringAsset(
+                                "<beans xmlns=\"https://jakarta.ee/xml/ns/jakartaee\" bean-discovery-mode=\"all\" version=\"4.0\"/>"),
+                        "beans.xml");
     }
+
     @Test
     public void officialLanguageModelVerifierWasInvoked() {
-        Assert.assertEquals(LangModelExtension.invocations, 1,
-            "The runtime must invoke the official verifier through its build-compatible extension lifecycle");
+        Assert.assertEquals(
+                LangModelExtension.invocations,
+                1,
+                "The runtime must invoke the official verifier through its build-compatible extension lifecycle");
     }
 }

@@ -7,6 +7,7 @@ import org.jboss.cdi.lang.model.tck.LangModelVerifier;
 
 public final class LangModelExtension implements BuildCompatibleExtension {
     static int invocations;
+
     @Enhancement(types = LangModelVerifier.class)
     public void verify(ClassInfo model) {
         LangModelVerifier.verify(model);

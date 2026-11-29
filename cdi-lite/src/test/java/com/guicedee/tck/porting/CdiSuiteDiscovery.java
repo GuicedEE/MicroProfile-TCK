@@ -19,17 +19,22 @@ public final class CdiSuiteDiscovery {
         var source = Path.of(args[0]);
         if (Files.isDirectory(source)) {
             try (var paths = Files.list(source)) {
-                for (var path : paths.filter(p -> p.toString().endsWith(".xml")).sorted().toList()) {
+                for (var path : paths.filter(p -> p.toString().endsWith(".xml"))
+                        .sorted()
+                        .toList()) {
                     suites.addAll(new Parser(path.toString()).parseToList());
                 }
             }
-        } else { suites.addAll(new Parser(args[0]).parseToList()); }
+        } else {
+            suites.addAll(new Parser(args[0]).parseToList());
+        }
         testng.setXmlSuites(suites);
         testng.setOutputDirectory(args[2]);
         testng.setUseDefaultListeners(false);
         testng.addListener((IMethodInterceptor) (methods, context) -> {
             for (var method : methods) {
-                selected.add(method.getMethod().getTestClass().getName() + "#" + method.getMethod().getMethodName());
+                selected.add(method.getMethod().getTestClass().getName() + "#"
+                        + method.getMethod().getMethodName());
             }
             return List.of();
         });

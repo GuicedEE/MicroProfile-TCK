@@ -21,7 +21,10 @@ public final class InjectionVerificationTest extends TestSuite {
             }
         });
         var context = IGuiceContext.instance();
-        context.getConfig().setServiceLoadWithClassPath(true).setClasspathScanning(true).setAnnotationScanning(true);
+        context.getConfig()
+                .setServiceLoadWithClassPath(true)
+                .setClasspathScanning(true)
+                .setAnnotationScanning(true);
         context.inject();
         return Tck.testsFor(IGuiceContext.get(Car.class), true, true);
     }
