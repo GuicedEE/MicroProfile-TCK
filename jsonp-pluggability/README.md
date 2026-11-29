@@ -1,7 +1,7 @@
 # jsonp-pluggability
 
 Official artifact: `jakarta.json:jakarta.json-tck-tests-pluggability:2.1.1`.
-GuicedEE runtime: `guiced.net:rest:2.6.0`. Engine: junit5.
+GuicedEE runtime: `guiced.net:rest:2.7.0-SNAPSHOT`. Engine: junit5.
 
 Selection: All inventoried concrete test classes, including nested and inherited tests.
 

@@ -1,7 +1,7 @@
 # metrics-optional
 
 Official artifact: `org.eclipse.microprofile.metrics:microprofile-metrics-optional-tck:5.1.2`.
-GuicedEE runtime: `guiced.net:metrics:2.6.0`. Engine: junit4.
+GuicedEE runtime: `guiced.net:metrics:2.7.0-SNAPSHOT`. Engine: junit4.
 
 Selection: All inventoried concrete test classes, including nested and inherited tests.
 

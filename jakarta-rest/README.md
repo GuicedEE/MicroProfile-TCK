@@ -1,7 +1,7 @@
 # jakarta-rest
 
 Official artifact: `jakarta.ws.rs:jakarta-restful-ws-tck:3.1.5`.
-GuicedEE runtime: `guiced.net:rest:2.6.0`. Engine: junit5.
+GuicedEE runtime: `guiced.net:rest:2.7.0-SNAPSHOT`. Engine: junit5.
 
 Selection: All inventoried concrete test classes, including nested and inherited tests.
 

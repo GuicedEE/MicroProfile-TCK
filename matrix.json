@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "guicedee": "2.6.0",
+  "guicedee": "2.7.0-SNAPSHOT",
   "jdk": 25,
   "baseline": "MicroProfile 7.1 component coverage; JWT 2.2 additionally matches GuicedEE API",
   "suites": [
