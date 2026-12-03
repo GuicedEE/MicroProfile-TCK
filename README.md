@@ -18,7 +18,7 @@ The platform reference is [MicroProfile 7.1](https://microprofile.io/releases/7-
 
 ## Run
 
-Use JDK 25 and Python 3.11+. CI uses Temurin 25. The repository wrapper downloads Maven 4.0.0-rc-7 and verifies the distribution SHA-256. The Python runners use the same wrapper. From the repository root, run the following commands (use `mvnw.cmd` on Windows).
+Use JDK 25 and Python 3.11+. CI uses Temurin 25. The repository wrapper downloads Maven 4.0.0-rc-7 and verifies the distribution SHA-256. The Python runners use the same wrapper. Maven loads the public Guiced release and snapshot repositories from the [project settings](.mvn/settings.xml). From the repository root, run the following commands (use `mvnw.cmd` on Windows).
 
 ```sh
 java -version

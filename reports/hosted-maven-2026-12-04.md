@@ -23,3 +23,12 @@ Harness installation stopped during dependency resolution. Maven reported the fo
 | `guiced.net:cdi:jar:2.7.0-SNAPSHOT` | `prefixes: Path guiced/net/cdi/2.7.0-SNAPSHOT/cdi-2.7.0-SNAPSHOT.jar NOT allowed from central` |
 
 The workflow ended with a build failure. It skipped both suite execution steps. TCK suites executed: 0.
+
+## Follow-up with the Guiced Maven repository
+
+The TCK now includes DevelopmentSuite's public Maven project settings. With empty user settings and a fresh local repository, the harness installed and all three harness tests passed. Maven resolved these candidate JARs from [Guiced snapshots](https://maven.guiced.net/snapshots/).
+
+| Artifact | Resolved version | JAR SHA-256 |
+| --- | --- | --- |
+| `guiced.net:inject` | `2.7.0-20261129.185613-4` | `9aa85c2ecdee9e0c96ccd531e557348b5775c8d627179e2c63a0a8b87fcd8477` |
+| `guiced.net:cdi` | `2.7.0-20261129.185613-3` | `3a0a93ea53b02812b567dc046b8f23c4efb14ae9e3799821c8de32767c9cb0fa` |
