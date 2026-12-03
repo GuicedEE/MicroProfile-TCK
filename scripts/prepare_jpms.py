@@ -3,9 +3,8 @@ import hashlib
 import json
 import os
 from pathlib import Path
-import shutil
 import subprocess
-from run_tcks import ROOT
+from maven import MAVEN, ROOT
 
 
 def main():
@@ -17,7 +16,7 @@ def main():
 <dependency><groupId>guiced.net</groupId><artifactId>cdi</artifactId><version>{version}</version></dependency></dependencies></project>'''
     (folder/'pom.xml').write_text(pom)
     with (folder/'resolve.log').open('w') as log:
-        subprocess.run([shutil.which('mvn'),'-B','-ntp','-f',str(folder/'pom.xml'),
+        subprocess.run([MAVEN,'-B','-ntp','-f',str(folder/'pom.xml'),
                         'org.apache.maven.plugins:maven-dependency-plugin:3.11.0:build-classpath',
                         f'-Dmdep.outputFile={folder/"modulepath.txt"}'],cwd=ROOT,stdout=log,stderr=subprocess.STDOUT,check=True,timeout=300)
     paths=[Path(p) for p in (folder/'modulepath.txt').read_text().strip().split(os.pathsep)]

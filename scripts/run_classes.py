@@ -4,14 +4,14 @@ import concurrent.futures
 import datetime
 import hashlib
 import json
-import shutil
 import subprocess
 import time
 import os
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from run_tcks import ROOT, execute
+from maven import MAVEN, ROOT
+from run_tcks import execute
 
 
 def selections(suite, inventory):
@@ -88,7 +88,7 @@ def execute_classes(suite,run,timeout,port,jobs,jvm_args_file=None):
     inventory=next(r for r in json.loads((ROOT/'reports/inventory.json').read_text()) if r['id']==suite['id'])
     classes=selection_candidates(suite,inventory)
     folder=run/suite['id'];folder.mkdir();(folder/'classes').mkdir()
-    command=[shutil.which('mvn'),'-B','-ntp','-f',str(ROOT/suite['id']/'pom.xml'),
+    command=[MAVEN,'-B','-ntp','-f',str(ROOT/suite['id']/'pom.xml'),
              'dependency:build-classpath','test-compile',f'-Dmdep.outputFile={folder/"classpath.txt"}']
     try:
         with (folder/'prepare.log').open('w') as stream:
@@ -134,7 +134,7 @@ def main():
                   gitHead=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
                   gitStatus=subprocess.check_output(['git','status','--porcelain'],cwd=ROOT,text=True),
                   java=subprocess.run(['java','-version'],capture_output=True,text=True).stderr,
-                  maven=subprocess.run([shutil.which('mvn'),'-version'],capture_output=True,text=True).stdout,
+                  maven=subprocess.run([MAVEN,'-version'],capture_output=True,text=True).stdout,
                   matrixSha256=hashlib.sha256((ROOT/'matrix.json').read_bytes()).hexdigest(),
                   selectionCandidates=classes,classTimeoutSeconds=args.timeout)
     (run/'environment.json').write_text(json.dumps(metadata,indent=2)+'\n')

@@ -20,6 +20,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
+      - name: Record toolchain and validate the full reactor
+        run: |
+          java -version
+          ./mvnw -v
+          ./mvnw -B -ntp validate
       - name: Prepare official Core Profile artifacts
         run: python scripts/prepare_core.py
       - name: Verify upstream inventory
@@ -30,9 +35,9 @@ jobs:
       - name: Build harness and compile all test modules
         id: build
         run: |
-          mvn -B -ntp -pl harness -am install
-          mvn -B -ntp -fae test-compile
-          mvn -B -ntp -f cdi-lite/pom.xml test -Dtest=com.guicedee.tck.porting.PortingContractTest
+          ./mvnw -B -ntp -pl harness -am install
+          ./mvnw -B -ntp -fae test-compile
+          ./mvnw -B -ntp -f cdi-lite/pom.xml test -Dtest=com.guicedee.tck.porting.PortingContractTest
       - name: Run every suite and retain failures
         run: python scripts/run_tcks.py --jobs 2 --run-id ci --isolate-suite rest-client --isolate-suite cdi-lite
       - name: Run CDI Lite with the actual JPMS runtime graph
