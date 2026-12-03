@@ -2,6 +2,8 @@
 
 Official TCK modules, a diagnostic Guiced deployment adapter, and a durable baseline of failures to investigate before changing Guiced functionality.
 
+The [approved Guiced 2.7 target manifest](reports/scope-7.1/README.md) defines the MicroProfile 7.1 and Jakarta Core Profile 10 acceptance gates.
+
 ## Coverage
 
 The `guiced.net.tck` reactor contains a shared harness and 26 suite modules. [matrix.json](matrix.json) pins every coordinate, version and engine. [reports/inventory.json](reports/inventory.json) records upstream JAR hashes, concrete test candidates and annotated methods. Factories and data providers determine actual invocation counts at runtime.
