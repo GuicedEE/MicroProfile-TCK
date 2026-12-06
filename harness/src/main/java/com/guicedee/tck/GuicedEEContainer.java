@@ -1,13 +1,19 @@
 package com.guicedee.tck;
 
 import com.guicedee.client.IGuiceContext;
+import java.lang.module.ModuleFinder;
 import java.io.IOException;
+import java.net.InetAddress;
+import java.net.ServerSocket;
 import java.net.URL;
 import java.net.URLClassLoader;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.IdentityHashMap;
+import java.util.Set;
 import java.util.concurrent.TimeUnit;
 import org.jboss.arquillian.container.spi.client.container.*;
 import org.jboss.arquillian.container.spi.client.protocol.ProtocolDescription;
@@ -20,9 +26,11 @@ import org.jboss.shrinkwrap.descriptor.api.Descriptor;
 public final class GuicedEEContainer implements DeployableContainer<GuicedEEConfiguration> {
     private GuicedEEConfiguration configuration;
     private ClassLoader originalLoader;
-    private URLClassLoader deploymentLoader;
+    private URLClassLoader deploymentResources;
+    private Module deploymentModule;
     private boolean bootAttempted;
     private boolean used;
+    private final Map<Archive<?>, ArchiveRuntime> runtimes = new IdentityHashMap<>();
     static volatile boolean deployed;
 
     public Class<GuicedEEConfiguration> getConfigurationClass() {
@@ -35,7 +43,16 @@ public final class GuicedEEContainer implements DeployableContainer<GuicedEEConf
 
     public void start() {}
 
-    public void stop() throws LifecycleException {
+    public synchronized void stop() throws LifecycleException {
+        LifecycleException cleanup = null;
+        for (var runtime : runtimes.values()) {
+            try { runtime.close(); } catch (Exception e) {
+                if (cleanup == null) cleanup = new LifecycleException("Deployment shutdown failed", e);
+                else cleanup.addSuppressed(e);
+            }
+        }
+        runtimes.clear();
+        if (cleanup != null) throw cleanup;
         if (bootAttempted) {
             try {
                 IGuiceContext.instance().destroy();
@@ -45,16 +62,41 @@ public final class GuicedEEContainer implements DeployableContainer<GuicedEEConf
                 bootAttempted = false;
             }
         }
+        if (deploymentModule != null) {
+            IGuiceContext.scanModules.remove(deploymentModule);
+            IGuiceContext.registerModuleForScanning.remove(deploymentModule.getName());
+            deploymentModule = null;
+        }
     }
 
     public ProtocolDescription getDefaultProtocol() {
-        return new ProtocolDescription("Local");
+        return System.getProperty("tck.deployment.modules") == null
+                ? new ProtocolDescription("Local") : DeploymentProtocol.DESCRIPTION;
     }
 
-    public ProtocolMetaData deploy(Archive<?> archive) throws DeploymentException {
+    public synchronized ProtocolMetaData deploy(Archive<?> archive) throws DeploymentException {
+        if (System.getProperty("tck.deployment.modules") != null) {
+            if (!archive.getName().endsWith(".war") && !archive.getName().endsWith(".jar"))
+                throw new DeploymentException("Unsupported archive " + archive.getName());
+            if (runtimes.containsKey(archive)) throw new DeploymentException("Archive is already deployed");
+            try {
+                int port = configuration.getPort();
+                if (runtimes.values().stream().anyMatch(active -> active.port == configuration.getPort())) {
+                    try (var socket = new ServerSocket(0, 1, InetAddress.getByName(configuration.getHost()))) {
+                        port = socket.getLocalPort();
+                    }
+                }
+                var runtime = ArchiveRuntime.start(archive, configuration.getHost(), port);
+                runtimes.put(archive, runtime);
+                return new ProtocolMetaData().addContext(runtime).addContext(new HTTPContext(configuration.getHost(), port)
+                        .add(new Servlet("Guiced", "/")));
+            } catch (Exception failure) {
+                throw new DeploymentException("Guiced deployment failed for " + archive.getName(), failure);
+            }
+        }
         if (used)
             throw new DeploymentException(
-                    "HARNESS-ISOLATION: Guiced shutdown is terminal; multiple deployments require separate runtime processes");
+                    "HARNESS-ISOLATION: use the archive protocol for multiple deployments in this lane");
         used = true;
         if (!archive.getName().endsWith(".war") && !archive.getName().endsWith(".jar"))
             throw new DeploymentException("HARNESS-ARCHIVE: unsupported archive type " + archive.getName());
@@ -65,20 +107,18 @@ public final class GuicedEEContainer implements DeployableContainer<GuicedEEConf
             Path exported = archive.as(ExplodedExporter.class)
                     .exportExploded(directory.toFile())
                     .toPath();
-            List<URL> urls = new ArrayList<>();
-            urls.add(exported.toUri().toURL());
-            if (Files.isDirectory(exported.resolve("WEB-INF/classes")))
-                urls.add(exported.resolve("WEB-INF/classes").toUri().toURL());
-            if (Files.isDirectory(exported.resolve("WEB-INF/lib"))) {
-                try (var files = Files.list(exported.resolve("WEB-INF/lib"))) {
-                    for (Path jar : files.filter(p -> p.toString().endsWith(".jar"))
-                            .sorted()
-                            .toList()) urls.add(jar.toUri().toURL());
-                }
-            }
+            var deployment = DeploymentModule.create(directory, exported, archive.getName().endsWith(".war"));
             originalLoader = Thread.currentThread().getContextClassLoader();
-            deploymentLoader = new URLClassLoader(urls.toArray(URL[]::new), originalLoader);
-            Thread.currentThread().setContextClassLoader(deploymentLoader);
+            List<URL> urls = new ArrayList<>();
+            for (Path resource : deployment.extraResources) urls.add(resource.toUri().toURL());
+            deploymentResources = new URLClassLoader(urls.toArray(URL[]::new), originalLoader);
+            String moduleName = deployment.name();
+            var resolved = ModuleLayer.boot().configuration().resolve(ModuleFinder.of(deployment.jar),
+                    ModuleFinder.of(), Set.of(moduleName));
+            var layer = ModuleLayer.boot().defineModulesWithOneLoader(resolved, deploymentResources);
+            deploymentModule = layer.findModule(moduleName).orElseThrow();
+            Thread.currentThread().setContextClassLoader(deploymentModule.getClassLoader());
+            IGuiceContext.registerModule(deploymentModule);
             System.setProperty("HTTP_HOST", configuration.getHost());
             System.setProperty("HTTP_PORT", Integer.toString(configuration.getPort()));
             System.setProperty("HTTPS_ENABLED", "false");
@@ -104,7 +144,14 @@ public final class GuicedEEContainer implements DeployableContainer<GuicedEEConf
         }
     }
 
-    public void undeploy(Archive<?> archive) throws DeploymentException {
+    public synchronized void undeploy(Archive<?> archive) throws DeploymentException {
+        if (System.getProperty("tck.deployment.modules") != null) {
+            var runtime = runtimes.remove(archive);
+            if (runtime != null) {
+                try { runtime.close(); } catch (Exception e) { throw new DeploymentException("Guiced undeployment failed", e); }
+            }
+            return;
+        }
         deployed = false;
         try {
             stop();
@@ -112,9 +159,9 @@ public final class GuicedEEContainer implements DeployableContainer<GuicedEEConf
             throw new DeploymentException("Guiced undeployment failed", failure);
         } finally {
             if (originalLoader != null) Thread.currentThread().setContextClassLoader(originalLoader);
-            if (deploymentLoader != null)
+            if (deploymentResources != null)
                 try {
-                    deploymentLoader.close();
+                    deploymentResources.close();
                 } catch (IOException ignored) {
                 }
         }

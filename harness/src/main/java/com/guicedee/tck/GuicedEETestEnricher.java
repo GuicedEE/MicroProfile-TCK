@@ -12,13 +12,17 @@ import jakarta.enterprise.inject.spi.*;
 import org.jboss.arquillian.test.spi.TestEnricher;
 
 public final class GuicedEETestEnricher implements TestEnricher {
+    private static boolean deploymentActive() {
+        return ArchiveWorker.active || GuicedEEContainer.deployed;
+    }
+
     public void enrich(Object testCase) {
-        if (GuicedEEContainer.deployed) IGuiceContext.get(Injector.class).injectMembers(testCase);
+        if (deploymentActive()) IGuiceContext.get(Injector.class).injectMembers(testCase);
     }
 
     public Object[] resolve(Method method) {
         var values = new Object[method.getParameterCount()];
-        if (!GuicedEEContainer.deployed || !Boolean.getBoolean("tck.cdi.parameters") || values.length == 0)
+        if (!deploymentActive() || !Boolean.getBoolean("tck.cdi.parameters") || values.length == 0)
             return values;
         var manager = CDI.current().getBeanManager();
         return resolveCdiParameters(method, manager);

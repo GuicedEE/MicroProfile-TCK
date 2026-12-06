@@ -52,6 +52,12 @@ class ReportingTests(unittest.TestCase):
         self.assertEqual('FAILED', result['status'])
         self.assertEqual('REPORT_PARSE', result['issues'][0]['kind'])
 
+    def test_inconsistent_report_totals_preserve_records_and_flag_the_report(self):
+        result = self.classify({'TEST-a.xml': '<testsuite tests="1"><testcase/><testcase/></testsuite>'})
+        self.assertEqual('FAILED', result['status'])
+        self.assertEqual(2, len(result['cases']))
+        self.assertEqual('REPORT_COUNT_MISMATCH', result['issues'][0]['kind'])
+
     def test_skipped_tests_are_incomplete(self):
         self.assertEqual('INCOMPLETE_SKIPS', self.classify({'TEST-a.xml': '<testsuite><testcase><skipped/></testcase></testsuite>'})['status'])
 

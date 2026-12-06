@@ -41,14 +41,23 @@ Use nonoverlapping port ranges for simultaneous runner processes. Individual sui
 
 Class mode derives selections from the inventory or official factory driver. For CDI Lite, the pinned TestNG engine discovers the selected methods from the unmodified official suite; generated per-class XML preserves its groups and listeners. A second discovery verifies exact method-set equality before execution. Other official XML selections and signature suites remain protected from class filtering. Compilation happens once before read-only Surefire invocations with separate reports and ports. Separate class processes do not solve archive isolation or multi-deployment semantics within a class.
 
-CDI Lite also has a separate JPMS lane, using unchanged runtime artifacts and their actual module declarations. Arquillian remains on the test classpath:
+The CDI Lite JPMS lane resolves Guiced CDI and runs each deployment in its own Guiced JVM using the official group-filtered selection.
 
 ```sh
 python scripts/prepare_jpms.py
 python scripts/run_tcks.py --suite cdi-lite --isolate-suite cdi-lite --run-id cdi-jpms --port-base 29080 --jvm-args-file target/jpms-cdi/jvm.args
 ```
 
-The porting adapters delegate serialization, context lookup and EL access where possible. Proxy introspection and context lifecycle operations without a verified runtime hook throw explicit errors. These are diagnostic adapters, not replacement CDI functionality. CDI method parameter resolution uses only the real BeanContainer's Lite APIs rather than supplying null arguments or requiring CDI Full metadata APIs.
+The Jakarta Inject lane loads the adapter from Guiced CDI. Guice reads the classpath containing the official TCK fixture so it can inject package-private members.
+
+```sh
+python scripts/prepare_jpms.py --suite jakarta-inject
+python scripts/run_tcks.py --suite jakarta-inject --run-id jakarta-inject-jpms --jvm-args-file target/jpms-jakarta-inject/jvm.args
+```
+
+Each archive-worker test invocation enters a Guiced call on its own Vert.x context before Arquillian enriches the test and exits after execution. The local protocol brackets its before/after events so field injection and the test method share a request. The CDI porting adapter can suspend, resume and destroy the request context during a test.
+
+The porting adapters delegate serialization, context lookup and EL access where possible. Proxy introspection delegates to Guiced CDI. Unsupported context lifecycle operations throw explicit errors. These are diagnostic adapters, not replacement CDI functionality. CDI method parameter resolution uses only the real BeanContainer's Lite APIs rather than supplying null arguments or requiring CDI Full metadata APIs.
 
 The Lite/Full API boundary follows the [CDI 4.0 programmatic container access specification](https://jakarta.ee/specifications/cdi/4.0/jakarta-cdi-spec-4.0.html). Unsupported Full-only metadata operations are not treated as Lite defects.
 
@@ -73,7 +82,9 @@ The recorder refuses an incomplete suite set. Lifecycle failures, skipped method
 
 The Arquillian adapter starts the real Guiced runtime, exports official deployment archives, enriches test objects through its injector, and exposes HTTP metadata. It does not add replacement CDI, REST Client, JSON-B or Reactive Streams implementations.
 
-This adapter remains diagnostic, not certification-ready. The deployment loader is parent-first; the default lane uses the classpath and the optional CDI lane resolves runtime modules through JPMS. The adapter does not yet isolate deployment classes from the entire TCK JAR, provide separate server JVMs for multiple deployments within a class, or implement web.xml semantics. CDI porting hooks are registered, but unsupported proxy/context operations fail explicitly. These are work-register items. A second deployment fails because Guiced shutdown is terminal. Isolation acceptance tests are required before passing assertions can support compatibility claims.
+In the prepared CDI Lite, Config and Health JPMS lanes, the archive protocol starts one Guiced JVM per deployed archive. Arquillian routes each in-container invocation to the runtime in that deployment's protocol metadata. Client tests use the deployment's own HTTP endpoint. The child places the deployment on the module path and includes its module name in Guiced discovery. A WAR contributes its classes and libraries to one deployment module. Arquillian test auxiliaries and explicit support libraries stay on the test classpath. Its working directory and runtime log are under the suite's `target/deployments/runtime-*/`.
+
+The classpath lanes use the embedded Local protocol and load the deployment in a child module layer. The CDI adapter supports explicit destruction of application and request targets, synchronous observers fired through the bean container, and producer disposers. It releases dependents at the end of each callback. Full web.xml semantics remain open. See the [work register](reports/WORK_REGISTER.md) for diagnostic coverage.
 
 Some upstream TCKs declare their APIs as provided dependencies. The harness supplies these test APIs, not implementations; their presence does not prove Guiced bundles them. The signature suite separately checks the annotations API version currently supplied by Guiced.
 

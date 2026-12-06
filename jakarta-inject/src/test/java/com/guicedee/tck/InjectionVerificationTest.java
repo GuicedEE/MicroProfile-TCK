@@ -20,6 +20,7 @@ public final class InjectionVerificationTest extends TestSuite {
                 requestStaticInjection(Convertible.class, SpareTire.class);
             }
         });
+        IGuiceContext.registerModule(com.guicedee.cdi.GuiceCDIModule.class);
         var context = IGuiceContext.instance();
         context.getConfig()
                 .setServiceLoadWithClassPath(true)

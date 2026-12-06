@@ -19,7 +19,12 @@ def parse_reports(reports):
         try: tree=ET.parse(xml)
         except ET.ParseError as error:
             issues.append(dict(kind='REPORT_PARSE',message=str(error),report=xml.name));continue
-        for test in tree.iter('testcase'):
+        tests = list(tree.iter('testcase'))
+        declared = tree.getroot().get('tests')
+        if declared is not None and declared != str(len(tests)):
+            issues.append(dict(kind='REPORT_COUNT_MISMATCH', report=xml.name,
+                               message=f'Surefire declares {declared} invocations and lists {len(tests)} testcase elements'))
+        for test in tests:
             failure=test.find('failure'); error=test.find('error'); skip=test.find('skipped')
             problem=failure if failure is not None else error
             status='failed' if problem is not None else 'skipped' if skip is not None else 'passed'
@@ -49,6 +54,9 @@ def execute(suite, run, timeout, port, test_class=None, suite_xml=None, jvm_args
         if suite_xml:
             command.remove(f'-Dtest={test_class}')
             command.append(f'-Dtck.cdi.suite={suite_xml}')
+    # Concurrent Maven processes must never clean another fork's launcher directory.
+    fork_id = hashlib.sha256(str(folder.resolve()).encode()).hexdigest()[:16]
+    command.append(f'-DtempDir=surefire-{fork_id}')
     if jvm_args_file: command.append(f'-Dtck.jvm.args=@"{Path(jvm_args_file).as_posix()}"')
     start=time.monotonic()
     with log.open('w',encoding='utf-8') as stream:
@@ -137,7 +145,7 @@ def main():
                  if suite['id'] in args.isolate_suite else pool.submit(execute,suite,run,args.timeout,ports[suite['id']],jvm_args_file=args.jvm_args_file) for suite in suites]
         rows=[f.result() for f in futures]
     (run/'summary.json').write_text(json.dumps(rows,indent=2)+'\n')
-    lines=['# TCK baseline '+run_id,'','Diagnostic results only. No Guiced implementation fixes applied.','',
+    lines=['# TCK run '+run_id,'','Diagnostic counts from Surefire testcase records.','',
            '| Suite | Status | Passed | Failed | Skipped |','| --- | --- | ---: | ---: | ---: |']
     for r in rows:lines.append(f"| {r['id']} | {r['status']} | {r['counts']['passed']} | {r['counts']['failed']} | {r['counts']['skipped']} |")
     lines+=['','A skipped or unexecuted test is not a pass. `PASSED_DIAGNOSTIC` is not certification.','',

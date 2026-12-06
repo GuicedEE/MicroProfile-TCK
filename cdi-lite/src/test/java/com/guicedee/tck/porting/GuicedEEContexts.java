@@ -1,7 +1,8 @@
 package com.guicedee.tck.porting;
 
 import jakarta.enterprise.context.Dependent;
-import jakarta.enterprise.context.RequestScoped;
+import com.guicedee.cdi.CdiRequestContext;
+import com.guicedee.client.IGuiceContext;
 import jakarta.enterprise.context.spi.Context;
 import jakarta.enterprise.inject.spi.CDI;
 import org.jboss.cdi.tck.spi.Contexts;
@@ -10,7 +11,7 @@ import org.jboss.cdi.tck.spi.Contexts;
 public final class GuicedEEContexts implements Contexts<Context> {
     @Override
     public Context getRequestContext() {
-        return CDI.current().getBeanManager().getContext(RequestScoped.class);
+        return IGuiceContext.get(CdiRequestContext.class);
     }
 
     @Override
@@ -20,17 +21,20 @@ public final class GuicedEEContexts implements Contexts<Context> {
 
     @Override
     public void setActive(Context context) {
-        throw unsupported("setActive");
+        if (context instanceof CdiRequestContext request) request.setActive(true);
+        else throw unsupported("setActive");
     }
 
     @Override
     public void setInactive(Context context) {
-        throw unsupported("setInactive");
+        if (context instanceof CdiRequestContext request) request.setActive(false);
+        else throw unsupported("setInactive");
     }
 
     @Override
     public void destroyContext(Context context) {
-        throw unsupported("destroyContext");
+        if (context instanceof CdiRequestContext request) request.destroyInstances();
+        else throw unsupported("destroyContext");
     }
 
     private static UnsupportedOperationException unsupported(String operation) {

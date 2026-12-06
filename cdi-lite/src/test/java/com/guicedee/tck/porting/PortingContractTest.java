@@ -32,11 +32,9 @@ public class PortingContractTest {
         new GuicedEEBeans().passivate(new Object());
     }
 
-    @Test(
-            expectedExceptions = UnsupportedOperationException.class,
-            expectedExceptionsMessageRegExp = "HARNESS-CDI-PROXY:.*")
-    public void proxyIntrospectionCannotPretendToPass() {
-        new GuicedEEBeans().isProxy(new Object());
+    @Test
+    public void ordinaryObjectsAreNotClientProxies() {
+        Assert.assertFalse(new GuicedEEBeans().isProxy(new Object()));
     }
 
     @Test
