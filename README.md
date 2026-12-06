@@ -2,6 +2,8 @@
 
 Official TCK modules, a diagnostic Guiced deployment adapter, and a durable baseline of failures to investigate before changing Guiced functionality.
 
+The [approved Guiced 2.7 target manifest](reports/scope-7.1/README.md) defines the MicroProfile 7.1 and Jakarta Core Profile 10 acceptance gates.
+
 ## Coverage
 
 The `guiced.net.tck` reactor contains a shared harness and 26 suite modules. [matrix.json](matrix.json) pins every coordinate, version and engine. [reports/inventory.json](reports/inventory.json) records upstream JAR hashes, concrete test candidates and annotated methods. Factories and data providers determine actual invocation counts at runtime.
@@ -18,14 +20,17 @@ The platform reference is [MicroProfile 7.1](https://microprofile.io/releases/7-
 
 ## Run
 
-Requires JDK 25, Maven and Python 3.11+. The initial baseline used Maven 4.0.0-rc-6 and Oracle JDK 25. Run from this repository:
+Use JDK 25 and Python 3.11+. CI uses Temurin 25. The repository wrapper downloads Maven 4.0.0-rc-7 and verifies the distribution SHA-256. The Python runners use the same wrapper. Maven loads the public Guiced release and snapshot repositories from the [project settings](.mvn/settings.xml). From the repository root, run the following commands (use `mvnw.cmd` on Windows).
 
 ```sh
+java -version
+./mvnw -v
+./mvnw -B -ntp validate
 python scripts/prepare_core.py
 python scripts/inventory.py
 python scripts/validate.py
-mvn -B -ntp -pl harness -am install
-mvn -B -ntp -fae test-compile
+./mvnw -B -ntp -pl harness -am install
+./mvnw -B -ntp -fae test-compile
 python scripts/run_tcks.py --jobs 2 --isolate-suite rest-client --isolate-suite cdi-lite
 ```
 
@@ -37,7 +42,7 @@ python scripts/run_tcks.py --suite jwt --port-base 19080 --run-id jwt-investigat
 python scripts/run_classes.py --suite rest-client --jobs 4 --timeout 240 --run-id rest-client-classes
 ```
 
-Use nonoverlapping port ranges for simultaneous runner processes. Individual suites can run with `mvn -f <suite>/pom.xml test` after installing the harness. A Maven `-Dtest=...` filter is an investigation tool, not a complete baseline.
+Use nonoverlapping port ranges for simultaneous runner processes. Individual suites can run with `./mvnw -f <suite>/pom.xml test` after installing the harness. A Maven `-Dtest=...` filter is an investigation tool, not a complete baseline.
 
 Class mode derives selections from the inventory or official factory driver. For CDI Lite, the pinned TestNG engine discovers the selected methods from the unmodified official suite; generated per-class XML preserves its groups and listeners. A second discovery verifies exact method-set equality before execution. Other official XML selections and signature suites remain protected from class filtering. Compilation happens once before read-only Surefire invocations with separate reports and ports. Separate class processes do not solve archive isolation or multi-deployment semantics within a class.
 

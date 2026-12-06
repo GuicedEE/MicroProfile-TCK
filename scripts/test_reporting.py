@@ -16,7 +16,6 @@ class ReportingTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             process=Mock(pid=12345,wait=Mock(side_effect=[subprocess.TimeoutExpired('mvn',1),0,0]))
             with patch.object(run_tcks,'ROOT',Path(directory)), \
-                    patch.object(run_tcks.shutil,'which',return_value='mvn'), \
                     patch.object(run_tcks.subprocess,'Popen',return_value=process), \
                     patch.object(run_tcks.subprocess,'run') as stop, \
                     patch.object(run_tcks.os,'killpg',create=True) as kill, contextlib.redirect_stdout(io.StringIO()):
@@ -38,7 +37,7 @@ class ReportingTests(unittest.TestCase):
                     (reports/name).write_text(contents)
                 return Mock(wait=Mock(return_value=code))
 
-            with patch.object(run_tcks, 'ROOT', run), patch.object(run_tcks.shutil, 'which', return_value='mvn'), \
+            with patch.object(run_tcks, 'ROOT', run), \
                     patch.object(run_tcks.subprocess, 'Popen', side_effect=start), contextlib.redirect_stdout(io.StringIO()):
                 result = run_tcks.execute({'id': 'example'}, run, 10, 18080)
             self.assertEqual(result, json.loads((run/'example'/'result.json').read_text()))

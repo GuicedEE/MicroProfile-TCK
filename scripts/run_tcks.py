@@ -5,13 +5,13 @@ import datetime
 import hashlib
 import json
 import os
-import shutil
 import subprocess
 import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-ROOT=Path(__file__).resolve().parents[1]
+from maven import MAVEN, ROOT
+
 
 def parse_reports(reports):
     cases=[];issues=[]
@@ -44,12 +44,12 @@ def parse_reports(reports):
 def execute(suite, run, timeout, port, test_class=None, suite_xml=None, jvm_args_file=None):
     name=suite['id']; folder=run/(test_class or name);folder.mkdir(parents=True)
     reports=folder/'surefire'; log=folder/'maven.log'
-    command=[shutil.which('mvn'),'-B','-ntp','-f',str(ROOT/name/'pom.xml'),'dependency:build-classpath','test',
+    command=[MAVEN,'-B','-ntp','-f',str(ROOT/name/'pom.xml'),'dependency:build-classpath','test',
              f'-Dmdep.outputFile={folder/"classpath.txt"}',
              f'-Dtck.reports.directory={reports}',f'-Dtck.http.port={port}']
     if test_class:
         # The caller compiles once before parallel class runs. Shared target output is read-only here.
-        command=[shutil.which('mvn'),'-B','-ntp','-f',str(ROOT/name/'pom.xml'),'surefire:test',
+        command=[MAVEN,'-B','-ntp','-f',str(ROOT/name/'pom.xml'),'surefire:test',
                  f'-Dtest={test_class}',f'-Dtck.reports.directory={reports}',f'-Dtck.http.port={port}']
         if suite_xml:
             command.remove(f'-Dtest={test_class}')
@@ -134,7 +134,7 @@ def main():
                   gitHead=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
                   gitStatus=subprocess.check_output(['git','status','--porcelain'],cwd=ROOT,text=True),
                   java=subprocess.run(['java','-version'],capture_output=True,text=True).stderr,
-                  maven=subprocess.run([shutil.which('mvn'),'-version'],capture_output=True,text=True).stdout,
+                  maven=subprocess.run([MAVEN,'-version'],capture_output=True,text=True).stdout,
                   matrixSha256=hashlib.sha256((ROOT/'matrix.json').read_bytes()).hexdigest(),
                   isolatedSuites=args.isolate_suite,classTimeoutSeconds=args.class_timeout,classJobs=args.class_jobs,
                   jvmArgumentsFile=str(args.jvm_args_file) if args.jvm_args_file else None,
