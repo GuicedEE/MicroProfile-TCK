@@ -1,0 +1,83 @@
+package com.guicedee.tck;
+
+import java.io.IOException;
+import java.lang.module.ModuleFinder;
+import java.nio.file.*;
+import java.util.*;
+import java.util.jar.*;
+
+/** Packages one Arquillian deployment as an automatic module, preserving WAR classpath order. */
+final class DeploymentModule {
+    final Path jar;
+    final List<Path> extraResources = new ArrayList<>();
+    private final Set<String> entries = new HashSet<>();
+    private final Map<String, List<String>> services = new LinkedHashMap<>();
+
+    private DeploymentModule(Path directory) {
+        jar = directory.resolve("guiced.tck.deployment.jar");
+    }
+
+    String name() {
+        return ModuleFinder.of(jar).findAll().iterator().next().descriptor().name();
+    }
+
+    static DeploymentModule create(Path directory, Path root, boolean war) throws IOException {
+        var deployment = new DeploymentModule(Files.createTempDirectory(directory, "module-"));
+        var sources = new ArrayList<Path>();
+        if (war) {
+            sources.add(Files.createDirectories(root.resolve("WEB-INF/classes")));
+            sources.addAll(ArchiveRuntime.libraries(root.resolve("WEB-INF/lib")));
+        } else {
+            sources.add(root);
+        }
+        Path manifestFile = root.resolve("META-INF/MANIFEST.MF");
+        Manifest manifest = new Manifest();
+        if (!war && Files.isRegularFile(manifestFile)) {
+            try (var stream = Files.newInputStream(manifestFile)) { manifest.read(stream); }
+        }
+        manifest.getMainAttributes().putIfAbsent(Attributes.Name.MANIFEST_VERSION, "1.0");
+        try (var output = new JarOutputStream(Files.newOutputStream(deployment.jar), manifest)) {
+            for (int i = 0; i < sources.size(); i++) {
+                Path source = sources.get(i);
+                Path overflow = directory.resolve("resources-" + i);
+                if (Files.isDirectory(source)) {
+                    deployment.copy(source, output, overflow, war);
+                } else {
+                    try (var zip = FileSystems.newFileSystem(source)) {
+                        deployment.copy(zip.getPath("/"), output, overflow, war);
+                    }
+                }
+                if (Files.exists(overflow)) deployment.extraResources.add(overflow);
+            }
+            for (var service : deployment.services.entrySet()) {
+                output.putNextEntry(new JarEntry(service.getKey()));
+                output.write(String.join("\n", service.getValue()).getBytes(java.nio.charset.StandardCharsets.UTF_8));
+                output.closeEntry();
+            }
+        }
+        return deployment;
+    }
+
+    private void copy(Path root, JarOutputStream output, Path overflow, boolean war) throws IOException {
+        try (var paths = Files.walk(root)) {
+            for (Path file : paths.filter(Files::isRegularFile).sorted().toList()) {
+                String name = root.relativize(file).toString().replace('\\', '/');
+                if (name.startsWith(DeploymentProtocol.LIBRARIES + "/") || name.equals("META-INF/MANIFEST.MF")) continue;
+                // WEB-INF/classes and WEB-INF/lib share one application namespace.
+                if (war && file.getFileName().toString().equals("module-info.class")) continue;
+                if (name.startsWith("META-INF/services/")) {
+                    services.computeIfAbsent(name, ignored -> new ArrayList<>()).addAll(Files.readAllLines(file));
+                } else if (entries.add(name)) {
+                    output.putNextEntry(new JarEntry(name));
+                    Files.copy(file, output);
+                    output.closeEntry();
+                } else if (!name.endsWith(".class")) {
+                    // ClassLoader.getResources must still enumerate each deployment resource.
+                    Path target = overflow.resolve(name);
+                    Files.createDirectories(target.getParent());
+                    Files.copy(file, target);
+                }
+            }
+        }
+    }
+}
