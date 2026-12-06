@@ -33,7 +33,8 @@
     <dependency>
       <groupId>org.testng</groupId>
       <artifactId>testng</artifactId>
-      <version>7.5.1</version>
+      <!-- Core Profile 10.0.1 CDI Lite engine pinned by reports/scope-7.1/README.md. -->
+      <version>7.4.0</version>
       <scope>test</scope>
     </dependency>
     <dependency>
