@@ -9,6 +9,30 @@ from maven import MAVEN, ROOT
 from prepare_core import INJECT_ARTIFACT_SHA256, prepare_inject_artifact
 
 
+COMPONENT_MODULES = {'config': 'com.guicedee.microprofile.config', 'health': 'com.guicedee.health'}
+
+
+def deployment_arguments(suite, roots, in_memory_telemetry=False):
+    if suite == 'jakarta-inject':
+        return ['--add-reads=com.google.guice=jakarta.inject.tck']
+    arguments = [f'-Dtck.deployment.modules={roots}']
+    properties = []
+    if suite == 'core-profile':
+        arguments.append('-Dtck.deployment.layered=true')
+    if in_memory_telemetry:
+        arguments.append('-DTELEMETRY_USE_IN_MEMORY=true')
+        properties.append('TELEMETRY_USE_IN_MEMORY')
+    if suite == 'cdi-lite':
+        arguments.append('-Dtck.deployment.support=com.guicedee.tck.porting.GuicedEEBeans')
+        properties.append('tck.cdi.parameters')
+    if suite == 'config':
+        arguments.append('-Dtck.deployment.support=org.hamcrest.Matcher')
+        properties.extend(['mp.config.profile', 'config_ordinal', 'mp.tck.prop.dummy', 'customer.hobby'])
+    if properties:
+        arguments.append('-Dtck.deployment.properties=' + ','.join(properties))
+    return arguments
+
+
 def add_inject_fixture(module_path, roots):
     fixture = prepare_inject_artifact()
     return module_path + os.pathsep + fixture.as_posix(), roots + ',jakarta.inject.tck', {
@@ -34,6 +58,8 @@ def prepare_runtime_manifest(suite, manifest, repository):
     roots = 'com.guicedee.cdi,com.guicedee.guicedinjection'
     if suite == 'core-profile':
         roots += ',com.guicedee.rest,jakarta.json,jakarta.json.bind'
+    if suite in COMPONENT_MODULES:
+        roots += ',' + COMPONENT_MODULES[suite]
     module_path = os.pathsep.join(paths)
     fixture = None
     if suite == 'jakarta-inject':
@@ -47,12 +73,7 @@ def prepare_runtime_manifest(suite, manifest, repository):
         dict(path=path, sha256=node['sha256']) for path, node in zip(paths, nodes, strict=True)
     ]), indent=2) + '\n', encoding='utf-8')
     args_file = folder / 'jvm.args'
-    suite_arguments = [
-        f'-Dtck.deployment.modules={roots}',
-        '-Dtck.deployment.layered=true',
-        '-DTELEMETRY_USE_IN_MEMORY=true',
-        '-Dtck.deployment.properties=TELEMETRY_USE_IN_MEMORY',
-    ] if suite == 'core-profile' else ['--add-reads=com.google.guice=jakarta.inject.tck']
+    suite_arguments = deployment_arguments(suite, roots, in_memory_telemetry=True)
     args_file.write_text('\n'.join([
         *suite_arguments,
         '--module-path', f'"{module_path}"', '--add-modules', roots,
@@ -68,8 +89,8 @@ def main():
     args = parser.parse_args()
     suite = args.suite
     if suite == 'core-profile' or args.runtime_manifest or args.runtime_repository:
-        if suite not in ('core-profile', 'jakarta-inject'):
-            parser.error('Runtime manifest inputs apply only to core-profile and jakarta-inject')
+        if suite not in ('core-profile', 'jakarta-inject', *COMPONENT_MODULES):
+            parser.error('Runtime manifest inputs apply only to core-profile, jakarta-inject, config and health')
         if not args.runtime_manifest or not args.runtime_repository:
             parser.error('Provide --runtime-manifest and --runtime-repository from the DevSuite replay')
         prepare_runtime_manifest(suite, args.runtime_manifest, args.runtime_repository.resolve(strict=True))
@@ -82,7 +103,7 @@ def main():
     roots = ['com.guicedee.cdi', 'com.guicedee.guicedinjection']
     if component != 'cdi':
         artifacts.append(component)
-        roots.append({'config': 'com.guicedee.microprofile.config', 'health': 'com.guicedee.health'}[component])
+        roots.append(COMPONENT_MODULES[component])
     dependencies = ''.join(f'<dependency><groupId>guiced.net</groupId><artifactId>{artifact}</artifactId>'
                            f'<version>{version}</version></dependency>' for artifact in artifacts)
     pom=f'''<project xmlns="http://maven.apache.org/POM/4.0.0"><modelVersion>4.0.0</modelVersion>
@@ -102,19 +123,9 @@ def main():
     with (folder/'module-resolution.log').open('w') as log:
         subprocess.run(['java','--module-path',modulepath,'--add-modules',roots,'--show-module-resolution','-version'],
                        stdout=log,stderr=subprocess.STDOUT,check=True,timeout=60)
-    deployment_args = ''
-    if suite == 'jakarta-inject':
-        deployment_args = '--add-reads=com.google.guice=jakarta.inject.tck\n'
-    if suite != 'jakarta-inject':
-        deployment_args = f'-Dtck.deployment.modules={roots}\n'
-    if suite == 'cdi-lite':
-        # The test and its discovered beans must share the archive's module and class loader.
-        deployment_args += ('-Dtck.deployment.support=com.guicedee.tck.porting.GuicedEEBeans\n'
-                            '-Dtck.deployment.properties=tck.cdi.parameters\n')
-    if component == 'config':
-        deployment_args += ('-Dtck.deployment.support=org.hamcrest.Matcher\n'
-                            '-Dtck.deployment.properties=mp.config.profile,config_ordinal,mp.tck.prop.dummy,customer.hobby\n')
-    (folder/'jvm.args').write_text(deployment_args+'--module-path\n"'+modulepath+'"\n--add-modules\n'+roots+'\n')
+    (folder/'jvm.args').write_text('\n'.join([
+        *deployment_arguments(suite, roots), '--module-path', f'"{modulepath}"', '--add-modules', roots,
+    ]) + '\n', encoding='utf-8')
     manifest=dict(roots=roots,guicedeeVersion=version,fixtureModule=fixture,artifacts=[dict(path=p.as_posix(),sha256=hashlib.sha256(p.read_bytes()).hexdigest()) for p in paths],
                   note='The manifest identifies the resolved runtime artifacts. Test libraries run on the classpath.')
     (folder/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
