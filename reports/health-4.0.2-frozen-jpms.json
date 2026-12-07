@@ -1,0 +1,297 @@
+{
+  "runId": "health-4.0.2-frozen-jpms",
+  "harnessCommit": "4d893c938493f1826d5c6a319f72f7f9131977dd",
+  "toolchain": {
+    "platform": "Linux x86-64 (Ubuntu WSL)",
+    "java": "OpenJDK 25.0.5.1",
+    "maven": "4.0.0-rc-7"
+  },
+  "upstream": {
+    "coordinate": "org.eclipse.microprofile.health:microprofile-health-tck:4.0.2",
+    "url": "https://repo.maven.apache.org/maven2/org/eclipse/microprofile/health/microprofile-health-tck/4.0.2/microprofile-health-tck-4.0.2.jar",
+    "sha256": "2f7e061e6980037307fa3b1d0ddb3b011933955af6251004ef6aaa4f905261ea"
+  },
+  "productModulePath": {
+    "jarCount": 101,
+    "roots": [
+      "com.guicedee.cdi",
+      "com.guicedee.guicedinjection",
+      "com.guicedee.health"
+    ],
+    "manifestSha256": "e1f33ae1222173ceb902585238bc0a6b0f69d15212c707679959ce19ecbf28b5",
+    "selectedArtifactHashes": {
+      "client-2.7.0-SNAPSHOT.jar": "f9ee54e1acf0ab53428630f7fe521e10fc032b95ea6f8c9bb8f78ca5688d7b14",
+      "guice-2.7.0-SNAPSHOT.jar": "20d2676ee08cc9b386718dc4d6bd82ad474df4f05a1f12dc03eda3ee19c67562",
+      "inject-2.7.0-SNAPSHOT.jar": "7c65a1b13efc1de645873301b9846744387f79fe7a19bd4f45459df25d7eb824",
+      "cdi-2.7.0-SNAPSHOT.jar": "8b7ccd55aa276282d5dae5a48c69a978c21aa0f14ab8e1028fc3ceef1a2fe2dc",
+      "config-2.7.0-SNAPSHOT.jar": "464e69a9edddc148be5b7e31044ea0dbddb7d5b41114509fb4cd4d8458088561",
+      "config-core-2.7.0-SNAPSHOT.jar": "0b03fe453fe3f94ece77d1606c01cc5db4a0f616230ea968bbfbb12ec6983f52",
+      "health-2.7.0-SNAPSHOT.jar": "d016557e47ee8642f5e7e0541ed987793661e7d218016a87d5d1c34d8bf9656a",
+      "health-core-2.7.0-SNAPSHOT.jar": "8843f6ed6e1bcdf1c27c7e88ec22b58e80552822a7186283091f4ee87309e5e3"
+    }
+  },
+  "counts": {
+    "passed": 28,
+    "failed": 0,
+    "skipped": 0
+  },
+  "selection": {
+    "classes": 20,
+    "expected": 28,
+    "reported": 28,
+    "missing": [],
+    "unexpected": []
+  },
+  "surefireXml": [
+    {
+      "file": "classes/org.eclipse.microprofile.health.tck.CDIProducedProceduresTest/surefire/TEST-org.eclipse.microprofile.health.tck.CDIProducedProceduresTest.xml",
+      "sha256": "f6619436b369d7b983cb5d80bc81b236c66b91dc9e5d16cd176a0ac3b93ff795"
+    },
+    {
+      "file": "classes/org.eclipse.microprofile.health.tck.ConfigTest/surefire/TEST-org.eclipse.microprofile.health.tck.ConfigTest.xml",
+      "sha256": "634898202eb74cfdd2328f190412d96c65e2cf4f018851a8f6a0e1b2d403b559"
+    },
+    {
+      "file": "classes/org.eclipse.microprofile.health.tck.DelayedCheckTest/surefire/TEST-org.eclipse.microprofile.health.tck.DelayedCheckTest.xml",
+      "sha256": "3da29e7b33400b984f95ff9122f2e6cdd45da1ac2dd464f2ab485ccc9d43ac42"
+    },
+    {
+      "file": "classes/org.eclipse.microprofile.health.tck.DelegateHealthSuccessfulTest/surefire/TEST-org.eclipse.microprofile.health.tck.DelegateHealthSuccessfulTest.xml",
+      "sha256": "9683241636cd5c13c950143732e2099b3a33a603f379f568f15d3098b9e9a0f4"
+    },
+    {
+      "file": "classes/org.eclipse.microprofile.health.tck.EnforceQualifierTest/surefire/TEST-org.eclipse.microprofile.health.tck.EnforceQualifierTest.xml",
+      "sha256": "daacb63a430d930d2d58d30d8d7136b1e2138eed5c273176e5ffae6b638dd8f2"
+    },
+    {
+      "file": "classes/org.eclipse.microprofile.health.tck.HealthCheckResponseAttributesTest/surefire/TEST-org.eclipse.microprofile.health.tck.HealthCheckResponseAttributesTest.xml",
+      "sha256": "5e1abcf9813f7858695b2fca5f51ee3addd2c583c06e0e96fbf642438d011bd3"
+    },
+    {
+      "file": "classes/org.eclipse.microprofile.health.tck.HealthCheckResponseValidationTest/surefire/TEST-org.eclipse.microprofile.health.tck.HealthCheckResponseValidationTest.xml",
+      "sha256": "db2fd406c6e6a765381a82462e0771abffecb03a808ccf7150b7730f5bc89003"
+    },
+    {
+      "file": "classes/org.eclipse.microprofile.health.tck.JsonSchemaValidationTest/surefire/TEST-org.eclipse.microprofile.health.tck.JsonSchemaValidationTest.xml",
+      "sha256": "8dcd6baf1bb47bd65b12e6bc9fb7a87609a6bda4577d6d4c809831d6ab48df7e"
+    },
+    {
+      "file": "classes/org.eclipse.microprofile.health.tck.MultipleLivenessFailedTest/surefire/TEST-org.eclipse.microprofile.health.tck.MultipleLivenessFailedTest.xml",
+      "sha256": "7b9e32e86018400f0f3252bf000b97e8441ec40e83ed523356ce7770aba0d695"
+    },
+    {
+      "file": "classes/org.eclipse.microprofile.health.tck.MultipleProceduresFailedTest/surefire/TEST-org.eclipse.microprofile.health.tck.MultipleProceduresFailedTest.xml",
+      "sha256": "b1cfdf36d6fb0d913f6db5cb9336608e0d4bc603d6b0e6a24cd77157019fe32d"
+    },
+    {
+      "file": "classes/org.eclipse.microprofile.health.tck.MultipleReadinessFailedTest/surefire/TEST-org.eclipse.microprofile.health.tck.MultipleReadinessFailedTest.xml",
+      "sha256": "45dcdff069410a905659ebd59feb4b404bb7d215796131c39d60bea42925a6f5"
+    },
+    {
+      "file": "classes/org.eclipse.microprofile.health.tck.MultipleStartupFailedTest/surefire/TEST-org.eclipse.microprofile.health.tck.MultipleStartupFailedTest.xml",
+      "sha256": "f68f3b36f4a026a0b032ae40d54457af2acea040f56bede313f32dafa63f31e3"
+    },
+    {
+      "file": "classes/org.eclipse.microprofile.health.tck.NoProcedureSuccessfulTest/surefire/TEST-org.eclipse.microprofile.health.tck.NoProcedureSuccessfulTest.xml",
+      "sha256": "b252f91477fc59a7964072cc372020a03c3348f909bef54832f6f015665a00a0"
+    },
+    {
+      "file": "classes/org.eclipse.microprofile.health.tck.OnlySuccessfulProcedureTest/surefire/TEST-org.eclipse.microprofile.health.tck.OnlySuccessfulProcedureTest.xml",
+      "sha256": "0244caa1d6f3539920192e078179ebb51be37f402b65a1e5aba032e9ee76d86e"
+    },
+    {
+      "file": "classes/org.eclipse.microprofile.health.tck.SingleLivenessFailedTest/surefire/TEST-org.eclipse.microprofile.health.tck.SingleLivenessFailedTest.xml",
+      "sha256": "4d21317ecbe140d4f54db5c5223407ba71dbc40d84abaa8cf525ad2d249127f4"
+    },
+    {
+      "file": "classes/org.eclipse.microprofile.health.tck.SingleLivenessSuccessfulTest/surefire/TEST-org.eclipse.microprofile.health.tck.SingleLivenessSuccessfulTest.xml",
+      "sha256": "fe4aa5da08d4c4daf656b1f5b7ebf9c10031ee5d7e572a90577fdb3bceffa433"
+    },
+    {
+      "file": "classes/org.eclipse.microprofile.health.tck.SingleReadinessFailedTest/surefire/TEST-org.eclipse.microprofile.health.tck.SingleReadinessFailedTest.xml",
+      "sha256": "7ff352e4ea2289b8677dc5756bc99ef5bacad8ac40d3486c44fae3103ee7bcd3"
+    },
+    {
+      "file": "classes/org.eclipse.microprofile.health.tck.SingleReadinessSuccessfulTest/surefire/TEST-org.eclipse.microprofile.health.tck.SingleReadinessSuccessfulTest.xml",
+      "sha256": "0531679f3e8156c7f59ebb394bbb6971287eea9f74878b2228e73ad961ef607a"
+    },
+    {
+      "file": "classes/org.eclipse.microprofile.health.tck.SingleStartupFailedTest/surefire/TEST-org.eclipse.microprofile.health.tck.SingleStartupFailedTest.xml",
+      "sha256": "3689535971636fa39599a42bbd4b32c0bd6781fff1f0b8ea4781d54141b6c639"
+    },
+    {
+      "file": "classes/org.eclipse.microprofile.health.tck.SingleStartupSuccessfulTest/surefire/TEST-org.eclipse.microprofile.health.tck.SingleStartupSuccessfulTest.xml",
+      "sha256": "99494f0c2f5e63e735d8fd4a77179e8b017bd15ab18c6f16c7ce0615135f246f"
+    }
+  ],
+  "cases": [
+    {
+      "classname": "org.eclipse.microprofile.health.tck.CDIProducedProceduresTest",
+      "name": "testFailureReadinessResponsePayload",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.health.tck.CDIProducedProceduresTest/surefire/TEST-org.eclipse.microprofile.health.tck.CDIProducedProceduresTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.health.tck.CDIProducedProceduresTest",
+      "name": "testSuccessStartupResponsePayload",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.health.tck.CDIProducedProceduresTest/surefire/TEST-org.eclipse.microprofile.health.tck.CDIProducedProceduresTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.health.tck.CDIProducedProceduresTest",
+      "name": "testSuccessfulLivenessResponsePayload",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.health.tck.CDIProducedProceduresTest/surefire/TEST-org.eclipse.microprofile.health.tck.CDIProducedProceduresTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.health.tck.ConfigTest",
+      "name": "testEmptyReadinessWithConfig",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.health.tck.ConfigTest/surefire/TEST-org.eclipse.microprofile.health.tck.ConfigTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.health.tck.DelayedCheckTest",
+      "name": "testSuccessResponsePayload",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.health.tck.DelayedCheckTest/surefire/TEST-org.eclipse.microprofile.health.tck.DelayedCheckTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.health.tck.DelegateHealthSuccessfulTest",
+      "name": "testSuccessfulDelegateInvocation",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.health.tck.DelegateHealthSuccessfulTest/surefire/TEST-org.eclipse.microprofile.health.tck.DelegateHealthSuccessfulTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.health.tck.EnforceQualifierTest",
+      "name": "testFailureResponsePayload",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.health.tck.EnforceQualifierTest/surefire/TEST-org.eclipse.microprofile.health.tck.EnforceQualifierTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.health.tck.HealthCheckResponseAttributesTest",
+      "name": "testSuccessResponsePayload",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.health.tck.HealthCheckResponseAttributesTest/surefire/TEST-org.eclipse.microprofile.health.tck.HealthCheckResponseAttributesTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.health.tck.HealthCheckResponseValidationTest",
+      "name": "testValidateConcreteHealthCheckResponse",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.health.tck.HealthCheckResponseValidationTest/surefire/TEST-org.eclipse.microprofile.health.tck.HealthCheckResponseValidationTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.health.tck.JsonSchemaValidationTest",
+      "name": "testPayloadJsonVerifiesWithTheSpecificationSchema",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.health.tck.JsonSchemaValidationTest/surefire/TEST-org.eclipse.microprofile.health.tck.JsonSchemaValidationTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.health.tck.MultipleLivenessFailedTest",
+      "name": "testFailureLivenessResponsePayload",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.health.tck.MultipleLivenessFailedTest/surefire/TEST-org.eclipse.microprofile.health.tck.MultipleLivenessFailedTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.health.tck.MultipleLivenessFailedTest",
+      "name": "testSuccessfulReadinessResponsePayload",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.health.tck.MultipleLivenessFailedTest/surefire/TEST-org.eclipse.microprofile.health.tck.MultipleLivenessFailedTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.health.tck.MultipleProceduresFailedTest",
+      "name": "testFailureResponsePayload",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.health.tck.MultipleProceduresFailedTest/surefire/TEST-org.eclipse.microprofile.health.tck.MultipleProceduresFailedTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.health.tck.MultipleReadinessFailedTest",
+      "name": "testFailureResponsePayload",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.health.tck.MultipleReadinessFailedTest/surefire/TEST-org.eclipse.microprofile.health.tck.MultipleReadinessFailedTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.health.tck.MultipleReadinessFailedTest",
+      "name": "testSuccessfulLivenessResponsePayload",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.health.tck.MultipleReadinessFailedTest/surefire/TEST-org.eclipse.microprofile.health.tck.MultipleReadinessFailedTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.health.tck.MultipleStartupFailedTest",
+      "name": "testFailingHealthResponsePayload",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.health.tck.MultipleStartupFailedTest/surefire/TEST-org.eclipse.microprofile.health.tck.MultipleStartupFailedTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.health.tck.MultipleStartupFailedTest",
+      "name": "testFailingStartupResponsePayload",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.health.tck.MultipleStartupFailedTest/surefire/TEST-org.eclipse.microprofile.health.tck.MultipleStartupFailedTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.health.tck.MultipleStartupFailedTest",
+      "name": "testSuccessfulLivenessResponsePayload",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.health.tck.MultipleStartupFailedTest/surefire/TEST-org.eclipse.microprofile.health.tck.MultipleStartupFailedTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.health.tck.MultipleStartupFailedTest",
+      "name": "testSuccessfulReadinessResponsePayload",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.health.tck.MultipleStartupFailedTest/surefire/TEST-org.eclipse.microprofile.health.tck.MultipleStartupFailedTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.health.tck.NoProcedureSuccessfulTest",
+      "name": "testSuccessResponsePayload",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.health.tck.NoProcedureSuccessfulTest/surefire/TEST-org.eclipse.microprofile.health.tck.NoProcedureSuccessfulTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.health.tck.OnlySuccessfulProcedureTest",
+      "name": "testSuccessfulLivenessResponsePayload",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.health.tck.OnlySuccessfulProcedureTest/surefire/TEST-org.eclipse.microprofile.health.tck.OnlySuccessfulProcedureTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.health.tck.OnlySuccessfulProcedureTest",
+      "name": "testSuccessfulReadinessResponsePayload",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.health.tck.OnlySuccessfulProcedureTest/surefire/TEST-org.eclipse.microprofile.health.tck.OnlySuccessfulProcedureTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.health.tck.SingleLivenessFailedTest",
+      "name": "testFailureResponsePayload",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.health.tck.SingleLivenessFailedTest/surefire/TEST-org.eclipse.microprofile.health.tck.SingleLivenessFailedTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.health.tck.SingleLivenessSuccessfulTest",
+      "name": "testSuccessResponsePayload",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.health.tck.SingleLivenessSuccessfulTest/surefire/TEST-org.eclipse.microprofile.health.tck.SingleLivenessSuccessfulTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.health.tck.SingleReadinessFailedTest",
+      "name": "testFailureResponsePayload",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.health.tck.SingleReadinessFailedTest/surefire/TEST-org.eclipse.microprofile.health.tck.SingleReadinessFailedTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.health.tck.SingleReadinessSuccessfulTest",
+      "name": "testSuccessResponsePayload",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.health.tck.SingleReadinessSuccessfulTest/surefire/TEST-org.eclipse.microprofile.health.tck.SingleReadinessSuccessfulTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.health.tck.SingleStartupFailedTest",
+      "name": "testFailedResponsePayload",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.health.tck.SingleStartupFailedTest/surefire/TEST-org.eclipse.microprofile.health.tck.SingleStartupFailedTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.health.tck.SingleStartupSuccessfulTest",
+      "name": "testSuccessResponsePayload",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.health.tck.SingleStartupSuccessfulTest/surefire/TEST-org.eclipse.microprofile.health.tck.SingleStartupSuccessfulTest.xml"
+    }
+  ]
+}
