@@ -1,0 +1,431 @@
+{
+  "runId": "jakarta-inject-202-named-verified",
+  "harnessCommit": "cd21c3391a338f843089a447854194eba171146d",
+  "toolchain": {
+    "platform": "Linux x86-64 (Ubuntu WSL)",
+    "java": "OpenJDK 25.0.5.1",
+    "maven": "4.0.0-rc-7"
+  },
+  "upstream": {
+    "coordinate": "jakarta.inject:jakarta.inject-tck:2.0.2",
+    "distributionSha256": "23bce4317ca061c3de648566cdf65c74b57e1264d6891f366567955d6b834972",
+    "jarSha256": "2fccb61e3203628771419bbf25fa8af0e6efcd572083a0867c42b69201f48155",
+    "fixtureModule": "jakarta.inject.tck"
+  },
+  "productModulePath": {
+    "jarCount": 101,
+    "selectedArtifactHashes": {
+      "client-2.7.0-SNAPSHOT.jar": "f9ee54e1acf0ab53428630f7fe521e10fc032b95ea6f8c9bb8f78ca5688d7b14",
+      "guice-2.7.0-SNAPSHOT.jar": "20d2676ee08cc9b386718dc4d6bd82ad474df4f05a1f12dc03eda3ee19c67562",
+      "inject-2.7.0-SNAPSHOT.jar": "7c65a1b13efc1de645873301b9846744387f79fe7a19bd4f45459df25d7eb824",
+      "cdi-2.7.0-SNAPSHOT.jar": "8b7ccd55aa276282d5dae5a48c69a978c21aa0f14ab8e1028fc3ceef1a2fe2dc",
+      "jakarta.inject-api-2.0.1.jar": "f7dc98062fccf14126abb751b64fab12c312566e8cbdc8483598bffcea93af7c"
+    }
+  },
+  "counts": {
+    "passed": 61,
+    "failed": 0,
+    "skipped": 0
+  },
+  "selection": {
+    "expected": 61,
+    "generated": 61,
+    "reported": 61,
+    "missing": [],
+    "unexpected": []
+  },
+  "surefireXml": [
+    {
+      "file": "TEST-org.atinject.tck.auto.Convertible$PrivateTests.xml",
+      "sha256": "9f382da9572874ae799ccf09615b145e4765224877ce7f290209234b2dec0220",
+      "tests": 4,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    {
+      "file": "TEST-org.atinject.tck.auto.Convertible$StaticTests.xml",
+      "sha256": "89ed3d2fca823b7d16ec80b4bf15a94a810820bc4b2e7145859f24a3d7f55e0c",
+      "tests": 11,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    {
+      "file": "TEST-org.atinject.tck.auto.Convertible$Tests.xml",
+      "sha256": "58fe0b267210e8479f701cbd95d28ab1d9edacf83028f3233027b1b9e8ab9bbe",
+      "tests": 46,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    }
+  ],
+  "cases": [
+    {
+      "classname": "org.atinject.tck.auto.Convertible$PrivateTests",
+      "name": "testSupertypePrivateMethodInjected",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$PrivateTests.xml"
+    },
+    {
+      "classname": "org.atinject.tck.auto.Convertible$PrivateTests",
+      "name": "testPrivateMethodInjectedEvenWhenSimilarMethodLacksAnnotation",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$PrivateTests.xml"
+    },
+    {
+      "classname": "org.atinject.tck.auto.Convertible$PrivateTests",
+      "name": "testPackagePrivateMethodInjectedSamePackage",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$PrivateTests.xml"
+    },
+    {
+      "classname": "org.atinject.tck.auto.Convertible$PrivateTests",
+      "name": "testSimilarPrivateMethodInjectedOnlyOnce",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$PrivateTests.xml"
+    },
+    {
+      "classname": "org.atinject.tck.auto.Convertible$StaticTests",
+      "name": "testStaticFieldInjectionWithProviders",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$StaticTests.xml"
+    },
+    {
+      "classname": "org.atinject.tck.auto.Convertible$StaticTests",
+      "name": "testSubtypeStaticFieldsInjected",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$StaticTests.xml"
+    },
+    {
+      "classname": "org.atinject.tck.auto.Convertible$StaticTests",
+      "name": "testSupertypeStaticFieldsInjected",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$StaticTests.xml"
+    },
+    {
+      "classname": "org.atinject.tck.auto.Convertible$StaticTests",
+      "name": "testSupertypeStaticMethodsInjected",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$StaticTests.xml"
+    },
+    {
+      "classname": "org.atinject.tck.auto.Convertible$StaticTests",
+      "name": "testStaticMethodInjectionWithProviders",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$StaticTests.xml"
+    },
+    {
+      "classname": "org.atinject.tck.auto.Convertible$StaticTests",
+      "name": "testSubtypeStaticMethodsInjected",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$StaticTests.xml"
+    },
+    {
+      "classname": "org.atinject.tck.auto.Convertible$StaticTests",
+      "name": "testStaticFieldInjectionWithValues",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$StaticTests.xml"
+    },
+    {
+      "classname": "org.atinject.tck.auto.Convertible$StaticTests",
+      "name": "testStaticFieldsInjectedBeforeMethods",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$StaticTests.xml"
+    },
+    {
+      "classname": "org.atinject.tck.auto.Convertible$StaticTests",
+      "name": "testStaticMethodInjectionWithValues",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$StaticTests.xml"
+    },
+    {
+      "classname": "org.atinject.tck.auto.Convertible$StaticTests",
+      "name": "testSupertypeStaticMethodsInjectedBeforeSubtypeStaticFields",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$StaticTests.xml"
+    },
+    {
+      "classname": "org.atinject.tck.auto.Convertible$StaticTests",
+      "name": "testSupertypeStaticMethodsInjectedBeforeSubtypeStaticMethods",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$StaticTests.xml"
+    },
+    {
+      "classname": "org.atinject.tck.auto.Convertible$Tests",
+      "name": "testOverriddenPublicMethodInjectedOnlyOnce",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$Tests.xml"
+    },
+    {
+      "classname": "org.atinject.tck.auto.Convertible$Tests",
+      "name": "testPackagePrivateMethodNotInjectedWhenOverrideLacksAnnotation",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$Tests.xml"
+    },
+    {
+      "classname": "org.atinject.tck.auto.Convertible$Tests",
+      "name": "testProviderReturnedValues",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$Tests.xml"
+    },
+    {
+      "classname": "org.atinject.tck.auto.Convertible$Tests",
+      "name": "testQualifiersNotInheritedFromOverriddenMethod",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$Tests.xml"
+    },
+    {
+      "classname": "org.atinject.tck.auto.Convertible$Tests",
+      "name": "testPublicNoArgsConstructorInjected",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$Tests.xml"
+    },
+    {
+      "classname": "org.atinject.tck.auto.Convertible$Tests",
+      "name": "testCircularlyDependentSingletons",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$Tests.xml"
+    },
+    {
+      "classname": "org.atinject.tck.auto.Convertible$Tests",
+      "name": "testPublicMethodNotInjectedWhenOverrideNotAnnotated",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$Tests.xml"
+    },
+    {
+      "classname": "org.atinject.tck.auto.Convertible$Tests",
+      "name": "testPackagePrivateMethodInjectedDifferentPackages",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$Tests.xml"
+    },
+    {
+      "classname": "org.atinject.tck.auto.Convertible$Tests",
+      "name": "testSupertypeMethodInjectedBeforeSubtypeMethods",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$Tests.xml"
+    },
+    {
+      "classname": "org.atinject.tck.auto.Convertible$Tests",
+      "name": "testFieldInjectedProviderYieldsSingleton",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$Tests.xml"
+    },
+    {
+      "classname": "org.atinject.tck.auto.Convertible$Tests",
+      "name": "testConstructorInjectedProviderYieldsSingleton",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$Tests.xml"
+    },
+    {
+      "classname": "org.atinject.tck.auto.Convertible$Tests",
+      "name": "testPackagePrivateMethodInjectedEvenWhenSimilarMethodLacksAnnotation",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$Tests.xml"
+    },
+    {
+      "classname": "org.atinject.tck.auto.Convertible$Tests",
+      "name": "testOverriddenPackagePrivateMethodInjectedOnlyOnce",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$Tests.xml"
+    },
+    {
+      "classname": "org.atinject.tck.auto.Convertible$Tests",
+      "name": "testNonVoidMethodInjected",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$Tests.xml"
+    },
+    {
+      "classname": "org.atinject.tck.auto.Convertible$Tests",
+      "name": "testOverriddenPublicMethodNotInjected",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$Tests.xml"
+    },
+    {
+      "classname": "org.atinject.tck.auto.Convertible$Tests",
+      "name": "testMethodInjectedProviderYieldsDistinctValues",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$Tests.xml"
+    },
+    {
+      "classname": "org.atinject.tck.auto.Convertible$Tests",
+      "name": "testProtectedMethodNotInjectedWhenOverrideNotAnnotated",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$Tests.xml"
+    },
+    {
+      "classname": "org.atinject.tck.auto.Convertible$Tests",
+      "name": "testSimilarPackagePrivateMethodInjectedOnlyOnce",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$Tests.xml"
+    },
+    {
+      "classname": "org.atinject.tck.auto.Convertible$Tests",
+      "name": "testConstructorInjectedProviderYieldsDistinctValues",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$Tests.xml"
+    },
+    {
+      "classname": "org.atinject.tck.auto.Convertible$Tests",
+      "name": "testOverriddingMixedWithPackagePrivate2",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$Tests.xml"
+    },
+    {
+      "classname": "org.atinject.tck.auto.Convertible$Tests",
+      "name": "testOverriddingMixedWithPackagePrivate3",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$Tests.xml"
+    },
+    {
+      "classname": "org.atinject.tck.auto.Convertible$Tests",
+      "name": "testOverriddingMixedWithPackagePrivate4",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$Tests.xml"
+    },
+    {
+      "classname": "org.atinject.tck.auto.Convertible$Tests",
+      "name": "testMethodInjectionWithProviders",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$Tests.xml"
+    },
+    {
+      "classname": "org.atinject.tck.auto.Convertible$Tests",
+      "name": "testFieldsInjectedBeforeMethods",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$Tests.xml"
+    },
+    {
+      "classname": "org.atinject.tck.auto.Convertible$Tests",
+      "name": "testMethodWithZeroParametersInjected",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$Tests.xml"
+    },
+    {
+      "classname": "org.atinject.tck.auto.Convertible$Tests",
+      "name": "testOverriddenProtectedMethodInjectedOnlyOnce",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$Tests.xml"
+    },
+    {
+      "classname": "org.atinject.tck.auto.Convertible$Tests",
+      "name": "testSubtypeFieldsInjected",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$Tests.xml"
+    },
+    {
+      "classname": "org.atinject.tck.auto.Convertible$Tests",
+      "name": "testSupertypeFieldsInjected",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$Tests.xml"
+    },
+    {
+      "classname": "org.atinject.tck.auto.Convertible$Tests",
+      "name": "testConstructorInjectionWithValues",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$Tests.xml"
+    },
+    {
+      "classname": "org.atinject.tck.auto.Convertible$Tests",
+      "name": "testSingletonAnnotationNotInheritedFromSupertype",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$Tests.xml"
+    },
+    {
+      "classname": "org.atinject.tck.auto.Convertible$Tests",
+      "name": "testConstructorInjectionWithProviders",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$Tests.xml"
+    },
+    {
+      "classname": "org.atinject.tck.auto.Convertible$Tests",
+      "name": "testFieldInjectedProviderYieldsDistinctValues",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$Tests.xml"
+    },
+    {
+      "classname": "org.atinject.tck.auto.Convertible$Tests",
+      "name": "testPackagePrivateMethodNotInjectedWhenSupertypeHasAnnotatedSimilarMethod",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$Tests.xml"
+    },
+    {
+      "classname": "org.atinject.tck.auto.Convertible$Tests",
+      "name": "testSubtypeMethodsInjected",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$Tests.xml"
+    },
+    {
+      "classname": "org.atinject.tck.auto.Convertible$Tests",
+      "name": "testTwiceOverriddenMethodInjectedWhenMiddleLacksAnnotation",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$Tests.xml"
+    },
+    {
+      "classname": "org.atinject.tck.auto.Convertible$Tests",
+      "name": "testPrivateMethodNotInjectedWhenSupertypeHasAnnotatedSimilarMethod",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$Tests.xml"
+    },
+    {
+      "classname": "org.atinject.tck.auto.Convertible$Tests",
+      "name": "testTwiceOverriddenMethodNotInjectedWhenOverrideLacksAnnotation",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$Tests.xml"
+    },
+    {
+      "classname": "org.atinject.tck.auto.Convertible$Tests",
+      "name": "testFieldInjectionWithValues",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$Tests.xml"
+    },
+    {
+      "classname": "org.atinject.tck.auto.Convertible$Tests",
+      "name": "testMethodInjectedProviderYieldsSingleton",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$Tests.xml"
+    },
+    {
+      "classname": "org.atinject.tck.auto.Convertible$Tests",
+      "name": "testOverriddenProtectedMethodInjection",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$Tests.xml"
+    },
+    {
+      "classname": "org.atinject.tck.auto.Convertible$Tests",
+      "name": "testMethodInjectionWithValues",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$Tests.xml"
+    },
+    {
+      "classname": "org.atinject.tck.auto.Convertible$Tests",
+      "name": "testSupertypeMethodsInjectedBeforeSubtypeFields",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$Tests.xml"
+    },
+    {
+      "classname": "org.atinject.tck.auto.Convertible$Tests",
+      "name": "testSupertypeMethodsInjected",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$Tests.xml"
+    },
+    {
+      "classname": "org.atinject.tck.auto.Convertible$Tests",
+      "name": "testMethodWithMultipleParametersInjected",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$Tests.xml"
+    },
+    {
+      "classname": "org.atinject.tck.auto.Convertible$Tests",
+      "name": "testFieldInjectionWithProviders",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$Tests.xml"
+    },
+    {
+      "classname": "org.atinject.tck.auto.Convertible$Tests",
+      "name": "testFieldsInjected",
+      "status": "passed",
+      "report": "TEST-org.atinject.tck.auto.Convertible$Tests.xml"
+    }
+  ]
+}
