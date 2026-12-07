@@ -16,6 +16,7 @@ python scripts/run_tcks.py --suite jakarta-rest --run-id rest-core-profile --por
 The run records JUnit’s selected methods, the resolved artifact hashes, and Surefire XML. Deployment failures can prevent selected methods from reporting a result.
 See the [full JPMS rerun and focused follow-up](../reports/jakarta-rest-3.1.5-jpms.md).
 The [client and builders rerun](../reports/jakarta-rest-3.1.5-client-builders.md) covers the expanded runtime and the linked-image probe.
+The [server routing rerun](../reports/jakarta-rest-3.1.5-routing.md) covers application selection, URI templates, HTTP and media matching, and subresource locators.
 
 Run `python scripts/run_tcks.py --suite jakarta-rest` for the wider inventory diagnostic.
 See the [baseline](../reports/baseline-2026-10-23/README.md) and [work register](../reports/WORK_REGISTER.md).
