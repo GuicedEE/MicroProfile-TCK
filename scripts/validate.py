@@ -10,6 +10,13 @@ REQUIRED={'config','health','fault-tolerance','jwt','openapi','rest-client','con
           'telemetry-tracing','telemetry-metrics','telemetry-logs','core-profile','cdi-lite','cdi-lang-model',
           'jakarta-rest','jsonb','jsonp','jsonp-pluggability','jakarta-inject','annotations-signature'}
 
+def dependency_artifact_id(dependency, pom):
+    artifact_id = dependency.findtext('{*}artifactId')
+    if artifact_id and artifact_id.startswith('${') and artifact_id.endswith('}'):
+        return pom.findtext('{*}properties/{*}' + artifact_id[2:-1])
+    return artifact_id
+
+
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--inventory',default='reports/inventory.json');args=parser.parse_args()
     matrix=json.loads((ROOT/'matrix.json').read_text())
@@ -40,7 +47,7 @@ def main():
             assert inventory['signatureClasses']>0
             continue
         matches=[d for d in dependencies
-                 if d.findtext('{*}groupId')==suite['group'] and d.findtext('{*}artifactId')==suite['artifact']
+                 if d.findtext('{*}groupId')==suite['group'] and dependency_artifact_id(d, tree)==suite['artifact']
                  and d.findtext('{*}classifier')==suite.get('classifier')]
         assert matches and matches[0].findtext('{*}version')==suite['version'],(name,'TCK coordinate drift')
         if name=='cdi-lite':
