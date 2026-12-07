@@ -20,6 +20,7 @@ The [server routing rerun](../reports/jakarta-rest-3.1.5-routing.md) covers appl
 The [application exception mapping rerun](../reports/jakarta-rest-3.1.5-exception-mapping.md) covers all 39 request-matching cases and the registered provider path.
 The [custom status and response filters rerun](../reports/jakarta-rest-3.1.5-response-filters.md) covers the exception-mapper provider class and the response filter chain.
 The [response-context rerun](../reports/jakarta-rest-3.1.5-uri-context.md) covers `@Context UriInfo` injection and the filter-visible response metadata.
+The [matched URI rerun](../reports/jakarta-rest-3.1.5-matched-uri.md) covers the matched path and resource lists and all active `UriInfo` cases.
 
 Run `python scripts/run_tcks.py --suite jakarta-rest` for the wider inventory diagnostic.
 See the [baseline](../reports/baseline-2026-10-23/README.md) and [work register](../reports/WORK_REGISTER.md).
