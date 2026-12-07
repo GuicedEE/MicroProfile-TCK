@@ -85,6 +85,8 @@ The recorder refuses an incomplete suite set. Lifecycle failures, skipped method
 
 ## Harness boundaries
 
+See the [Arquillian deployment worker interface](harness/README.md) for the shared deployment, invocation, HTTP metadata and shutdown contract.
+
 The Arquillian adapter starts the real Guiced runtime, exports official deployment archives, enriches test objects through its injector, and exposes HTTP metadata. It does not add replacement CDI, REST Client, JSON-B or Reactive Streams implementations.
 
 In the prepared CDI Lite, Config and Health JPMS lanes, the archive protocol starts one Guiced JVM per deployed archive. Arquillian routes each in-container invocation to the runtime in that deployment's protocol metadata. Client tests use the deployment's own HTTP endpoint. The child places the deployment on the module path and includes its module name in Guiced discovery. A WAR contributes its classes and libraries to one deployment module. Arquillian test auxiliaries and explicit support libraries stay on the test classpath. Its working directory and runtime log are under the suite's `target/deployments/runtime-*/`.
