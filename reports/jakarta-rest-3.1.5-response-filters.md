@@ -11,7 +11,7 @@ The official selector discovered 2,654 methods across 158 classes. The rerun gai
 
 The focused selection passed all 46 methods, including all 39 request-matching cases. Fifteen native REST checks and all five Core Profile application-context and JSON-B regression checks passed. The new HTTP regression exercised custom status metadata, application routing context, descending filter priority, and entity changes after exception mapping.
 
-The separate response-context class recorded 0 passes. Its fixture uses field injection of `@Context UriInfo` in a filter, and worker logs show that field is null. [Provider issue](https://github.com/GuicedEE/RestServices/issues/3)
+The separate response-context class recorded 0 passes. Its resource uses field injection of `@Context UriInfo`, and worker logs show that the field is null when the resource prepares the response. [Provider issue](https://github.com/GuicedEE/RestServices/issues/3)
 
 The run used the 112-JAR named product graph on Linux x86-64, OpenJDK 25.0.5.1, Maven 4.0.0-rc-7. Only the REST JAR changed. The same graph linked with `jlink` and passed the client and builders probe.
 
