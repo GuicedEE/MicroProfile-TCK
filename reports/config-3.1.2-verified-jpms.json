@@ -1,0 +1,2563 @@
+{
+  "runId": "config-3.1.2-verified-jpms",
+  "harnessCommit": "7fbe90ee34e70b20314f71a41cb542a18cc66fba",
+  "toolchain": {
+    "platform": "Linux x86-64 (Ubuntu WSL)",
+    "java": "OpenJDK 25.0.5.1",
+    "maven": "4.0.0-rc-7"
+  },
+  "upstream": {
+    "coordinate": "org.eclipse.microprofile.config:microprofile-config-tck:3.1.2",
+    "url": "https://repo.maven.apache.org/maven2/org/eclipse/microprofile/config/microprofile-config-tck/3.1.2/microprofile-config-tck-3.1.2.jar",
+    "sha256": "ec01b99b63e7c62cafdb6328a42d8364bbc12c80ef0e5b3f8714aceea65d7acd"
+  },
+  "productModulePath": {
+    "jarCount": 101,
+    "roots": [
+      "com.guicedee.cdi",
+      "com.guicedee.guicedinjection",
+      "com.guicedee.microprofile.config"
+    ],
+    "manifestSha256": "e0af67f537788e24f4a6fca4c26e93978c8b8e1d1f5aa9777e22289b8b4ec9bb",
+    "selectedArtifactHashes": {
+      "client-2.7.0-SNAPSHOT.jar": "f9ee54e1acf0ab53428630f7fe521e10fc032b95ea6f8c9bb8f78ca5688d7b14",
+      "guice-2.7.0-SNAPSHOT.jar": "20d2676ee08cc9b386718dc4d6bd82ad474df4f05a1f12dc03eda3ee19c67562",
+      "inject-2.7.0-SNAPSHOT.jar": "7c65a1b13efc1de645873301b9846744387f79fe7a19bd4f45459df25d7eb824",
+      "cdi-2.7.0-SNAPSHOT.jar": "8b7ccd55aa276282d5dae5a48c69a978c21aa0f14ab8e1028fc3ceef1a2fe2dc",
+      "config-2.7.0-SNAPSHOT.jar": "1ab2f185931e01933e9ae3db11ed43d16afab2ea47678290b2fac756793772d4",
+      "config-core-2.7.0-SNAPSHOT.jar": "0b03fe453fe3f94ece77d1606c01cc5db4a0f616230ea968bbfbb12ec6983f52",
+      "health-2.7.0-SNAPSHOT.jar": "d016557e47ee8642f5e7e0541ed987793661e7d218016a87d5d1c34d8bf9656a",
+      "health-core-2.7.0-SNAPSHOT.jar": "8843f6ed6e1bcdf1c27c7e88ec22b58e80552822a7186283091f4ee87309e5e3"
+    }
+  },
+  "counts": {
+    "passed": 378,
+    "failed": 0,
+    "skipped": 0
+  },
+  "selection": {
+    "classes": 34,
+    "expected": 378,
+    "reported": 378,
+    "missing": [],
+    "unexpected": []
+  },
+  "surefireXml": [
+    {
+      "file": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml",
+      "sha256": "f56ff578002672a394b035f9ae5b3c65315075ec8114a75fc0a015cec1cd78b2"
+    },
+    {
+      "file": "classes/org.eclipse.microprofile.config.tck.AutoDiscoveredConfigSourceTest/surefire/TEST-org.eclipse.microprofile.config.tck.AutoDiscoveredConfigSourceTest.xml",
+      "sha256": "f9f4e43fbeca38e6a5e6251bd110adf9484795f7a974818d4d19c7d6632f023d"
+    },
+    {
+      "file": "classes/org.eclipse.microprofile.config.tck.CDIPlainInjectionTest/surefire/TEST-org.eclipse.microprofile.config.tck.CDIPlainInjectionTest.xml",
+      "sha256": "7c6f90b32c8b9c73802387b2538fc45de9028a6c3ab0caa132b03a60764befa5"
+    },
+    {
+      "file": "classes/org.eclipse.microprofile.config.tck.CDIPropertyExpressionsTest/surefire/TEST-org.eclipse.microprofile.config.tck.CDIPropertyExpressionsTest.xml",
+      "sha256": "c790f95fe2e3aeb6d43915afde7ecfbde4691bbfc5b8ff6463716dbcfca82e56"
+    },
+    {
+      "file": "classes/org.eclipse.microprofile.config.tck.CDIPropertyNameMatchingTest/surefire/TEST-org.eclipse.microprofile.config.tck.CDIPropertyNameMatchingTest.xml",
+      "sha256": "e85e545d982b561260cf6715277b9a5a6368a31aa5b3ce393d0403fbb61b13af"
+    },
+    {
+      "file": "classes/org.eclipse.microprofile.config.tck.CdiOptionalInjectionTest/surefire/TEST-org.eclipse.microprofile.config.tck.CdiOptionalInjectionTest.xml",
+      "sha256": "da2dd937dfc4b8c64f8d116d9e54fc19e1554b3f96fb3b225c551f2b4d46881f"
+    },
+    {
+      "file": "classes/org.eclipse.microprofile.config.tck.ClassConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ClassConverterTest.xml",
+      "sha256": "779ccbce48bcc6879fe97ef4edae64ba46abfe48aa3aee1f50d3d3a4835e44b2"
+    },
+    {
+      "file": "classes/org.eclipse.microprofile.config.tck.ConfigPropertiesTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConfigPropertiesTest.xml",
+      "sha256": "d284ee39798d5ff2d409270e37f3aeae16d043f074ed2ea007eb5a7ab9229864"
+    },
+    {
+      "file": "classes/org.eclipse.microprofile.config.tck.ConfigProviderTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConfigProviderTest.xml",
+      "sha256": "66bdfadf8f54856127055c1389062a6922f5b47dc6492c441d68fc9d8add66ee"
+    },
+    {
+      "file": "classes/org.eclipse.microprofile.config.tck.ConfigValueTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConfigValueTest.xml",
+      "sha256": "cf8d18e8b5d96e2fb2ec0eb72f9d85db7ee8cf945a29ec4c8ede3e192cb793e2"
+    },
+    {
+      "file": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml",
+      "sha256": "e90cf26e46c30a9b3e25f0729db2a4638149e0d20ed3850d12b83175fb8a77cd"
+    },
+    {
+      "file": "classes/org.eclipse.microprofile.config.tck.CustomConfigSourceTest/surefire/TEST-org.eclipse.microprofile.config.tck.CustomConfigSourceTest.xml",
+      "sha256": "cd63073678147655caa686272b107163d73c630c599804018f7e9a282ff64dde"
+    },
+    {
+      "file": "classes/org.eclipse.microprofile.config.tck.CustomConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.CustomConverterTest.xml",
+      "sha256": "b99e43dd4753031a0e02442c4a6c9e0b1a0737254d3063d396d3a4fef9672a9f"
+    },
+    {
+      "file": "classes/org.eclipse.microprofile.config.tck.ImplicitConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ImplicitConverterTest.xml",
+      "sha256": "d35d6bb4945186a1a7bc258071fddee0f8e57e448b85d6daf349c19e49ab2cf3"
+    },
+    {
+      "file": "classes/org.eclipse.microprofile.config.tck.PropertyExpressionsTest/surefire/TEST-org.eclipse.microprofile.config.tck.PropertyExpressionsTest.xml",
+      "sha256": "b52f0eeb9885031cf1782bdd1886a128329489beadfb541cdc17a74eb2212eb5"
+    },
+    {
+      "file": "classes/org.eclipse.microprofile.config.tck.WarPropertiesLocationTest/surefire/TEST-org.eclipse.microprofile.config.tck.WarPropertiesLocationTest.xml",
+      "sha256": "da84722445c5fea4e1ed4f58c1f9d6c8ffc790c384383fdb1d033e19d81dacf9"
+    },
+    {
+      "file": "classes/org.eclipse.microprofile.config.tck.broken.ConfigPropertiesMissingPropertyInjectionTest/surefire/TEST-org.eclipse.microprofile.config.tck.broken.ConfigPropertiesMissingPropertyInjectionTest.xml",
+      "sha256": "ea0dcf2f6062edf5c7560a56a272290f0322d1db0f2d1c8a67d18cb533ee54ed"
+    },
+    {
+      "file": "classes/org.eclipse.microprofile.config.tck.broken.MissingConverterOnInstanceInjectionTest/surefire/TEST-org.eclipse.microprofile.config.tck.broken.MissingConverterOnInstanceInjectionTest.xml",
+      "sha256": "2c3be5bbd4cc50c9bc4bd717ecfe354d7ce5984745a051a56f7034eff3a9f8c0"
+    },
+    {
+      "file": "classes/org.eclipse.microprofile.config.tck.broken.MissingValueOnInstanceInjectionTest/surefire/TEST-org.eclipse.microprofile.config.tck.broken.MissingValueOnInstanceInjectionTest.xml",
+      "sha256": "201046d39180a43beb3132bb8f8215a6dc7877d8ca965332f52ce6d0a09b2725"
+    },
+    {
+      "file": "classes/org.eclipse.microprofile.config.tck.broken.MissingValueOnObserverMethodInjectionTest/surefire/TEST-org.eclipse.microprofile.config.tck.broken.MissingValueOnObserverMethodInjectionTest.xml",
+      "sha256": "90b2b3d5e0bbfe1cba4f0039723293c909646d9dbd2d901c4a06e1d71c1a0a16"
+    },
+    {
+      "file": "classes/org.eclipse.microprofile.config.tck.broken.WrongConverterOnInstanceInjectionTest/surefire/TEST-org.eclipse.microprofile.config.tck.broken.WrongConverterOnInstanceInjectionTest.xml",
+      "sha256": "8922afc7d80a3bac6ee8704fb463f6e8f7881bb76021f00f9cf1749bb8af9e36"
+    },
+    {
+      "file": "classes/org.eclipse.microprofile.config.tck.configsources.DefaultConfigSourceOrdinalTest/surefire/TEST-org.eclipse.microprofile.config.tck.configsources.DefaultConfigSourceOrdinalTest.xml",
+      "sha256": "445ca9089a1d87c742a9a08e4819d040ad643dc1665399a111c824c227462b55"
+    },
+    {
+      "file": "classes/org.eclipse.microprofile.config.tck.converters.NullConvertersTest/surefire/TEST-org.eclipse.microprofile.config.tck.converters.NullConvertersTest.xml",
+      "sha256": "16567622263676526632e7db7cc551b68bcf61a58327c2289d509cb6a51aaf26"
+    },
+    {
+      "file": "classes/org.eclipse.microprofile.config.tck.converters.convertToNull.ConvertedNullValueBrokenInjectionTest/surefire/TEST-org.eclipse.microprofile.config.tck.converters.convertToNull.ConvertedNullValueBrokenInjectionTest.xml",
+      "sha256": "9cd81cdca3159be03911f61dd1d814f5e64977a26d00eea96fcbe51f803510c4"
+    },
+    {
+      "file": "classes/org.eclipse.microprofile.config.tck.converters.convertToNull.ConvertedNullValueTest/surefire/TEST-org.eclipse.microprofile.config.tck.converters.convertToNull.ConvertedNullValueTest.xml",
+      "sha256": "fa95e956cfed59725829ad95a8bc8a51caac6fa6d12f4a14cfb6258ae0bbff6c"
+    },
+    {
+      "file": "classes/org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTest/surefire/TEST-org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTest.xml",
+      "sha256": "feb21f91449dd5e2d95cf4670d7267fb91e40dfd6f873af7cbb8276278bb2620"
+    },
+    {
+      "file": "classes/org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup/surefire/TEST-org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup.xml",
+      "sha256": "c5af6de00097c4317c822525709bf061273194366c84df8c0642c113dbca9deb"
+    },
+    {
+      "file": "classes/org.eclipse.microprofile.config.tck.profile.ConfigPropertyFileProfileTest/surefire/TEST-org.eclipse.microprofile.config.tck.profile.ConfigPropertyFileProfileTest.xml",
+      "sha256": "0695e47b06c2b2cd5c9f4125247b8361dfbe57246966e6fe5e514bd0da3b0cdd"
+    },
+    {
+      "file": "classes/org.eclipse.microprofile.config.tck.profile.DevConfigProfileTest/surefire/TEST-org.eclipse.microprofile.config.tck.profile.DevConfigProfileTest.xml",
+      "sha256": "f5b3f95e9edde832fd0dd1cec75f54e779f8b7be8129e88496a5bf332b706834"
+    },
+    {
+      "file": "classes/org.eclipse.microprofile.config.tck.profile.InvalidConfigProfileTest/surefire/TEST-org.eclipse.microprofile.config.tck.profile.InvalidConfigProfileTest.xml",
+      "sha256": "decddc68beda7fec3f3fb7ab0fec3eb6c9059a3e063896ddc1a80c11410e19b2"
+    },
+    {
+      "file": "classes/org.eclipse.microprofile.config.tck.profile.OverrideConfigProfileTest/surefire/TEST-org.eclipse.microprofile.config.tck.profile.OverrideConfigProfileTest.xml",
+      "sha256": "bba89f495b4cedf3a90aae4645b096d11fee64043448d01bb2d606a8c0cc0a99"
+    },
+    {
+      "file": "classes/org.eclipse.microprofile.config.tck.profile.ProdProfileTest/surefire/TEST-org.eclipse.microprofile.config.tck.profile.ProdProfileTest.xml",
+      "sha256": "14fd403e97fcb107fdb1c4953254d48d8b3cd2629493a7343f731665b89b4658"
+    },
+    {
+      "file": "classes/org.eclipse.microprofile.config.tck.profile.TestConfigProfileTest/surefire/TEST-org.eclipse.microprofile.config.tck.profile.TestConfigProfileTest.xml",
+      "sha256": "edc86a27702b084762f1ceb68f156f7eaf8ebf905f6ab35a5649298d695ba2b3"
+    },
+    {
+      "file": "classes/org.eclipse.microprofile.config.tck.profile.TestCustomConfigProfile/surefire/TEST-org.eclipse.microprofile.config.tck.profile.TestCustomConfigProfile.xml",
+      "sha256": "05c1617b061d42a86c0208febac5711775501610d6ccc4b6236447c3fa65b4a8"
+    }
+  ],
+  "cases": [
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testBooleanArrayInjection",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testBooleanArrayLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testBooleanListLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testCustomTypeArrayInjection",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testCustomTypeArrayLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testCustomTypeListInjection",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testCustomTypeListLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testCustomTypeSetInjection",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testDoubleArrayInjection",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testDoubleArrayLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testDoubleListInjection",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testDoubleListLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testDoubleSetInjection",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testDurationArrayInjection",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testDurationArrayLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testDurationListInjection",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testDurationListLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testDurationSetInjection",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testFloatArrayInjection",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testFloatArrayLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testFloatListInjection",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testFloatListLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testFloatSetInjection",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testGetBooleanArrayConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testGetCustomTypeArrayConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testGetDoubleArrayConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testGetDurationArrayConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testGetFloatArrayConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testGetInstantArrayConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testGetIntArrayConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testGetIntegerArrayConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testGetLocalDateArrayConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testGetLocalDateTimeArrayConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testGetLocalTimeArrayConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testGetLongArrayCoverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testGetOffsetDateTimeArrayConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testGetOffsetTimeArrayConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testGetStringArrayConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testGetUriArrayConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testGetUrlArrayConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testGetbooleanArrayConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testGetdoubleArrayConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testGetfloatArrayConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testGetlongArrayCoverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testInstantArrayInjection",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testInstantArrayLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testInstantListInjection",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testInstantListLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testInstantSetInjection",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testIntArrayInjection",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testIntListInjection",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testIntSetInjection",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testIntegerArrayLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testIntegerListLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testLocalDateArrayInjection",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testLocalDateArrayLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testLocalDateListInjection",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testLocalDateListLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testLocalDateSetInjection",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testLocalDateTimeArrayInjection",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testLocalDateTimeArrayLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testLocalDateTimeListInjection",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testLocalDateTimeListLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testLocalDateTimeSetInjection",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testLocalTimeArrayInjection",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testLocalTimeArrayLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testLocalTimeListInjection",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testLocalTimeListLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testLocalTimeSetInjection",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testLongArrayInjection",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testLongArrayLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testLongListInjection",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testLongListLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testLongSetInjection",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testOffsetDateTimeArrayInjection",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testOffsetDateTimeArrayLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testOffsetDateTimeListInjection",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testOffsetDateTimeListLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testOffsetDateTimeSetInjection",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testOffsetTimeArrayInjection",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testOffsetTimeArrayLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testOffsetTimeListInjection",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testOffsetTimeListLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testOffsetTimeSetInjection",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testOptionalBooleanArrayLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testOptionalBooleanListLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testOptionalCustomTypeArrayLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testOptionalCustomTypeListLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testOptionalDoubleArrayLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testOptionalDoubleListLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testOptionalDurationArrayLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testOptionalDurationListLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testOptionalFloatArrayLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testOptionalFloatListLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testOptionalInstantArrayLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testOptionalInstantListLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testOptionalIntegerArrayLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testOptionalIntegerListLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testOptionalLocalDateArrayLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testOptionalLocalDateListLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testOptionalLocalDateTimeArrayLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testOptionalLocalDateTimeListLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testOptionalLocalTimeArrayLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testOptionalLocalTimeListLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testOptionalLongArrayLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testOptionalLongListLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testOptionalOffsetDateTimeArrayLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testOptionalOffsetDateTimeListLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testOptionalOffsetTimeArrayLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testOptionalOffsetTimeListLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testOptionalStringArrayLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testOptionalStringListLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testOptionalUriArrayLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testOptionalUriListLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testOptionalUrlArrayLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testOptionalUrlListLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testStringArrayInjection",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testStringArrayLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testStringListInjection",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testStringListLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testStringSetInjection",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testURLListInjection",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testURLSetInjection",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testUriArrayInjection",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testUriArrayLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testUriListInjection",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testUriListLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testUriSetInjection",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testUrlArrayInjection",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testUrlArrayLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testUrlListLookupProgrammatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testbooleanArrayInjection",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testbooleanListInjection",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testbooleanSetInjection",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testdoubleArrayInjection",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testfloatArrayInjection",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testintArrayInjection",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ArrayConverterTest",
+      "name": "testlongArrayInjection",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ArrayConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ArrayConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.AutoDiscoveredConfigSourceTest",
+      "name": "testAutoDiscoveredConfigureSources",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.AutoDiscoveredConfigSourceTest/surefire/TEST-org.eclipse.microprofile.config.tck.AutoDiscoveredConfigSourceTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.AutoDiscoveredConfigSourceTest",
+      "name": "testAutoDiscoveredConverterManuallyAdded",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.AutoDiscoveredConfigSourceTest/surefire/TEST-org.eclipse.microprofile.config.tck.AutoDiscoveredConfigSourceTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.AutoDiscoveredConfigSourceTest",
+      "name": "testAutoDiscoveredConverterNotAddedAutomatically",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.AutoDiscoveredConfigSourceTest/surefire/TEST-org.eclipse.microprofile.config.tck.AutoDiscoveredConfigSourceTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.CDIPlainInjectionTest",
+      "name": "canInjectDefaultPropertyPath",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.CDIPlainInjectionTest/surefire/TEST-org.eclipse.microprofile.config.tck.CDIPlainInjectionTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.CDIPlainInjectionTest",
+      "name": "canInjectDynamicValuesViaCdiProvider",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.CDIPlainInjectionTest/surefire/TEST-org.eclipse.microprofile.config.tck.CDIPlainInjectionTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.CDIPlainInjectionTest",
+      "name": "canInjectSimpleValuesWhenDefined",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.CDIPlainInjectionTest/surefire/TEST-org.eclipse.microprofile.config.tck.CDIPlainInjectionTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.CDIPlainInjectionTest",
+      "name": "injectedValuesAreEqualToProgrammaticValues",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.CDIPlainInjectionTest/surefire/TEST-org.eclipse.microprofile.config.tck.CDIPlainInjectionTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.CDIPropertyExpressionsTest",
+      "name": "badExpansion",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.CDIPropertyExpressionsTest/surefire/TEST-org.eclipse.microprofile.config.tck.CDIPropertyExpressionsTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.CDIPropertyExpressionsTest",
+      "name": "expression",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.CDIPropertyExpressionsTest/surefire/TEST-org.eclipse.microprofile.config.tck.CDIPropertyExpressionsTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.CDIPropertyExpressionsTest",
+      "name": "expressionNoDefault",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.CDIPropertyExpressionsTest/surefire/TEST-org.eclipse.microprofile.config.tck.CDIPropertyExpressionsTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.CDIPropertyNameMatchingTest",
+      "name": "testPropertyFromEnvironmentVariables",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.CDIPropertyNameMatchingTest/surefire/TEST-org.eclipse.microprofile.config.tck.CDIPropertyNameMatchingTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.CdiOptionalInjectionTest",
+      "name": "testOptionalInjection",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.CdiOptionalInjectionTest/surefire/TEST-org.eclipse.microprofile.config.tck.CdiOptionalInjectionTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.CdiOptionalInjectionTest",
+      "name": "testOptionalInjectionWithNoDefaultValueOrElseIsReturned",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.CdiOptionalInjectionTest/surefire/TEST-org.eclipse.microprofile.config.tck.CdiOptionalInjectionTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ClassConverterTest",
+      "name": "testClassConverterWithLookup",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ClassConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ClassConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ClassConverterTest",
+      "name": "testConverterForClassLoadedInBean",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ClassConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ClassConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ClassConverterTest",
+      "name": "testGetClassConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ClassConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ClassConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConfigPropertiesTest",
+      "name": "testConfigPropertiesDefaultOnBean",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConfigPropertiesTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConfigPropertiesTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConfigPropertiesTest",
+      "name": "testConfigPropertiesNoPrefixOnBean",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConfigPropertiesTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConfigPropertiesTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConfigPropertiesTest",
+      "name": "testConfigPropertiesNoPrefixOnBeanThenSupplyPrefix",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConfigPropertiesTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConfigPropertiesTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConfigPropertiesTest",
+      "name": "testConfigPropertiesPlainInjection",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConfigPropertiesTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConfigPropertiesTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConfigPropertiesTest",
+      "name": "testConfigPropertiesWithPrefix",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConfigPropertiesTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConfigPropertiesTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConfigPropertiesTest",
+      "name": "testConfigPropertiesWithoutPrefix",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConfigPropertiesTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConfigPropertiesTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConfigPropertiesTest",
+      "name": "testNoConfigPropertiesAnnotationInjection",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConfigPropertiesTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConfigPropertiesTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConfigProviderTest",
+      "name": "testDynamicValueInPropertyConfigSource",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConfigProviderTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConfigProviderTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConfigProviderTest",
+      "name": "testEnvironmentConfigSource",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConfigProviderTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConfigProviderTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConfigProviderTest",
+      "name": "testGetConfigSources",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConfigProviderTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConfigProviderTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConfigProviderTest",
+      "name": "testGetPropertyNames",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConfigProviderTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConfigProviderTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConfigProviderTest",
+      "name": "testInjectedConfigSerializable",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConfigProviderTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConfigProviderTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConfigProviderTest",
+      "name": "testJavaConfigPropertyFilesConfigSource",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConfigProviderTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConfigProviderTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConfigProviderTest",
+      "name": "testNonExistingConfigKey",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConfigProviderTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConfigProviderTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConfigProviderTest",
+      "name": "testNonExistingConfigKeyGet",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConfigProviderTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConfigProviderTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConfigProviderTest",
+      "name": "testPropertyConfigSource",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConfigProviderTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConfigProviderTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConfigValueTest",
+      "name": "configValue",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConfigValueTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConfigValueTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConfigValueTest",
+      "name": "configValueEmpty",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConfigValueTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConfigValueTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConfigValueTest",
+      "name": "configValueInjection",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConfigValueTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConfigValueTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testBoolean",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testByte",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testByte_Broken",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testChar",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testChar_Broken",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testConverterSerialization",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testCustomConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testDonaldConversionWithLambdaConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testDonaldConversionWithMultipleLambdaConverters",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testDonaldNotConvertedByDefault",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testDouble",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testDouble_Broken",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testDuckConversionWithMultipleConverters",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testDuration",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testDuration_Broken",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testFloat",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testFloat_Broken",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testGetBooleanConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testGetByteConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testGetByteConverter_Broken",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testGetCharConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testGetCharConverter_Broken",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testGetConverterSerialization",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testGetCustomConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testGetDonaldConverterWithLambdaConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testGetDonaldConverterWithMultipleLambdaConverters",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testGetDoubleConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testGetDoubleConverter_Broken",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testGetDuckConverterWithMultipleConverters",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testGetDurationConverter_Broken",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testGetDurationCoverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testGetFloatConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testGetFloatConverter_Broken",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testGetInstantConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testGetInstantConverter_Broken",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testGetIntConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testGetIntegerConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testGetIntegerConverter_Broken",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testGetLocalDateConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testGetLocalDateConverter_Broken",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testGetLocalDateTimeConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testGetLocalDateTimeConverter_Broken",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testGetLocalTimeConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testGetLocalTimeConverter_Broken",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testGetLongConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testGetLongConverter_Broken",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testGetOffsetDateTimeConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testGetOffsetDateTimeConverter_Broken",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testGetOffsetTimeConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testGetOffsetTimeConverter_Broken",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testGetShortConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testGetShortConverter_Broken",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testGetURIConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testGetURIConverterBroken",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testGetURLConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testGetURLConverterBroken",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testGetZoneOffsetConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testGetZoneOffsetConverter_Broken",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testGetbyteConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testGetcharConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testGetdoubleConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testGetfloatConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testGetlongConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testGetshortConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testInstant",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testInstant_Broken",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testInt",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testInteger",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testInteger_Broken",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testLocalDate",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testLocalDateTime",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testLocalDateTime_Broken",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testLocalDate_Broken",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testLocalTime",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testLocalTime_Broken",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testLong",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testLong_Broken",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testNoDonaldConverterByDefault",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testOffsetDateTime",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testOffsetDateTime_Broken",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testOffsetTime",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testOffsetTime_Broken",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testShort",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testShort_Broken",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testURIConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testURIConverterBroken",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testURLConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testURLConverterBroken",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testZoneOffset",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testZoneOffset_Broken",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testbyte",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testchar",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testdouble",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testfloat",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testlong",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ConverterTest",
+      "name": "testshort",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.CustomConfigSourceTest",
+      "name": "testConfigSourceProvider",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.CustomConfigSourceTest/surefire/TEST-org.eclipse.microprofile.config.tck.CustomConfigSourceTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.CustomConverterTest",
+      "name": "testBoolean",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.CustomConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.CustomConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.CustomConverterTest",
+      "name": "testBooleanPrimitive",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.CustomConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.CustomConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.CustomConverterTest",
+      "name": "testCharPrimitive",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.CustomConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.CustomConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.CustomConverterTest",
+      "name": "testCharacter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.CustomConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.CustomConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.CustomConverterTest",
+      "name": "testDouble",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.CustomConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.CustomConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.CustomConverterTest",
+      "name": "testDoublePrimitive",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.CustomConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.CustomConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.CustomConverterTest",
+      "name": "testGetBooleanConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.CustomConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.CustomConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.CustomConverterTest",
+      "name": "testGetBooleanPrimitiveConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.CustomConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.CustomConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.CustomConverterTest",
+      "name": "testGetCharPrimitiveConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.CustomConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.CustomConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.CustomConverterTest",
+      "name": "testGetCharacterConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.CustomConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.CustomConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.CustomConverterTest",
+      "name": "testGetDoubleConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.CustomConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.CustomConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.CustomConverterTest",
+      "name": "testGetDoublePrimitiveConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.CustomConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.CustomConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.CustomConverterTest",
+      "name": "testGetIntPrimitiveConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.CustomConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.CustomConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.CustomConverterTest",
+      "name": "testGetIntegerConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.CustomConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.CustomConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.CustomConverterTest",
+      "name": "testGetLongConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.CustomConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.CustomConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.CustomConverterTest",
+      "name": "testGetLongPrimitiveConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.CustomConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.CustomConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.CustomConverterTest",
+      "name": "testIntPrimitive",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.CustomConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.CustomConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.CustomConverterTest",
+      "name": "testInteger",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.CustomConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.CustomConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.CustomConverterTest",
+      "name": "testLong",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.CustomConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.CustomConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.CustomConverterTest",
+      "name": "testLongPrimitive",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.CustomConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.CustomConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ImplicitConverterTest",
+      "name": "testGetImplicitConverterCharSequenceParseConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ImplicitConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ImplicitConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ImplicitConverterTest",
+      "name": "testGetImplicitConverterCharSequenceParseJavaTimeConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ImplicitConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ImplicitConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ImplicitConverterTest",
+      "name": "testGetImplicitConverterEnumValueOfConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ImplicitConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ImplicitConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ImplicitConverterTest",
+      "name": "testGetImplicitConverterSquenceOfBeforeValueOfConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ImplicitConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ImplicitConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ImplicitConverterTest",
+      "name": "testGetImplicitConverterSquenceParseBeforeConstructorConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ImplicitConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ImplicitConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ImplicitConverterTest",
+      "name": "testGetImplicitConverterSquenceValueOfBeforeParseConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ImplicitConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ImplicitConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ImplicitConverterTest",
+      "name": "testGetImplicitConverterStringCtConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ImplicitConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ImplicitConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ImplicitConverterTest",
+      "name": "testGetImplicitConverterStringOfConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ImplicitConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ImplicitConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ImplicitConverterTest",
+      "name": "testGetImplicitConverterStringValueOfConverter",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ImplicitConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ImplicitConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ImplicitConverterTest",
+      "name": "testImplicitConverterCharSequenceParse",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ImplicitConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ImplicitConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ImplicitConverterTest",
+      "name": "testImplicitConverterCharSequenceParseJavaTime",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ImplicitConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ImplicitConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ImplicitConverterTest",
+      "name": "testImplicitConverterCharSequenceParseJavaTimeInjection",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ImplicitConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ImplicitConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ImplicitConverterTest",
+      "name": "testImplicitConverterEnumValueOf",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ImplicitConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ImplicitConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ImplicitConverterTest",
+      "name": "testImplicitConverterSquenceOfBeforeValueOf",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ImplicitConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ImplicitConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ImplicitConverterTest",
+      "name": "testImplicitConverterSquenceParseBeforeConstructor",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ImplicitConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ImplicitConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ImplicitConverterTest",
+      "name": "testImplicitConverterSquenceValueOfBeforeParse",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ImplicitConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ImplicitConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ImplicitConverterTest",
+      "name": "testImplicitConverterStringCt",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ImplicitConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ImplicitConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ImplicitConverterTest",
+      "name": "testImplicitConverterStringOf",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ImplicitConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ImplicitConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.ImplicitConverterTest",
+      "name": "testImplicitConverterStringValueOf",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.ImplicitConverterTest/surefire/TEST-org.eclipse.microprofile.config.tck.ImplicitConverterTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.PropertyExpressionsTest",
+      "name": "arrayEscapes",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.PropertyExpressionsTest/surefire/TEST-org.eclipse.microprofile.config.tck.PropertyExpressionsTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.PropertyExpressionsTest",
+      "name": "composedExpressions",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.PropertyExpressionsTest/surefire/TEST-org.eclipse.microprofile.config.tck.PropertyExpressionsTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.PropertyExpressionsTest",
+      "name": "defaultExpression",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.PropertyExpressionsTest/surefire/TEST-org.eclipse.microprofile.config.tck.PropertyExpressionsTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.PropertyExpressionsTest",
+      "name": "defaultExpressionComposed",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.PropertyExpressionsTest/surefire/TEST-org.eclipse.microprofile.config.tck.PropertyExpressionsTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.PropertyExpressionsTest",
+      "name": "defaultExpressionComposedEmpty",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.PropertyExpressionsTest/surefire/TEST-org.eclipse.microprofile.config.tck.PropertyExpressionsTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.PropertyExpressionsTest",
+      "name": "defaultExpressionEmpty",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.PropertyExpressionsTest/surefire/TEST-org.eclipse.microprofile.config.tck.PropertyExpressionsTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.PropertyExpressionsTest",
+      "name": "escape",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.PropertyExpressionsTest/surefire/TEST-org.eclipse.microprofile.config.tck.PropertyExpressionsTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.PropertyExpressionsTest",
+      "name": "escapeBraces",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.PropertyExpressionsTest/surefire/TEST-org.eclipse.microprofile.config.tck.PropertyExpressionsTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.PropertyExpressionsTest",
+      "name": "expressionMissing",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.PropertyExpressionsTest/surefire/TEST-org.eclipse.microprofile.config.tck.PropertyExpressionsTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.PropertyExpressionsTest",
+      "name": "infiniteExpansion",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.PropertyExpressionsTest/surefire/TEST-org.eclipse.microprofile.config.tck.PropertyExpressionsTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.PropertyExpressionsTest",
+      "name": "multipleExpansions",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.PropertyExpressionsTest/surefire/TEST-org.eclipse.microprofile.config.tck.PropertyExpressionsTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.PropertyExpressionsTest",
+      "name": "multipleExpressions",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.PropertyExpressionsTest/surefire/TEST-org.eclipse.microprofile.config.tck.PropertyExpressionsTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.PropertyExpressionsTest",
+      "name": "noExpression",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.PropertyExpressionsTest/surefire/TEST-org.eclipse.microprofile.config.tck.PropertyExpressionsTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.PropertyExpressionsTest",
+      "name": "noExpressionButConfigValue",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.PropertyExpressionsTest/surefire/TEST-org.eclipse.microprofile.config.tck.PropertyExpressionsTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.PropertyExpressionsTest",
+      "name": "noExpressionButOptional",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.PropertyExpressionsTest/surefire/TEST-org.eclipse.microprofile.config.tck.PropertyExpressionsTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.PropertyExpressionsTest",
+      "name": "noExpressionComposed",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.PropertyExpressionsTest/surefire/TEST-org.eclipse.microprofile.config.tck.PropertyExpressionsTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.PropertyExpressionsTest",
+      "name": "noExpressionComposedButConfigValue",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.PropertyExpressionsTest/surefire/TEST-org.eclipse.microprofile.config.tck.PropertyExpressionsTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.PropertyExpressionsTest",
+      "name": "noExpressionComposedButOptional",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.PropertyExpressionsTest/surefire/TEST-org.eclipse.microprofile.config.tck.PropertyExpressionsTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.PropertyExpressionsTest",
+      "name": "simpleExpression",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.PropertyExpressionsTest/surefire/TEST-org.eclipse.microprofile.config.tck.PropertyExpressionsTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.PropertyExpressionsTest",
+      "name": "withoutExpansion",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.PropertyExpressionsTest/surefire/TEST-org.eclipse.microprofile.config.tck.PropertyExpressionsTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.WarPropertiesLocationTest",
+      "name": "testReadPropertyInWar",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.WarPropertiesLocationTest/surefire/TEST-org.eclipse.microprofile.config.tck.WarPropertiesLocationTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.broken.ConfigPropertiesMissingPropertyInjectionTest",
+      "name": "test",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.broken.ConfigPropertiesMissingPropertyInjectionTest/surefire/TEST-org.eclipse.microprofile.config.tck.broken.ConfigPropertiesMissingPropertyInjectionTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.broken.MissingConverterOnInstanceInjectionTest",
+      "name": "test",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.broken.MissingConverterOnInstanceInjectionTest/surefire/TEST-org.eclipse.microprofile.config.tck.broken.MissingConverterOnInstanceInjectionTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.broken.MissingValueOnInstanceInjectionTest",
+      "name": "test",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.broken.MissingValueOnInstanceInjectionTest/surefire/TEST-org.eclipse.microprofile.config.tck.broken.MissingValueOnInstanceInjectionTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.broken.MissingValueOnObserverMethodInjectionTest",
+      "name": "test",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.broken.MissingValueOnObserverMethodInjectionTest/surefire/TEST-org.eclipse.microprofile.config.tck.broken.MissingValueOnObserverMethodInjectionTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.broken.WrongConverterOnInstanceInjectionTest",
+      "name": "test",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.broken.WrongConverterOnInstanceInjectionTest/surefire/TEST-org.eclipse.microprofile.config.tck.broken.WrongConverterOnInstanceInjectionTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.configsources.DefaultConfigSourceOrdinalTest",
+      "name": "testOrdinalForEnv",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.configsources.DefaultConfigSourceOrdinalTest/surefire/TEST-org.eclipse.microprofile.config.tck.configsources.DefaultConfigSourceOrdinalTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.configsources.DefaultConfigSourceOrdinalTest",
+      "name": "testOrdinalForSystemProps",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.configsources.DefaultConfigSourceOrdinalTest/surefire/TEST-org.eclipse.microprofile.config.tck.configsources.DefaultConfigSourceOrdinalTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.converters.NullConvertersTest",
+      "name": "nulls",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.converters.NullConvertersTest/surefire/TEST-org.eclipse.microprofile.config.tck.converters.NullConvertersTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.converters.convertToNull.ConvertedNullValueBrokenInjectionTest",
+      "name": "test",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.converters.convertToNull.ConvertedNullValueBrokenInjectionTest/surefire/TEST-org.eclipse.microprofile.config.tck.converters.convertToNull.ConvertedNullValueBrokenInjectionTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.converters.convertToNull.ConvertedNullValueTest",
+      "name": "testDefaultValueNotUsed",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.converters.convertToNull.ConvertedNullValueTest/surefire/TEST-org.eclipse.microprofile.config.tck.converters.convertToNull.ConvertedNullValueTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.converters.convertToNull.ConvertedNullValueTest",
+      "name": "testGetOptionalValue",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.converters.convertToNull.ConvertedNullValueTest/surefire/TEST-org.eclipse.microprofile.config.tck.converters.convertToNull.ConvertedNullValueTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.converters.convertToNull.ConvertedNullValueTest",
+      "name": "testGetValue",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.converters.convertToNull.ConvertedNullValueTest/surefire/TEST-org.eclipse.microprofile.config.tck.converters.convertToNull.ConvertedNullValueTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTest",
+      "name": "test",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTest/surefire/TEST-org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup",
+      "name": "testBackslashCommaStringGetOptionalValue",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup/surefire/TEST-org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup",
+      "name": "testBackslashCommaStringGetOptionalValueAsArrayOrList",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup/surefire/TEST-org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup",
+      "name": "testBackslashCommaStringGetValue",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup/surefire/TEST-org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup",
+      "name": "testBackslashCommaStringGetValueArray",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup/surefire/TEST-org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup",
+      "name": "testCommaBarStringGetOptionalValues",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup/surefire/TEST-org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup",
+      "name": "testCommaBarStringGetValue",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup/surefire/TEST-org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup",
+      "name": "testCommaBarStringGetValueArray",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup/surefire/TEST-org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup",
+      "name": "testCommaStringGetOptionalValue",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup/surefire/TEST-org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup",
+      "name": "testCommaStringGetValue",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup/surefire/TEST-org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup",
+      "name": "testCommaStringGetValueArray",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup/surefire/TEST-org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup",
+      "name": "testDoubleCommaStringGetOptionalValues",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup/surefire/TEST-org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup",
+      "name": "testDoubleCommaStringGetValue",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup/surefire/TEST-org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup",
+      "name": "testDoubleCommaStringGetValueArray",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup/surefire/TEST-org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup",
+      "name": "testEmptyStringGetOptionalValue",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup/surefire/TEST-org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup",
+      "name": "testEmptyStringGetValue",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup/surefire/TEST-org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup",
+      "name": "testEmptyStringGetValueArray",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup/surefire/TEST-org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup",
+      "name": "testFooBarStringGetOptionalValues",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup/surefire/TEST-org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup",
+      "name": "testFooBarStringGetValue",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup/surefire/TEST-org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup",
+      "name": "testFooBarStringGetValueArray",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup/surefire/TEST-org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup",
+      "name": "testFooCommaStringGetOptionalValues",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup/surefire/TEST-org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup",
+      "name": "testFooCommaStringGetValue",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup/surefire/TEST-org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup",
+      "name": "testFooCommaStringGetValueArray",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup/surefire/TEST-org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup",
+      "name": "testMissingStringGetOptionalValue",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup/surefire/TEST-org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup",
+      "name": "testMissingStringGetValue",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup/surefire/TEST-org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup",
+      "name": "testMissingStringGetValueArray",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup/surefire/TEST-org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup",
+      "name": "testSpaceStringGetOptionalValue",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup/surefire/TEST-org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup",
+      "name": "testSpaceStringGetValue",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup/surefire/TEST-org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup",
+      "name": "testSpaceStringGetValueArray",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup/surefire/TEST-org.eclipse.microprofile.config.tck.emptyvalue.EmptyValuesTestProgrammaticLookup.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.profile.ConfigPropertyFileProfileTest",
+      "name": "testConfigProfileWithDev",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.profile.ConfigPropertyFileProfileTest/surefire/TEST-org.eclipse.microprofile.config.tck.profile.ConfigPropertyFileProfileTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.profile.DevConfigProfileTest",
+      "name": "testConfigProfileWithDev",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.profile.DevConfigProfileTest/surefire/TEST-org.eclipse.microprofile.config.tck.profile.DevConfigProfileTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.profile.InvalidConfigProfileTest",
+      "name": "testConfigProfileWithDev",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.profile.InvalidConfigProfileTest/surefire/TEST-org.eclipse.microprofile.config.tck.profile.InvalidConfigProfileTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.profile.OverrideConfigProfileTest",
+      "name": "testConfigProfileWithDevAndOverride",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.profile.OverrideConfigProfileTest/surefire/TEST-org.eclipse.microprofile.config.tck.profile.OverrideConfigProfileTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.profile.ProdProfileTest",
+      "name": "testConfigProfileWithDev",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.profile.ProdProfileTest/surefire/TEST-org.eclipse.microprofile.config.tck.profile.ProdProfileTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.profile.TestConfigProfileTest",
+      "name": "testConfigProfileWithDev",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.profile.TestConfigProfileTest/surefire/TEST-org.eclipse.microprofile.config.tck.profile.TestConfigProfileTest.xml"
+    },
+    {
+      "classname": "org.eclipse.microprofile.config.tck.profile.TestCustomConfigProfile",
+      "name": "testConfigProfileWithDev",
+      "status": "passed",
+      "report": "classes/org.eclipse.microprofile.config.tck.profile.TestCustomConfigProfile/surefire/TEST-org.eclipse.microprofile.config.tck.profile.TestCustomConfigProfile.xml"
+    }
+  ],
+  "archiveIsolation": {
+    "tests": 7,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "file": "TEST-com.guicedee.tck.isolation.ArchiveIsolationIT.xml",
+    "sha256": "d49694003b1fa438bb2ea43564182c59a783fa391a480c6abdf8eec07aab8629",
+    "cases": [
+      "deployFirst",
+      "insideFirst",
+      "insideSecond",
+      "replaceFirst",
+      "insideReplacement",
+      "secondStayedLive",
+      "removeFirst"
+    ]
+  },
+  "productCommit": "a086e870325abd50a379d9e9cc691aec86fd1fe9",
+  "healthRegression": {
+    "runId": "health-4.0.2-config-regression-jpms",
+    "counts": {
+      "passed": 28,
+      "failed": 0,
+      "skipped": 0
+    },
+    "selectedClasses": 20,
+    "manifestSha256": "735c52c4890c59f2ea075b660de409e0d24d83be828b01f29f375515b8257e3b",
+    "surefireXml": [
+      {
+        "file": "classes/org.eclipse.microprofile.health.tck.CDIProducedProceduresTest/surefire/TEST-org.eclipse.microprofile.health.tck.CDIProducedProceduresTest.xml",
+        "sha256": "92a2fe380756a928cef117a441c7e100e16f43c5a87f2b819f7b64f9fbdea831"
+      },
+      {
+        "file": "classes/org.eclipse.microprofile.health.tck.ConfigTest/surefire/TEST-org.eclipse.microprofile.health.tck.ConfigTest.xml",
+        "sha256": "5ae1c2d15bc12f5be0fef6a738a0e63371841e94d3fc51e713afd5e5553e8e66"
+      },
+      {
+        "file": "classes/org.eclipse.microprofile.health.tck.DelayedCheckTest/surefire/TEST-org.eclipse.microprofile.health.tck.DelayedCheckTest.xml",
+        "sha256": "8cd1a8830f0d87625c86d34477270814eff6c007446b43c02aa62f8e5c4af387"
+      },
+      {
+        "file": "classes/org.eclipse.microprofile.health.tck.DelegateHealthSuccessfulTest/surefire/TEST-org.eclipse.microprofile.health.tck.DelegateHealthSuccessfulTest.xml",
+        "sha256": "e23a492ee49bd398b8534985de01c2c4f15bd9c355dd1fc284fafb1480cd78f2"
+      },
+      {
+        "file": "classes/org.eclipse.microprofile.health.tck.EnforceQualifierTest/surefire/TEST-org.eclipse.microprofile.health.tck.EnforceQualifierTest.xml",
+        "sha256": "13a61d8d254a7ea423864f64b7d54e2820a3d90bc793c95f2f8e906538d2215b"
+      },
+      {
+        "file": "classes/org.eclipse.microprofile.health.tck.HealthCheckResponseAttributesTest/surefire/TEST-org.eclipse.microprofile.health.tck.HealthCheckResponseAttributesTest.xml",
+        "sha256": "d6b4f930f9a40c4c291078f11d4efeb7d5206a29a70987b56f855b3dfd843e0e"
+      },
+      {
+        "file": "classes/org.eclipse.microprofile.health.tck.HealthCheckResponseValidationTest/surefire/TEST-org.eclipse.microprofile.health.tck.HealthCheckResponseValidationTest.xml",
+        "sha256": "6a5fd231bb720675780d8d87dd7bca4ba9420fbbce473b7f2b65decf7c93ac76"
+      },
+      {
+        "file": "classes/org.eclipse.microprofile.health.tck.JsonSchemaValidationTest/surefire/TEST-org.eclipse.microprofile.health.tck.JsonSchemaValidationTest.xml",
+        "sha256": "e5b4816289fbc60b0e93cd21311121fc070bd0226f7f985015d588362214a6fe"
+      },
+      {
+        "file": "classes/org.eclipse.microprofile.health.tck.MultipleLivenessFailedTest/surefire/TEST-org.eclipse.microprofile.health.tck.MultipleLivenessFailedTest.xml",
+        "sha256": "07bd2629efb4aee6114e7bcc34eda2286c63c69c3878f137c0462811cab30a81"
+      },
+      {
+        "file": "classes/org.eclipse.microprofile.health.tck.MultipleProceduresFailedTest/surefire/TEST-org.eclipse.microprofile.health.tck.MultipleProceduresFailedTest.xml",
+        "sha256": "d881c9957b3af658813e284578d056f999e246766afad98d8ccf4fd730d82301"
+      },
+      {
+        "file": "classes/org.eclipse.microprofile.health.tck.MultipleReadinessFailedTest/surefire/TEST-org.eclipse.microprofile.health.tck.MultipleReadinessFailedTest.xml",
+        "sha256": "e879aa07c33d395188b42f7eaf65642a581d2ef7a821039f48eacac10ea87f8e"
+      },
+      {
+        "file": "classes/org.eclipse.microprofile.health.tck.MultipleStartupFailedTest/surefire/TEST-org.eclipse.microprofile.health.tck.MultipleStartupFailedTest.xml",
+        "sha256": "2c277bbacb645767b2ec41d007ecf3517ecea87923bf2812646bd711dbc94c63"
+      },
+      {
+        "file": "classes/org.eclipse.microprofile.health.tck.NoProcedureSuccessfulTest/surefire/TEST-org.eclipse.microprofile.health.tck.NoProcedureSuccessfulTest.xml",
+        "sha256": "7c2b0825e267b14afa8e7cdba2e5ef02bb569c3705c0c545261183d4aff72fc1"
+      },
+      {
+        "file": "classes/org.eclipse.microprofile.health.tck.OnlySuccessfulProcedureTest/surefire/TEST-org.eclipse.microprofile.health.tck.OnlySuccessfulProcedureTest.xml",
+        "sha256": "40853009a97174c38362bd6350cfa59da98545bd3ccd6054cf3d982166d89658"
+      },
+      {
+        "file": "classes/org.eclipse.microprofile.health.tck.SingleLivenessFailedTest/surefire/TEST-org.eclipse.microprofile.health.tck.SingleLivenessFailedTest.xml",
+        "sha256": "291999bac7d54647c5649d8155b1e609369631a91122e0e63c8eca84841f29f2"
+      },
+      {
+        "file": "classes/org.eclipse.microprofile.health.tck.SingleLivenessSuccessfulTest/surefire/TEST-org.eclipse.microprofile.health.tck.SingleLivenessSuccessfulTest.xml",
+        "sha256": "66d2854366901b1cf6aa6cc7a47b327997a63ef1c042616d3e85b37f61859428"
+      },
+      {
+        "file": "classes/org.eclipse.microprofile.health.tck.SingleReadinessFailedTest/surefire/TEST-org.eclipse.microprofile.health.tck.SingleReadinessFailedTest.xml",
+        "sha256": "f0c16ee3c285d738603bd04342d9f66c53502a042c3203f4b55c64f63e5c9d84"
+      },
+      {
+        "file": "classes/org.eclipse.microprofile.health.tck.SingleReadinessSuccessfulTest/surefire/TEST-org.eclipse.microprofile.health.tck.SingleReadinessSuccessfulTest.xml",
+        "sha256": "2701e1f51ebf2ad03cdb1443f5bba3502b43cc776cabb270e877b265a28cb3e8"
+      },
+      {
+        "file": "classes/org.eclipse.microprofile.health.tck.SingleStartupFailedTest/surefire/TEST-org.eclipse.microprofile.health.tck.SingleStartupFailedTest.xml",
+        "sha256": "cb57cb4c0a5ded19e1563251fc289c9de8d52442ce5d0f66d7b4e180f5e1f592"
+      },
+      {
+        "file": "classes/org.eclipse.microprofile.health.tck.SingleStartupSuccessfulTest/surefire/TEST-org.eclipse.microprofile.health.tck.SingleStartupSuccessfulTest.xml",
+        "sha256": "4cb454d759488de565aa59999a710d35ef8297d0f5ecf3d099415db5c30e3f5c"
+      }
+    ]
+  }
+}
