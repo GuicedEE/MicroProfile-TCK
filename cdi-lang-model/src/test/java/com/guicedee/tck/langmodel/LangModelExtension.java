@@ -6,11 +6,20 @@ import jakarta.enterprise.lang.model.declarations.ClassInfo;
 import org.jboss.cdi.lang.model.tck.LangModelVerifier;
 
 public final class LangModelExtension implements BuildCompatibleExtension {
-    static int invocations;
+    private static int invocations;
+
+    static {
+        // The in-process protocol defines a new module-layer loader.
+        LangModelExtension.class.getClassLoader().setPackageAssertionStatus(LangModelVerifier.class.getPackageName(), true);
+    }
 
     @Enhancement(types = LangModelVerifier.class)
     public void verify(ClassInfo model) {
         LangModelVerifier.verify(model);
         invocations++;
+    }
+
+    public static int invocationCount() {
+        return invocations;
     }
 }
