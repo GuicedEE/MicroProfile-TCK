@@ -95,7 +95,7 @@ The classpath lanes use the embedded Local protocol and load the deployment in a
 
 Some upstream TCKs declare their APIs as provided dependencies. The harness supplies these test APIs, not implementations; their presence does not prove Guiced bundles them. The signature suite separately checks the annotations API version currently supplied by Guiced.
 
-`prepare_core.py` downloads the [official Core Profile distribution](https://download.eclipse.org/jakartaee/coreprofile/10.0/jakarta-core-profile-tck-10.0.1.zip), verifies its pinned SHA-256 and installs its support artifacts locally. Upstream binaries and tests are not rewritten or committed.
+`prepare_core.py` downloads the official Core Profile distribution, verifies its pinned SHA-256 and installs its support artifacts locally. The official lane uses the published integration JAR byte for byte. [Core Profile 10.0.1 distribution](https://download.eclipse.org/jakartaee/coreprofile/10.0/jakarta-core-profile-tck-10.0.1.zip)
 
 ### Core Profile 10 integration on JPMS
 
@@ -112,6 +112,20 @@ python scripts/run_tcks.py --suite core-profile --isolate-suite core-profile \
 ```
 
 The runner checks each runtime JAR against the manifest and launches deployments with the full module path. The worker loads each application archive in a child module layer so its service providers can be found alongside the platform defaults. The Arquillian controller uses the RESTEasy client and JSON-B binding for its HTTP requests, following the example in the official distribution. The archive worker receives the product modules and the packaged test support. Its classpath excludes the controller dependencies. The run reconciles Surefire's method names against the 13 pinned integration methods and retains the raw XML under `target/runs/<run-id>/`.
+
+#### StackWalker diagnostic on JDK 25
+
+The Core Profile 10.0.1 helper that records JSON provider calls creates a `StackWalker` without `RETAIN_CLASS_REFERENCE` and then tries to read each frame's method descriptor. Three methods stop there on JDK 25. Jakarta accepted the corresponding challenge for Core Profile 11. [Upstream correction](https://github.com/jakartaee/platform-tck/commit/9597841d73e5ad16569161a9ae5951fb0665e707) · [Challenge #2730](https://github.com/jakartaee/platform-tck/issues/2730)
+
+To check the integration behavior with the one-line correction, run the full selection with a separate run ID and ports.
+
+```sh
+python scripts/run_tcks.py --suite core-profile --isolate-suite core-profile \
+  --run-id candidate-core-profile-stackwalker --class-jobs 4 --port-base 45210 \
+  --jvm-args-file target/jpms-core-profile/jvm.args --core-profile-stackwalker-diagnostic
+```
+
+The diagnostic compiles the Apache-licensed integration sources from the checksum-verified distribution into a separate local Maven artifact. The one-line change is confined to the StackWalker helper. The evidence records the official binary, source and diagnostic JAR checksums and the upstream correction. Use the official lane for acceptance evidence. The diagnostic results carry no Core Profile 10 compatibility credit.
 
 ## Change policy
 

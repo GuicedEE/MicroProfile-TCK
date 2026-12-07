@@ -11,6 +11,7 @@ import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+import core_profile_stackwalker
 from maven import MAVEN, ROOT
 
 
@@ -23,8 +24,21 @@ def core_profile_selection(cases, inventory):
                 unexpected=sorted(f'{cls}#{method}' for cls, method in (reported - expected).elements()))
 
 
-def suite_maven_profiles(suite_id, jvm_args_file):
-    return ['-Pcore-profile-jpms-client'] if suite_id == 'core-profile' and jvm_args_file else []
+def suite_maven_options(suite, jvm_args_file):
+    if suite['id'] != 'core-profile':
+        return []
+    options = ['-Pcore-profile-jpms-client'] if jvm_args_file else []
+    if suite.get('stackwalkerDiagnostic'):
+        options.append(f'-Dcore.profile.integration.artifact={core_profile_stackwalker.DIAGNOSTIC_ARTIFACT}')
+    return options
+
+
+def core_profile_artifacts_match(records, expected):
+    _, official, version = expected['officialCoordinate'].split(':')
+    variants = {f'{official}-{version}.jar', f'{core_profile_stackwalker.DIAGNOSTIC_ARTIFACT}-{version}.jar'}
+    selected = [entry for entry in records if Path(entry['path']).name in variants]
+    return (len(selected) == 1 and Path(selected[0]['path']).name == expected['filename']
+            and selected[0]['sha256'] == expected['sha256'])
 
 
 def parse_reports(reports):
@@ -70,7 +84,7 @@ def execute(suite, run, timeout, port, test_class=None, suite_xml=None, jvm_args
             command.append(f'-Dtck.cdi.suite={suite_xml}')
     # Concurrent Maven processes must never clean another fork's launcher directory.
     fork_id = hashlib.sha256(str(folder.resolve()).encode()).hexdigest()[:16]
-    command.extend([f'-DtempDir=surefire-{fork_id}', *suite_maven_profiles(name, jvm_args_file)])
+    command.extend([f'-DtempDir=surefire-{fork_id}', *suite_maven_options(suite, jvm_args_file)])
     if jvm_args_file: command.append(f'-Dtck.jvm.args=@"{Path(jvm_args_file).as_posix()}"')
     start=time.monotonic()
     with log.open('w',encoding='utf-8') as stream:
@@ -124,6 +138,8 @@ def main():
     parser.add_argument('--isolate-suite',action='append',default=[])
     parser.add_argument('--class-timeout',type=int,default=240);parser.add_argument('--class-jobs',type=int,default=2)
     parser.add_argument('--jvm-args-file',type=Path)
+    parser.add_argument('--core-profile-stackwalker-diagnostic', action='store_true',
+                        help='run the full Core integration selection with the local StackWalker helper correction')
     args=parser.parse_args()
     if args.jvm_args_file:
         args.jvm_args_file=args.jvm_args_file.resolve(strict=True)
@@ -134,6 +150,8 @@ def main():
         suites=[r for r in suites if r['id'] in args.suite]
     if min(args.jobs,args.timeout,args.class_timeout,args.class_jobs)<1:parser.error('jobs and timeout must be positive')
     if set(args.isolate_suite)-{s['id'] for s in suites}:parser.error('Isolation suite must be in the selected matrix')
+    if args.core_profile_stackwalker_diagnostic and (args.suite != ['core-profile'] or not args.jvm_args_file):
+        parser.error('--core-profile-stackwalker-diagnostic requires --suite core-profile and JPMS JVM arguments')
     from run_classes import execute_classes, selection_candidates
     inventories={r['id']:r for r in json.loads((ROOT/'reports/inventory.json').read_text())}
     ports={};next_port=args.port_base
@@ -144,6 +162,17 @@ def main():
     run_id=args.run_id or datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ')
     if Path(run_id).name!=run_id or run_id in ('.','..'):parser.error('run-id must be a directory name')
     run=ROOT/'target/runs'/run_id;run.mkdir(parents=True,exist_ok=False)
+    core_input = None
+    if any(suite['id'] == 'core-profile' for suite in suites):
+        inventory = inventories['core-profile']
+        coordinate = inventory['coordinate']
+        _, artifact, version = coordinate.split(':')
+        core_input = dict(mode='official', coordinate=coordinate, filename=f'{artifact}-{version}.jar',
+                          sha256=inventory['sha256'])
+        if args.core_profile_stackwalker_diagnostic:
+            core_input = core_profile_stackwalker.prepare(run / 'stackwalker-diagnostic', inventory['sha256'])
+            suites = [dict(suites[0], stackwalkerDiagnostic=True)]
+        core_input['officialCoordinate'] = coordinate
     metadata=dict(matrix=matrix,startedUTC=datetime.datetime.now(datetime.timezone.utc).isoformat(),
                   gitHead=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
                   gitStatus=subprocess.check_output(['git','status','--porcelain'],cwd=ROOT,text=True),
@@ -151,6 +180,7 @@ def main():
                   maven=subprocess.run([MAVEN,'-version'],capture_output=True,text=True).stdout,
                   matrixSha256=hashlib.sha256((ROOT/'matrix.json').read_bytes()).hexdigest(),
                   isolatedSuites=args.isolate_suite,classTimeoutSeconds=args.class_timeout,classJobs=args.class_jobs,
+                  coreProfileInput=core_input,
                   jvmArgumentsFile=str(args.jvm_args_file) if args.jvm_args_file else None,
                   jvmArgumentsSha256=hashlib.sha256(args.jvm_args_file.read_bytes()).hexdigest() if args.jvm_args_file else None)
     (run/'environment.json').write_text(json.dumps(metadata,indent=2)+'\n')
@@ -162,15 +192,21 @@ def main():
         if row['id'] == 'core-profile':
             selection = core_profile_selection(row['cases'], inventories['core-profile'])
             row['selection'] = selection
+            row['coreProfileInput'] = core_input
+            artifacts = run / 'core-profile/artifacts.json'
+            if artifacts.is_file() and not core_profile_artifacts_match(json.loads(artifacts.read_text()), core_input):
+                row['issues'].append(dict(kind='ARTIFACT_MISMATCH', message='Core Profile integration artifact does not match the run input'))
             if selection['missing'] or selection['unexpected']:
                 row['issues'].append(dict(kind='TEST_SELECTION_MISMATCH', message='The reported invocations differ from the pinned integration selection'))
-                if row['status'] == 'PASSED_DIAGNOSTIC':
-                    row.update(status='FAILED', exitCode=1)
+            if row['issues'] and row['status'] == 'PASSED_DIAGNOSTIC':
+                row.update(status='FAILED', exitCode=1)
             result_path = run / 'core-profile/result.json'
             result_path.write_text(json.dumps(row, indent=2) + '\n')
     (run/'summary.json').write_text(json.dumps(rows,indent=2)+'\n')
-    lines=['# TCK run '+run_id,'','Diagnostic counts from Surefire testcase records.','',
-           '| Suite | Status | Passed | Failed | Skipped |','| --- | --- | ---: | ---: | ---: |']
+    lines=['# TCK run '+run_id,'','Diagnostic counts from Surefire testcase records.','']
+    if args.core_profile_stackwalker_diagnostic:
+        lines += ['Core Profile used a locally corrected StackWalker helper. These results are diagnostic only.', '']
+    lines += ['| Suite | Status | Passed | Failed | Skipped |','| --- | --- | ---: | ---: | ---: |']
     for r in rows:lines.append(f"| {r['id']} | {r['status']} | {r['counts']['passed']} | {r['counts']['failed']} | {r['counts']['skipped']} |")
     lines+=['','A skipped or unexecuted test is not a pass. `PASSED_DIAGNOSTIC` is not certification.','',
             'Per-test records, failure signatures, commands and raw XML/logs are retained beside this file.','']

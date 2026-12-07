@@ -8,6 +8,9 @@
     <relativePath>../pom.xml</relativePath>
   </parent>
   <artifactId>core-profile</artifactId>
+  <properties>
+    <core.profile.integration.artifact>core-profile-tck-impl</core.profile.integration.artifact>
+  </properties>
   <dependencies>
     <dependency>
       <groupId>org.junit.jupiter</groupId>
@@ -23,7 +26,7 @@
     </dependency>
     <dependency>
       <groupId>jakarta.ee.tck.coreprofile</groupId>
-      <artifactId>core-profile-tck-impl</artifactId>
+      <artifactId>${core.profile.integration.artifact}</artifactId>
       <version>10.0.1</version>
       <scope>test</scope>
     </dependency>
@@ -75,7 +78,7 @@
             <exclude>**/package-info.class</exclude>
           </excludes>
           <dependenciesToScan>
-            <dependency>jakarta.ee.tck.coreprofile:core-profile-tck-impl</dependency>
+            <dependency>jakarta.ee.tck.coreprofile:${core.profile.integration.artifact}</dependency>
           </dependenciesToScan>
         </configuration>
       </plugin>
