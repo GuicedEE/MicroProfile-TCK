@@ -26,7 +26,11 @@ def deployment_arguments(suite, roots, in_memory_telemetry=False):
         arguments.append('-Dtck.deployment.support=com.guicedee.tck.porting.GuicedEEBeans')
         properties.append('tck.cdi.parameters')
     if suite == 'config':
-        arguments.append('-Dtck.deployment.support=org.hamcrest.Matcher')
+        # Negative deployments can omit Arquillian auxiliaries while still containing test classes.
+        arguments.append('-Dtck.deployment.support=' + ','.join([
+            'org.hamcrest.Matcher', 'org.jboss.arquillian.testng.Arquillian',
+            'org.jboss.shrinkwrap.api.Archive', 'org.testng.ITestResult',
+        ]))
         properties.extend(['mp.config.profile', 'config_ordinal', 'mp.tck.prop.dummy', 'customer.hobby'])
     if properties:
         arguments.append('-Dtck.deployment.properties=' + ','.join(properties))
