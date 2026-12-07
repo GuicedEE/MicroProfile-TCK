@@ -17,6 +17,7 @@ The run records JUnit’s selected methods, the resolved artifact hashes, and Su
 See the [full JPMS rerun and focused follow-up](../reports/jakarta-rest-3.1.5-jpms.md).
 The [client and builders rerun](../reports/jakarta-rest-3.1.5-client-builders.md) covers the expanded runtime and the linked-image probe.
 The [server routing rerun](../reports/jakarta-rest-3.1.5-routing.md) covers application selection, URI templates, HTTP and media matching, and subresource locators.
+The [application exception mapping rerun](../reports/jakarta-rest-3.1.5-exception-mapping.md) covers all 39 request-matching cases and the registered provider path.
 
 Run `python scripts/run_tcks.py --suite jakarta-rest` for the wider inventory diagnostic.
 See the [baseline](../reports/baseline-2026-10-23/README.md) and [work register](../reports/WORK_REGISTER.md).
