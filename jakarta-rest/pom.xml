@@ -251,6 +251,7 @@
       <id>jakarta-rest-core-profile</id>
       <properties>
         <tck.rest.selection>ee.jakarta.tck.coreprofile.rs.CoreProfileRestTCKSuite</tck.rest.selection>
+        <tck.fork.timeout>1680</tck.fork.timeout>
       </properties>
       <dependencies>
         <dependency>
