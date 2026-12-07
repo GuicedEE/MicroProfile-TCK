@@ -62,7 +62,10 @@ final class ArchiveRuntime implements AutoCloseable {
                 "--add-modules", deploymentLayer ? modules : modules + "," + moduleName,
                 "-DHTTP_HOST=" + host, "-DHTTP_PORT=" + port, "-DHTTPS_ENABLED=false"));
         if (!deploymentLayer) command.addAll(List.of("--add-reads", "com.google.guice=" + moduleName));
-        if (!contextPath.equals("/")) command.add("-DREST_CONTEXT_PATH=" + contextPath);
+        if (!contextPath.equals("/")) {
+            command.add("-DREST_CONTEXT_PATH=" + contextPath);
+            ArchiveRestApplication.configure(root.resolve("WEB-INF/web.xml"), command);
+        }
         for (String name : System.getProperty("tck.deployment.properties", "").split(",")) {
             if (!name.isBlank() && System.getProperty(name) != null) command.add("-D" + name + "=" + System.getProperty(name));
         }
