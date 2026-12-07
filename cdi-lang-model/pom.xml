@@ -54,7 +54,7 @@
         </dependencies>
         <configuration>
           <includes>
-            <include>com/guicedee/tck/LanguageModelVerificationTest.java</include>
+            <include>com/guicedee/tck/langmodel/LanguageModelVerificationTest.java</include>
           </includes>
           <excludes>
             <exclude>**/package-info.class</exclude>

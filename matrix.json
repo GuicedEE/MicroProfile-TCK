@@ -189,7 +189,7 @@
       "runtime": "cdi",
       "engine": "testng",
       "category": "jakarta-core-prerequisite",
-      "factory": "com.guicedee.tck.LanguageModelVerificationTest"
+      "factory": "com.guicedee.tck.langmodel.LanguageModelVerificationTest"
     },
     {
       "id": "jakarta-rest",
