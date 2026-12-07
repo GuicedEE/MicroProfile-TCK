@@ -12,7 +12,7 @@ from pathlib import Path
 
 from maven import MAVEN, ROOT
 from prepare_core import CDI_CHALLENGE_485, CDI_EXCLUDED_CLASS, CDI_SUITE
-from run_tcks import execute
+from run_tcks import execute, suite_maven_profiles
 
 
 def selections(suite, inventory):
@@ -99,7 +99,8 @@ def execute_classes(suite,run,timeout,port,jobs,jvm_args_file=None):
     classes=selection_candidates(suite,inventory)
     folder=run/suite['id'];folder.mkdir();(folder/'classes').mkdir()
     command=[MAVEN,'-B','-ntp','-f',str(ROOT/suite['id']/'pom.xml'),
-             'dependency:build-classpath','test-compile',f'-Dmdep.outputFile={folder/"classpath.txt"}']
+             'dependency:build-classpath','test-compile',f'-Dmdep.outputFile={folder/"classpath.txt"}',
+             *suite_maven_profiles(suite['id'], jvm_args_file)]
     try:
         with (folder/'prepare.log').open('w') as stream:
             subprocess.run(command,cwd=ROOT,stdout=stream,stderr=subprocess.STDOUT,check=True,timeout=600)

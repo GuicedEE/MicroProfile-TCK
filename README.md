@@ -97,6 +97,22 @@ Some upstream TCKs declare their APIs as provided dependencies. The harness supp
 
 `prepare_core.py` downloads the [official Core Profile distribution](https://download.eclipse.org/jakartaee/coreprofile/10.0/jakarta-core-profile-tck-10.0.1.zip), verifies its pinned SHA-256 and installs its support artifacts locally. Upstream binaries and tests are not rewritten or committed.
 
+### Core Profile 10 integration on JPMS
+
+Run on Linux x86-64 with JDK 25. Use the Maven repository and `core-profile-10-modulepath.json` from the [DevelopmentSuite runtime replay](https://github.com/GuicedEE/DevelopmentSuite/tree/master/tools/tck-runtime). Run the commands from this checkout after installing the harness and the official TCK artifacts into that repository.
+
+```sh
+export MAVEN_ARGS="-Dmaven.repo.local=$runtime_repository -nsu"
+python scripts/prepare_jpms.py --suite core-profile \
+  --runtime-manifest "$replay_evidence/core-profile-10-modulepath.json" \
+  --runtime-repository "$runtime_repository"
+python scripts/run_tcks.py --suite core-profile --isolate-suite core-profile \
+  --run-id candidate-core-profile --class-jobs 4 --port-base 45200 \
+  --jvm-args-file target/jpms-core-profile/jvm.args
+```
+
+The runner checks each runtime JAR against the manifest and launches deployments with the full module path. The Arquillian controller uses the RESTEasy client and JSON-B binding for its HTTP requests, following the example in the official distribution. The archive worker receives the product modules and the packaged test support. Its classpath excludes the controller dependencies. The run reconciles Surefire's method names against the 13 pinned integration methods and retains the raw XML under `target/runs/<run-id>/`.
+
 ## Change policy
 
 During baseline establishment, edit this repository only. Guiced implementation repairs are a later phase. Do not suppress failures, introduce reference implementations to obtain green results, or treat missing reports as success. Distinguish harness defects, API-version mismatches and confirmed runtime failures.

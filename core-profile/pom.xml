@@ -81,4 +81,40 @@
       </plugin>
     </plugins>
   </build>
+  <profiles>
+    <profile>
+      <id>core-profile-jpms-client</id>
+      <properties>
+        <resteasy.client.version>6.2.20.Final</resteasy.client.version>
+      </properties>
+      <!-- The separate Arquillian controller uses these for client-side HTTP tests. -->
+      <dependencies>
+        <dependency>
+          <groupId>org.jboss.resteasy</groupId>
+          <artifactId>resteasy-client</artifactId>
+          <version>${resteasy.client.version}</version>
+          <scope>test</scope>
+        </dependency>
+        <dependency>
+          <groupId>org.jboss.resteasy</groupId>
+          <artifactId>resteasy-json-binding-provider</artifactId>
+          <version>${resteasy.client.version}</version>
+          <scope>test</scope>
+        </dependency>
+      </dependencies>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-surefire-plugin</artifactId>
+            <configuration>
+              <systemPropertyVariables>
+                <jakarta.ws.rs.ext.RuntimeDelegate>org.jboss.resteasy.core.providerfactory.ResteasyProviderFactoryImpl</jakarta.ws.rs.ext.RuntimeDelegate>
+              </systemPropertyVariables>
+            </configuration>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
 </project>

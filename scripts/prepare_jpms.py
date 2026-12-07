@@ -8,10 +8,55 @@ import subprocess
 from maven import MAVEN, ROOT
 
 
+def prepare_core_profile(manifest, repository):
+    nodes = json.loads(manifest.read_text(encoding='utf-8'))
+    if not nodes:
+        raise ValueError('The Core Profile runtime manifest is empty')
+    paths = []
+    for node in nodes:
+        path = (repository / node['path']).resolve(strict=True)
+        with path.open('rb') as jar:
+            digest = hashlib.file_digest(jar, 'sha256').hexdigest()
+        if digest != node['sha256']:
+            raise ValueError(f'Core Profile runtime checksum mismatch for {path}')
+        paths.append(path.as_posix())
+
+    folder = ROOT / 'target/jpms-core-profile'
+    folder.mkdir(parents=True, exist_ok=True)
+    roots = 'com.guicedee.cdi,com.guicedee.guicedinjection,com.guicedee.rest,jakarta.json,jakarta.json.bind'
+    module_path = os.pathsep.join(paths)
+    command = ['java', '--module-path', module_path, '--add-modules', roots]
+    with (folder / 'module-resolution.log').open('w') as log:
+        subprocess.run([*command, '--validate-modules'], check=True, stdout=log, stderr=subprocess.STDOUT, timeout=60)
+        subprocess.run([*command, '--show-module-resolution', '-version'], check=True, stdout=log,
+                       stderr=subprocess.STDOUT, timeout=60)
+    (folder / 'manifest.json').write_text(json.dumps(dict(roots=roots.split(','), artifacts=[
+        dict(path=path, sha256=node['sha256']) for path, node in zip(paths, nodes, strict=True)
+    ]), indent=2) + '\n', encoding='utf-8')
+    args_file = folder / 'jvm.args'
+    args_file.write_text('\n'.join([
+        f'-Dtck.deployment.modules={roots}',
+        '-DTELEMETRY_USE_IN_MEMORY=true',
+        '-Dtck.deployment.properties=TELEMETRY_USE_IN_MEMORY',
+        '--module-path', f'"{module_path}"', '--add-modules', roots,
+    ]) + '\n', encoding='utf-8')
+    print(f'core-profile JPMS argument file for {len(paths)} runtime JARs: {args_file}')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--suite', choices=['cdi-lite', 'cdi-lang-model', 'jakarta-inject', 'config', 'health'], default='cdi-lite')
-    suite = parser.parse_args().suite
+    parser.add_argument('--suite', choices=['cdi-lite', 'cdi-lang-model', 'jakarta-inject', 'config', 'health', 'core-profile'], default='cdi-lite')
+    parser.add_argument('--runtime-manifest', type=Path)
+    parser.add_argument('--runtime-repository', type=Path)
+    args = parser.parse_args()
+    suite = args.suite
+    if suite == 'core-profile':
+        if not args.runtime_manifest or not args.runtime_repository:
+            parser.error('core-profile requires --runtime-manifest and --runtime-repository from the DevSuite replay')
+        prepare_core_profile(args.runtime_manifest, args.runtime_repository.resolve(strict=True))
+        return
+    if args.runtime_manifest or args.runtime_repository:
+        parser.error('Runtime manifest inputs apply only to core-profile')
     component = 'cdi' if suite in ('cdi-lite', 'cdi-lang-model', 'jakarta-inject') else suite
     folder = ROOT / 'target' / f"jpms-{component if suite == 'cdi-lite' else suite}"
     folder.mkdir(parents=True, exist_ok=True)
