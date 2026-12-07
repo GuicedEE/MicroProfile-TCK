@@ -62705,9 +62705,9 @@
   },
   {
     "id": "jakarta-inject",
-    "coordinate": "jakarta.inject:jakarta.inject-tck:2.0.1",
-    "url": "https://repo.maven.apache.org/maven2/jakarta/inject/jakarta.inject-tck/2.0.1/jakarta.inject-tck-2.0.1.jar",
-    "sha256": "acd1ed905e71866eb50dcac3f4a94dfff945eb99cb8d0009860dce7c3cdcbb27",
+    "coordinate": "jakarta.inject:jakarta.inject-tck:2.0.2",
+    "url": "https://download.eclipse.org/jakartaee/dependency-injection/2.0/jakarta.inject-tck-2.0.2-bin.zip",
+    "sha256": "2fccb61e3203628771419bbf25fa8af0e6efcd572083a0867c42b69201f48155",
     "classCount": 19,
     "candidateClasses": [],
     "declaredTestMethodCount": 0,

@@ -24,6 +24,30 @@ def core_profile_selection(cases, inventory):
                 unexpected=sorted(f'{cls}#{method}' for cls, method in (reported - expected).elements()))
 
 
+def reconcile_inject(row, folder, inventory, factory):
+    selection_dir = folder / 'classes' / factory if row.get('executionMode') == 'separate-class-processes' else folder
+    selection_file = selection_dir / 'factory-selection.txt'
+    selected = Counter(selection_file.read_text().splitlines()) if selection_file.is_file() else Counter()
+    reported = Counter(f"{case['classname']}#{case['name']}" for case in row['cases'])
+    selection = dict(expected=61, generated=sum(selected.values()), reported=sum(reported.values()),
+                     missing=sorted((selected - reported).elements()), unexpected=sorted((reported - selected).elements()))
+    row['selection'] = selection
+    if len(selected) != selection['expected'] or selection['generated'] != selection['expected'] or selected != reported:
+        row['issues'].append(dict(kind='TEST_SELECTION_MISMATCH',
+                                  message='Jakarta Inject requires all 61 factory cases with static and private injection enabled'))
+
+    records = folder / 'artifacts.json'
+    _, artifact, version = inventory['coordinate'].split(':')
+    jars = json.loads(records.read_text()) if records.is_file() else []
+    candidates = [jar for jar in jars if Path(jar['path']).name.startswith(artifact + '-')]
+    if (len(candidates) != 1 or Path(candidates[0]['path']).name != f'{artifact}-{version}.jar'
+            or candidates[0]['sha256'] != inventory['sha256']):
+        row['issues'].append(dict(kind='ARTIFACT_MISMATCH', message='Jakarta Inject TCK artifact does not match the pinned distribution'))
+    if row['issues'] and row['status'] == 'PASSED_DIAGNOSTIC':
+        row.update(status='FAILED', exitCode=1)
+    (folder / 'result.json').write_text(json.dumps(row, indent=2) + '\n')
+
+
 def suite_maven_options(suite, jvm_args_file):
     if suite['id'] != 'core-profile':
         return []
@@ -85,6 +109,8 @@ def execute(suite, run, timeout, port, test_class=None, suite_xml=None, jvm_args
     # Concurrent Maven processes must never clean another fork's launcher directory.
     fork_id = hashlib.sha256(str(folder.resolve()).encode()).hexdigest()[:16]
     command.extend([f'-DtempDir=surefire-{fork_id}', *suite_maven_options(suite, jvm_args_file)])
+    if name == 'jakarta-inject':
+        command.append(f'-Dtck.inject.selection={folder / "factory-selection.txt"}')
     if jvm_args_file: command.append(f'-Dtck.jvm.args=@"{Path(jvm_args_file).as_posix()}"')
     start=time.monotonic()
     with log.open('w',encoding='utf-8') as stream:
@@ -189,6 +215,9 @@ def main():
                  if suite['id'] in args.isolate_suite else pool.submit(execute,suite,run,args.timeout,ports[suite['id']],jvm_args_file=args.jvm_args_file) for suite in suites]
         rows=[f.result() for f in futures]
     for row in rows:
+        if row['id'] == 'jakarta-inject':
+            suite = next(s for s in suites if s['id'] == 'jakarta-inject')
+            reconcile_inject(row, run / 'jakarta-inject', inventories['jakarta-inject'], suite['factory'])
         if row['id'] == 'core-profile':
             selection = core_profile_selection(row['cases'], inventories['core-profile'])
             row['selection'] = selection

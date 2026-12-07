@@ -6,9 +6,17 @@ import os
 from pathlib import Path
 import subprocess
 from maven import MAVEN, ROOT
+from prepare_core import INJECT_ARTIFACT_SHA256, prepare_inject_artifact
 
 
-def prepare_core_profile(manifest, repository):
+def add_inject_fixture(module_path, roots):
+    fixture = prepare_inject_artifact()
+    return module_path + os.pathsep + fixture.as_posix(), roots + ',jakarta.inject.tck', {
+        'module': 'jakarta.inject.tck', 'path': fixture.as_posix(), 'sha256': INJECT_ARTIFACT_SHA256,
+    }
+
+
+def prepare_runtime_manifest(suite, manifest, repository):
     nodes = json.loads(manifest.read_text(encoding='utf-8'))
     if not nodes:
         raise ValueError('The Core Profile runtime manifest is empty')
@@ -21,27 +29,35 @@ def prepare_core_profile(manifest, repository):
             raise ValueError(f'Core Profile runtime checksum mismatch for {path}')
         paths.append(path.as_posix())
 
-    folder = ROOT / 'target/jpms-core-profile'
+    folder = ROOT / 'target' / f'jpms-{suite}'
     folder.mkdir(parents=True, exist_ok=True)
-    roots = 'com.guicedee.cdi,com.guicedee.guicedinjection,com.guicedee.rest,jakarta.json,jakarta.json.bind'
+    roots = 'com.guicedee.cdi,com.guicedee.guicedinjection'
+    if suite == 'core-profile':
+        roots += ',com.guicedee.rest,jakarta.json,jakarta.json.bind'
     module_path = os.pathsep.join(paths)
+    fixture = None
+    if suite == 'jakarta-inject':
+        module_path, roots, fixture = add_inject_fixture(module_path, roots)
     command = ['java', '--module-path', module_path, '--add-modules', roots]
     with (folder / 'module-resolution.log').open('w') as log:
         subprocess.run([*command, '--validate-modules'], check=True, stdout=log, stderr=subprocess.STDOUT, timeout=60)
         subprocess.run([*command, '--show-module-resolution', '-version'], check=True, stdout=log,
                        stderr=subprocess.STDOUT, timeout=60)
-    (folder / 'manifest.json').write_text(json.dumps(dict(roots=roots.split(','), artifacts=[
+    (folder / 'manifest.json').write_text(json.dumps(dict(roots=roots.split(','), fixtureModule=fixture, artifacts=[
         dict(path=path, sha256=node['sha256']) for path, node in zip(paths, nodes, strict=True)
     ]), indent=2) + '\n', encoding='utf-8')
     args_file = folder / 'jvm.args'
-    args_file.write_text('\n'.join([
+    suite_arguments = [
         f'-Dtck.deployment.modules={roots}',
         '-Dtck.deployment.layered=true',
         '-DTELEMETRY_USE_IN_MEMORY=true',
         '-Dtck.deployment.properties=TELEMETRY_USE_IN_MEMORY',
+    ] if suite == 'core-profile' else ['--add-reads=com.google.guice=jakarta.inject.tck']
+    args_file.write_text('\n'.join([
+        *suite_arguments,
         '--module-path', f'"{module_path}"', '--add-modules', roots,
     ]) + '\n', encoding='utf-8')
-    print(f'core-profile JPMS argument file for {len(paths)} runtime JARs: {args_file}')
+    print(f'{suite} JPMS argument file for {len(paths)} runtime JARs: {args_file}')
 
 
 def main():
@@ -51,13 +67,13 @@ def main():
     parser.add_argument('--runtime-repository', type=Path)
     args = parser.parse_args()
     suite = args.suite
-    if suite == 'core-profile':
+    if suite == 'core-profile' or args.runtime_manifest or args.runtime_repository:
+        if suite not in ('core-profile', 'jakarta-inject'):
+            parser.error('Runtime manifest inputs apply only to core-profile and jakarta-inject')
         if not args.runtime_manifest or not args.runtime_repository:
-            parser.error('core-profile requires --runtime-manifest and --runtime-repository from the DevSuite replay')
-        prepare_core_profile(args.runtime_manifest, args.runtime_repository.resolve(strict=True))
+            parser.error('Provide --runtime-manifest and --runtime-repository from the DevSuite replay')
+        prepare_runtime_manifest(suite, args.runtime_manifest, args.runtime_repository.resolve(strict=True))
         return
-    if args.runtime_manifest or args.runtime_repository:
-        parser.error('Runtime manifest inputs apply only to core-profile')
     component = 'cdi' if suite in ('cdi-lite', 'cdi-lang-model', 'jakarta-inject') else suite
     folder = ROOT / 'target' / f"jpms-{component if suite == 'cdi-lite' else suite}"
     folder.mkdir(parents=True, exist_ok=True)
@@ -80,13 +96,15 @@ def main():
     paths=[Path(p) for p in (folder/'modulepath.txt').read_text().strip().split(os.pathsep)]
     modulepath=os.pathsep.join(p.as_posix() for p in paths)
     roots=','.join(roots)
+    fixture = None
+    if suite == 'jakarta-inject':
+        modulepath, roots, fixture = add_inject_fixture(modulepath, roots)
     with (folder/'module-resolution.log').open('w') as log:
         subprocess.run(['java','--module-path',modulepath,'--add-modules',roots,'--show-module-resolution','-version'],
                        stdout=log,stderr=subprocess.STDOUT,check=True,timeout=60)
     deployment_args = ''
     if suite == 'jakarta-inject':
-        # Guice's private lookup needs to read the classpath containing the official fixture.
-        deployment_args = '--add-reads=com.google.guice=ALL-UNNAMED\n'
+        deployment_args = '--add-reads=com.google.guice=jakarta.inject.tck\n'
     if suite != 'jakarta-inject':
         deployment_args = f'-Dtck.deployment.modules={roots}\n'
     if suite == 'cdi-lite':
@@ -97,7 +115,7 @@ def main():
         deployment_args += ('-Dtck.deployment.support=org.hamcrest.Matcher\n'
                             '-Dtck.deployment.properties=mp.config.profile,config_ordinal,mp.tck.prop.dummy,customer.hobby\n')
     (folder/'jvm.args').write_text(deployment_args+'--module-path\n"'+modulepath+'"\n--add-modules\n'+roots+'\n')
-    manifest=dict(roots=roots,guicedeeVersion=version,artifacts=[dict(path=p.as_posix(),sha256=hashlib.sha256(p.read_bytes()).hexdigest()) for p in paths],
+    manifest=dict(roots=roots,guicedeeVersion=version,fixtureModule=fixture,artifacts=[dict(path=p.as_posix(),sha256=hashlib.sha256(p.read_bytes()).hexdigest()) for p in paths],
                   note='The manifest identifies the resolved runtime artifacts. Test libraries run on the classpath.')
     (folder/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
     print(suite, 'JPMS argument file:',folder/'jvm.args')

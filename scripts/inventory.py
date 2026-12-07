@@ -70,6 +70,9 @@ def parse_class(data):
                 abstract=bool(access & 0x0600), annotations=anns, methods=methods)
 
 def artifact(suite):
+    if suite['id'] == 'jakarta-inject':
+        from prepare_core import INJECT_URL, prepare_inject_artifact
+        return prepare_inject_artifact(), INJECT_URL
     if suite.get('distribution'):
         path = ROOT/'target/core-profile/core-profile-tck-10.0.1/artifacts'/f"{suite['artifact']}-10.0.1.jar"
         if not path.exists(): raise FileNotFoundError('Run scripts/prepare_core.py first')
