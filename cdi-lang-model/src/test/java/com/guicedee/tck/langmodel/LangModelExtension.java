@@ -1,4 +1,4 @@
-package com.guicedee.tck;
+package com.guicedee.tck.langmodel;
 
 import jakarta.enterprise.inject.build.compatible.spi.BuildCompatibleExtension;
 import jakarta.enterprise.inject.build.compatible.spi.Enhancement;

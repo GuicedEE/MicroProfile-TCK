@@ -10,9 +10,9 @@ from maven import MAVEN, ROOT
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--suite', choices=['cdi-lite', 'jakarta-inject', 'config', 'health'], default='cdi-lite')
+    parser.add_argument('--suite', choices=['cdi-lite', 'cdi-lang-model', 'jakarta-inject', 'config', 'health'], default='cdi-lite')
     suite = parser.parse_args().suite
-    component = 'cdi' if suite in ('cdi-lite', 'jakarta-inject') else suite
+    component = 'cdi' if suite in ('cdi-lite', 'cdi-lang-model', 'jakarta-inject') else suite
     folder = ROOT / 'target' / f"jpms-{component if suite == 'cdi-lite' else suite}"
     folder.mkdir(parents=True, exist_ok=True)
     version=json.loads((ROOT/'matrix.json').read_text())['guicedee']

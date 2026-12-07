@@ -1,4 +1,4 @@
-package com.guicedee.tck;
+package com.guicedee.tck.langmodel;
 
 import jakarta.enterprise.inject.build.compatible.spi.BuildCompatibleExtension;
 import org.jboss.arquillian.container.test.api.Deployment;
