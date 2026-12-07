@@ -89,7 +89,7 @@ public final class GuicedEEContainer implements DeployableContainer<GuicedEEConf
                 var runtime = ArchiveRuntime.start(archive, configuration.getHost(), port);
                 runtimes.put(archive, runtime);
                 return new ProtocolMetaData().addContext(runtime).addContext(new HTTPContext(configuration.getHost(), port)
-                        .add(new Servlet("Guiced", "/")));
+                        .add(new Servlet("Guiced", runtime.contextPath)));
             } catch (Exception failure) {
                 throw new DeploymentException("Guiced deployment failed for " + archive.getName(), failure);
             }

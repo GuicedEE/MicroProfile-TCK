@@ -3,8 +3,18 @@
 Official artifact: `jakarta.ws.rs:jakarta-restful-ws-tck:3.1.5`.
 Guiced runtime: `guiced.net:rest:2.7.0-SNAPSHOT`. Engine: junit5.
 
-Selection: All inventoried concrete test classes, including nested and inherited tests.
+The Core Profile lane executes the upstream `rest-tck-suite:10.0.1` selector against REST TCK 3.1.5. The selector excludes the upstream `xml_binding`, `servlet`, and `security` tags. Each WAR starts a Guiced worker at its archive context path. Signature testing uses the shipped API JARs from the same runtime manifest.
 
-Run through `python scripts/run_tcks.py --suite jakarta-rest` after the root setup steps.
+After the root setup steps, prepare the full runtime manifest with the candidate REST JAR and run the standalone component suite.
+
+```sh
+python scripts/prepare_jpms.py --suite jakarta-rest --runtime-manifest "$manifest" --runtime-repository "$repository"
+python scripts/run_tcks.py --suite jakarta-rest --run-id rest-core-profile --port-base 46500 \
+  --jvm-args-file target/jpms-jakarta-rest/jvm.args
+```
+
+The run records JUnit’s selected methods, the resolved artifact hashes, and Surefire XML. Deployment failures can prevent selected methods from reporting a result.
+
+Run `python scripts/run_tcks.py --suite jakarta-rest` for the wider inventory diagnostic.
 See the [baseline](../reports/baseline-2026-10-23/README.md) and [work register](../reports/WORK_REGISTER.md).
 Blocked, skipped and unobserved tests do not count as passes.

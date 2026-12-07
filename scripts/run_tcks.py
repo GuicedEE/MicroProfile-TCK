@@ -48,7 +48,42 @@ def reconcile_inject(row, folder, inventory, factory):
     (folder / 'result.json').write_text(json.dumps(row, indent=2) + '\n')
 
 
+def reconcile_rest(row, folder, inventory, jvm_args_file):
+    selection = folder / 'selected-methods.txt'
+    classpath_file = folder / 'classpath.txt'
+    if classpath_file.is_file():
+        classpath = os.pathsep.join([str(ROOT / 'jakarta-rest/target/test-classes'), classpath_file.read_text().strip()])
+        with selection.open('w') as methods, (folder / 'selection.log').open('w') as log:
+            result = subprocess.run(['java', '@' + str(jvm_args_file), '-cp', classpath,
+                                     'com.guicedee.tck.rest.RestSuiteSelection'], stdout=methods, stderr=log,
+                                    cwd=ROOT, timeout=120)
+        expected = Counter(selection.read_text().splitlines()) if result.returncode == 0 else Counter()
+    else:
+        expected = Counter()
+    reported = Counter(f"{case['classname']}#{case['name']}" for case in row['cases'])
+    row['selection'] = dict(expected=sum(expected.values()), reported=sum(reported.values()),
+                            missing=sorted((expected - reported).elements()),
+                            unexpected=sorted((reported - expected).elements()))
+    if not expected or expected != reported:
+        row['issues'].append(dict(kind='TEST_SELECTION_MISMATCH', report=selection.name,
+                                  message='Surefire results differ from the upstream REST suite discovery'))
+
+    artifacts = json.loads((folder / 'artifacts.json').read_text())
+    _, artifact, version = inventory['coordinate'].split(':')
+    inputs = {f'{artifact}-{version}.jar': inventory['sha256'],
+              'rest-tck-suite-10.0.1.jar': 'cbee185aba10cd5a74944eaba39e2725bb4cfc96c6c40ec350af3a01b2848af1'}
+    observed = {Path(jar['path']).name: jar['sha256'] for jar in artifacts if Path(jar['path']).name in inputs}
+    if observed != inputs:
+        row['issues'].append(dict(kind='ARTIFACT_MISMATCH', report='artifacts.json',
+                                  message='REST TCK inputs differ from the pinned artifacts'))
+    if row['issues'] and row['status'] == 'PASSED_DIAGNOSTIC':
+        row.update(status='FAILED', exitCode=1)
+    (folder / 'result.json').write_text(json.dumps(row, indent=2) + '\n')
+
+
 def suite_maven_options(suite, jvm_args_file):
+    if suite['id'] == 'jakarta-rest' and jvm_args_file:
+        return ['-Pjakarta-rest-core-profile']
     if suite['id'] != 'core-profile':
         return []
     options = ['-Pcore-profile-jpms-client'] if jvm_args_file else []
@@ -111,7 +146,13 @@ def execute(suite, run, timeout, port, test_class=None, suite_xml=None, jvm_args
     command.extend([f'-DtempDir=surefire-{fork_id}', *suite_maven_options(suite, jvm_args_file)])
     if name == 'jakarta-inject':
         command.append(f'-Dtck.inject.selection={folder / "factory-selection.txt"}')
-    if jvm_args_file: command.append(f'-Dtck.jvm.args=@"{Path(jvm_args_file).as_posix()}"')
+    if jvm_args_file:
+        jvm_arguments = f'@"{Path(jvm_args_file).as_posix()}"'
+        if name == 'jakarta-rest':
+            temporary = folder / 'tmp'
+            temporary.mkdir()
+            jvm_arguments += f' "-Djava.io.tmpdir={temporary.as_posix()}"'
+        command.append(f'-Dtck.jvm.args={jvm_arguments}')
     start=time.monotonic()
     with log.open('w',encoding='utf-8') as stream:
         process=subprocess.Popen(command,cwd=ROOT,stdout=stream,stderr=subprocess.STDOUT,
@@ -176,6 +217,8 @@ def main():
         suites=[r for r in suites if r['id'] in args.suite]
     if min(args.jobs,args.timeout,args.class_timeout,args.class_jobs)<1:parser.error('jobs and timeout must be positive')
     if set(args.isolate_suite)-{s['id'] for s in suites}:parser.error('Isolation suite must be in the selected matrix')
+    if args.jvm_args_file and 'jakarta-rest' in args.isolate_suite:
+        parser.error('The Jakarta REST Core Profile selector requires the upstream suite engine')
     if args.core_profile_stackwalker_diagnostic and (args.suite != ['core-profile'] or not args.jvm_args_file):
         parser.error('--core-profile-stackwalker-diagnostic requires --suite core-profile and JPMS JVM arguments')
     from run_classes import execute_classes, selection_candidates
@@ -215,6 +258,8 @@ def main():
                  if suite['id'] in args.isolate_suite else pool.submit(execute,suite,run,args.timeout,ports[suite['id']],jvm_args_file=args.jvm_args_file) for suite in suites]
         rows=[f.result() for f in futures]
     for row in rows:
+        if row['id'] == 'jakarta-rest' and args.jvm_args_file:
+            reconcile_rest(row, run / 'jakarta-rest', inventories['jakarta-rest'], args.jvm_args_file)
         if row['id'] == 'jakarta-inject':
             suite = next(s for s in suites if s['id'] == 'jakarta-inject')
             reconcile_inject(row, run / 'jakarta-inject', inventories['jakarta-inject'], suite['factory'])

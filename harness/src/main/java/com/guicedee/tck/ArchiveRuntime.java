@@ -20,11 +20,13 @@ import org.jboss.shrinkwrap.api.exporter.ExplodedExporter;
 final class ArchiveRuntime implements AutoCloseable {
     private final Process process;
     final int port;
+    final String contextPath;
     private final Path directory;
     private final DataOutputStream commands;
 
-    private ArchiveRuntime(Process process, Path directory, int port) {
+    private ArchiveRuntime(Process process, Path directory, int port, String contextPath) {
         this.port = port;
+        this.contextPath = contextPath;
         this.process = process;
         this.directory = directory;
         commands = new DataOutputStream(process.getOutputStream());
@@ -34,7 +36,11 @@ final class ArchiveRuntime implements AutoCloseable {
         Path base = Files.createDirectories(Path.of("target", "deployments").toAbsolutePath());
         Path dir = Files.createTempDirectory(base, "runtime-");
         Path root = archive.as(ExplodedExporter.class).exportExploded(dir.toFile()).toPath();
-        var deployment = DeploymentModule.create(dir, root, archive.getName().endsWith(".war"));
+        String archiveName = archive.getName();
+        boolean war = archiveName.endsWith(".war");
+        var deployment = DeploymentModule.create(dir, root, war);
+        String contextPath = war && Boolean.getBoolean("tck.deployment.archive.context")
+                ? "/" + archiveName.substring(0, archiveName.length() - ".war".length()) : "/";
 
         // Only application classes, Arquillian's packaged auxiliaries, and explicit test support.
         // In particular, do not forward java.class.path or the Surefire test classpath.
@@ -56,6 +62,7 @@ final class ArchiveRuntime implements AutoCloseable {
                 "--add-modules", deploymentLayer ? modules : modules + "," + moduleName,
                 "-DHTTP_HOST=" + host, "-DHTTP_PORT=" + port, "-DHTTPS_ENABLED=false"));
         if (!deploymentLayer) command.addAll(List.of("--add-reads", "com.google.guice=" + moduleName));
+        if (!contextPath.equals("/")) command.add("-DREST_CONTEXT_PATH=" + contextPath);
         for (String name : System.getProperty("tck.deployment.properties", "").split(",")) {
             if (!name.isBlank() && System.getProperty(name) != null) command.add("-D" + name + "=" + System.getProperty(name));
         }
@@ -63,7 +70,7 @@ final class ArchiveRuntime implements AutoCloseable {
         if (deploymentLayer) command.add(deployment.jar.toString());
         var process = new ProcessBuilder(command).directory(dir.toFile()).redirectErrorStream(true)
                 .redirectOutput(dir.resolve("runtime.log").toFile()).start();
-        var runtime = new ArchiveRuntime(process, dir, port);
+        var runtime = new ArchiveRuntime(process, dir, port, contextPath);
         try {
             var result = runtime.reply(45);
             if (result.getStatus() != TestResult.Status.PASSED)

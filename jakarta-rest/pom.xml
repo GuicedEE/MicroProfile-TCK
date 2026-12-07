@@ -246,4 +246,48 @@
       </plugin>
     </plugins>
   </build>
+  <profiles>
+    <profile>
+      <id>jakarta-rest-core-profile</id>
+      <properties>
+        <tck.rest.selection>ee.jakarta.tck.coreprofile.rs.CoreProfileRestTCKSuite</tck.rest.selection>
+      </properties>
+      <dependencies>
+        <dependency>
+          <groupId>jakarta.ee.tck.coreprofile</groupId>
+          <artifactId>rest-tck-suite</artifactId>
+          <version>10.0.1</version>
+          <scope>test</scope>
+        </dependency>
+        <dependency>
+          <groupId>org.junit.platform</groupId>
+          <artifactId>junit-platform-suite-engine</artifactId>
+          <version>1.12.2</version>
+          <scope>test</scope>
+        </dependency>
+      </dependencies>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-surefire-plugin</artifactId>
+            <configuration>
+              <test>${tck.rest.selection}</test>
+              <dependenciesToScan combine.self="override">
+                <dependency>jakarta.ee.tck.coreprofile:rest-tck-suite</dependency>
+                <dependency>jakarta.ws.rs:jakarta-restful-ws-tck</dependency>
+              </dependenciesToScan>
+              <systemPropertyVariables>
+                <tck.deployment.archive.context>true</tck.deployment.archive.context>
+                <webServerHost>127.0.0.1</webServerHost>
+                <webServerPort>${tck.http.port}</webServerPort>
+                <porting.ts.url.class.1>ee.jakarta.tck.ws.rs.lib.implementation.sun.common.SunRIURL</porting.ts.url.class.1>
+                <optional.tech.packages.to.ignore>jakarta.xml.bind</optional.tech.packages.to.ignore>
+              </systemPropertyVariables>
+            </configuration>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
 </project>

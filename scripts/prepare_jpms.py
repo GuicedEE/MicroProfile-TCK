@@ -10,6 +10,20 @@ from prepare_core import INJECT_ARTIFACT_SHA256, prepare_inject_artifact
 
 
 COMPONENT_MODULES = {'config': 'com.guicedee.microprofile.config', 'health': 'com.guicedee.health'}
+REST_SIGNATURE_MODULES = ('java.base', 'java.rmi', 'java.sql', 'java.naming')
+
+
+def rest_signature_arguments(paths, folder):
+    api = []
+    for artifact in ('jakarta.ws.rs-api', 'jakarta.xml.bind-api'):
+        matches = [path for path in paths if path.name.startswith(artifact + '-')]
+        if len(matches) != 1:
+            raise ValueError(f'REST signature testing requires exactly one shipped {artifact} JAR')
+        api.extend(matches)
+    # The signature test extracts the running JDK into this directory.
+    image = folder / 'jdk-image'
+    signature_path = os.pathsep.join(path.as_posix() for path in [*api, *(image / module for module in REST_SIGNATURE_MODULES)])
+    return [f'"-Djimage.dir={image.as_posix()}"', f'"-Dsignature.sigTestClasspath={signature_path}"']
 
 
 def deployment_arguments(suite, roots, in_memory_telemetry=False):
@@ -17,7 +31,7 @@ def deployment_arguments(suite, roots, in_memory_telemetry=False):
         return ['--add-reads=com.google.guice=jakarta.inject.tck']
     arguments = [f'-Dtck.deployment.modules={roots}']
     properties = []
-    if suite == 'core-profile':
+    if suite in ('core-profile', 'jakarta-rest'):
         arguments.append('-Dtck.deployment.layered=true')
     if in_memory_telemetry:
         arguments.append('-DTELEMETRY_USE_IN_MEMORY=true')
@@ -62,6 +76,8 @@ def prepare_runtime_manifest(suite, manifest, repository):
     roots = 'com.guicedee.cdi,com.guicedee.guicedinjection'
     if suite == 'core-profile':
         roots += ',com.guicedee.rest,jakarta.json,jakarta.json.bind'
+    if suite == 'jakarta-rest':
+        roots += ',com.guicedee.rest'
     if suite in COMPONENT_MODULES:
         roots += ',' + COMPONENT_MODULES[suite]
     module_path = os.pathsep.join(paths)
@@ -78,6 +94,8 @@ def prepare_runtime_manifest(suite, manifest, repository):
     ]), indent=2) + '\n', encoding='utf-8')
     args_file = folder / 'jvm.args'
     suite_arguments = deployment_arguments(suite, roots, in_memory_telemetry=True)
+    if suite == 'jakarta-rest':
+        suite_arguments.extend(rest_signature_arguments([Path(path) for path in paths], folder))
     args_file.write_text('\n'.join([
         *suite_arguments,
         '--module-path', f'"{module_path}"', '--add-modules', roots,
@@ -87,14 +105,14 @@ def prepare_runtime_manifest(suite, manifest, repository):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--suite', choices=['cdi-lite', 'cdi-lang-model', 'jakarta-inject', 'config', 'health', 'core-profile'], default='cdi-lite')
+    parser.add_argument('--suite', choices=['cdi-lite', 'cdi-lang-model', 'jakarta-inject', 'config', 'health', 'core-profile', 'jakarta-rest'], default='cdi-lite')
     parser.add_argument('--runtime-manifest', type=Path)
     parser.add_argument('--runtime-repository', type=Path)
     args = parser.parse_args()
     suite = args.suite
-    if suite == 'core-profile' or args.runtime_manifest or args.runtime_repository:
-        if suite not in ('core-profile', 'jakarta-inject', *COMPONENT_MODULES):
-            parser.error('Runtime manifest inputs apply only to core-profile, jakarta-inject, config and health')
+    if suite in ('core-profile', 'jakarta-rest') or args.runtime_manifest or args.runtime_repository:
+        if suite not in ('core-profile', 'jakarta-inject', 'jakarta-rest', *COMPONENT_MODULES):
+            parser.error('Runtime manifest inputs apply only to core-profile, jakarta-inject, jakarta-rest, config and health')
         if not args.runtime_manifest or not args.runtime_repository:
             parser.error('Provide --runtime-manifest and --runtime-repository from the DevSuite replay')
         prepare_runtime_manifest(suite, args.runtime_manifest, args.runtime_repository.resolve(strict=True))
