@@ -47,16 +47,20 @@ final class ArchiveRuntime implements AutoCloseable {
         classpath.addAll(deployment.extraResources);
 
         String moduleName = deployment.name();
+        boolean deploymentLayer = Boolean.getBoolean("tck.deployment.layered");
+        String modulePath = System.getProperty("jdk.module.path");
+        String modules = System.getProperty("tck.deployment.modules");
         var command = new ArrayList<>(List.of(Path.of(System.getProperty("java.home"), "bin", "java").toString(),
                 "-ea", "-XX:ActiveProcessorCount=" + Runtime.getRuntime().availableProcessors(),
-                "--module-path", System.getProperty("jdk.module.path") + File.pathSeparator + deployment.jar,
-                "--add-modules", System.getProperty("tck.deployment.modules") + "," + moduleName,
-                "--add-reads", "com.google.guice=" + moduleName,
+                "--module-path", deploymentLayer ? modulePath : modulePath + File.pathSeparator + deployment.jar,
+                "--add-modules", deploymentLayer ? modules : modules + "," + moduleName,
                 "-DHTTP_HOST=" + host, "-DHTTP_PORT=" + port, "-DHTTPS_ENABLED=false"));
+        if (!deploymentLayer) command.addAll(List.of("--add-reads", "com.google.guice=" + moduleName));
         for (String name : System.getProperty("tck.deployment.properties", "").split(",")) {
             if (!name.isBlank() && System.getProperty(name) != null) command.add("-D" + name + "=" + System.getProperty(name));
         }
         command.addAll(List.of("-cp", join(classpath), ArchiveWorker.class.getName(), dir.toString(), moduleName));
+        if (deploymentLayer) command.add(deployment.jar.toString());
         var process = new ProcessBuilder(command).directory(dir.toFile()).redirectErrorStream(true)
                 .redirectOutput(dir.resolve("runtime.log").toFile()).start();
         var runtime = new ArchiveRuntime(process, dir, port);

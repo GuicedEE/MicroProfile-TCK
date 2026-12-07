@@ -111,7 +111,7 @@ python scripts/run_tcks.py --suite core-profile --isolate-suite core-profile \
   --jvm-args-file target/jpms-core-profile/jvm.args
 ```
 
-The runner checks each runtime JAR against the manifest and launches deployments with the full module path. The Arquillian controller uses the RESTEasy client and JSON-B binding for its HTTP requests, following the example in the official distribution. The archive worker receives the product modules and the packaged test support. Its classpath excludes the controller dependencies. The run reconciles Surefire's method names against the 13 pinned integration methods and retains the raw XML under `target/runs/<run-id>/`.
+The runner checks each runtime JAR against the manifest and launches deployments with the full module path. The worker loads each application archive in a child module layer so its service providers can be found alongside the platform defaults. The Arquillian controller uses the RESTEasy client and JSON-B binding for its HTTP requests, following the example in the official distribution. The archive worker receives the product modules and the packaged test support. Its classpath excludes the controller dependencies. The run reconciles Surefire's method names against the 13 pinned integration methods and retains the raw XML under `target/runs/<run-id>/`.
 
 ## Change policy
 

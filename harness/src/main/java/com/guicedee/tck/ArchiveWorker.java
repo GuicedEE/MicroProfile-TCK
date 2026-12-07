@@ -2,6 +2,7 @@ package com.guicedee.tck;
 
 import com.guicedee.client.IGuiceContext;
 import java.io.*;
+import java.lang.module.ModuleFinder;
 import java.nio.file.*;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
@@ -16,10 +17,23 @@ public final class ArchiveWorker {
     public static void main(String[] args) throws Exception {
         Path directory = Path.of(args[0]);
         String moduleName = args[1];
-        IGuiceContext.registerModule(moduleName);
+        ClassLoader deploymentLoader = ArchiveWorker.class.getClassLoader();
         var context = IGuiceContext.instance();
         try {
             try {
+                if (args.length > 2) {
+                    // A deployment's own service providers take precedence through its loader and layer.
+                    var boot = ModuleLayer.boot();
+                    var finder = ModuleFinder.of(Path.of(args[2]));
+                    var configuration = boot.configuration().resolve(finder, ModuleFinder.of(), Set.of(moduleName));
+                    var layer = boot.defineModulesWithOneLoader(configuration, deploymentLoader);
+                    var deployment = layer.findModule(moduleName).orElseThrow();
+                    deploymentLoader = deployment.getClassLoader();
+                    Thread.currentThread().setContextClassLoader(deploymentLoader);
+                    IGuiceContext.registerModule(deployment);
+                } else {
+                    IGuiceContext.registerModule(moduleName);
+                }
                 context.getConfig().setServiceLoadWithClassPath(true).setClasspathScanning(true)
                         .setAnnotationScanning(true).setMethodInfo(true).setFieldInfo(true);
                 context.inject();
@@ -41,7 +55,7 @@ public final class ArchiveWorker {
                 String method = commands.readUTF();
                 TestResult result;
                 try (var request = new InvocationScope()) {
-                    result = TestRunners.getTestRunner().execute(Class.forName(type), method);
+                    result = TestRunners.getTestRunner().execute(Class.forName(type, true, deploymentLoader), method);
                     if (result == null) throw new IllegalStateException("No Arquillian result for " + type + "." + method);
                 } catch (Throwable failure) {
                     result = TestResult.failed(failure);

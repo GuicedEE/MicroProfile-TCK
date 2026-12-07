@@ -36,6 +36,7 @@ def prepare_core_profile(manifest, repository):
     args_file = folder / 'jvm.args'
     args_file.write_text('\n'.join([
         f'-Dtck.deployment.modules={roots}',
+        '-Dtck.deployment.layered=true',
         '-DTELEMETRY_USE_IN_MEMORY=true',
         '-Dtck.deployment.properties=TELEMETRY_USE_IN_MEMORY',
         '--module-path', f'"{module_path}"', '--add-modules', roots,
