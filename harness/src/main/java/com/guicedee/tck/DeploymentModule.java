@@ -37,6 +37,15 @@ final class DeploymentModule {
         }
         manifest.getMainAttributes().putIfAbsent(Attributes.Name.MANIFEST_VERSION, "1.0");
         try (var output = new JarOutputStream(Files.newOutputStream(deployment.jar), manifest)) {
+            // A WAR descriptor applies to WEB-INF/classes. Carry it into the flattened application module.
+            Path descriptor = root.resolve("WEB-INF/beans.xml");
+            if (war && Files.isRegularFile(descriptor)) {
+                String name = "META-INF/beans.xml";
+                deployment.entries.add(name);
+                output.putNextEntry(new JarEntry(name));
+                Files.copy(descriptor, output);
+                output.closeEntry();
+            }
             for (int i = 0; i < sources.size(); i++) {
                 Path source = sources.get(i);
                 Path overflow = directory.resolve("resources-" + i);
