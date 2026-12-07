@@ -90,19 +90,19 @@
       <properties>
         <resteasy.client.version>6.2.20.Final</resteasy.client.version>
       </properties>
-      <!-- The separate Arquillian controller uses these for client-side HTTP tests. -->
+      <!-- The separate Arquillian controller adds JSON-B support to the shipped REST client. -->
       <dependencies>
-        <dependency>
-          <groupId>org.jboss.resteasy</groupId>
-          <artifactId>resteasy-client</artifactId>
-          <version>${resteasy.client.version}</version>
-          <scope>test</scope>
-        </dependency>
         <dependency>
           <groupId>org.jboss.resteasy</groupId>
           <artifactId>resteasy-json-binding-provider</artifactId>
           <version>${resteasy.client.version}</version>
           <scope>test</scope>
+          <exclusions>
+            <exclusion>
+              <groupId>org.jboss.resteasy</groupId>
+              <artifactId>resteasy-core</artifactId>
+            </exclusion>
+          </exclusions>
         </dependency>
       </dependencies>
       <build>
@@ -111,6 +111,8 @@
             <groupId>org.apache.maven.plugins</groupId>
             <artifactId>maven-surefire-plugin</artifactId>
             <configuration>
+              <!-- The controller's JSON-B fixture brings RESTEasy's optional tracing classes on its classpath. -->
+              <argLine>-XX:ActiveProcessorCount=4 ${tck.jvm.args} --add-reads=org.jboss.resteasy.core=ALL-UNNAMED</argLine>
               <systemPropertyVariables>
                 <jakarta.ws.rs.ext.RuntimeDelegate>org.jboss.resteasy.core.providerfactory.ResteasyProviderFactoryImpl</jakarta.ws.rs.ext.RuntimeDelegate>
               </systemPropertyVariables>
