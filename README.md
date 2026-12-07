@@ -16,7 +16,7 @@ The `guiced.net.tck` reactor contains a shared harness and 26 suite modules. [ma
 | Legacy Metrics | API, REST, optional |
 | Jakarta Core prerequisites | Core integration, CDI Lite, CDI language model, REST, JSON-B, JSON-P, JSON-P pluggability, injection, annotations signatures |
 
-The platform reference is [MicroProfile 7.1](https://microprofile.io/releases/7-1/). JWT 2.2 follows Guiced's current API. This is a diagnostic matrix, not a claim that Guiced's Jakarta API versions align with Core Profile 10. The signature check makes that mismatch visible. Jakarta REST runs the full published test artifact, a superset of Core requirements. CDI Lite uses the official Core Profile selection, excluding upstream `cdi-full` and `se` groups.
+The platform reference is [MicroProfile 7.1](https://microprofile.io/releases/7-1/). JWT 2.2 follows Guiced's current API. This is a diagnostic matrix, not a claim that Guiced's Jakarta API versions align with Core Profile 10. The signature check makes that mismatch visible. Jakarta REST runs the full published test artifact, a superset of Core requirements. CDI Lite uses the Core Profile group selection and applies the accepted upstream Java 21+ exclusion for `ManagedBeanTypesTest`. [CDI TCK challenge #485](https://github.com/jakartaee/cdi-tck/issues/485)
 
 ## Run
 
@@ -44,7 +44,7 @@ python scripts/run_classes.py --suite rest-client --jobs 4 --timeout 240 --run-i
 
 Use nonoverlapping port ranges for simultaneous runner processes. Individual suites can run with `./mvnw -f <suite>/pom.xml test` after installing the harness. A Maven `-Dtest=...` filter is an investigation tool, not a complete baseline.
 
-Class mode derives selections from the inventory or official factory driver. For CDI Lite, the pinned TestNG engine discovers the selected methods from the unmodified official suite; generated per-class XML preserves its groups and listeners. A second discovery verifies exact method-set equality before execution. Other official XML selections and signature suites remain protected from class filtering. Compilation happens once before read-only Surefire invocations with separate reports and ports. Separate class processes do not solve archive isolation or multi-deployment semantics within a class.
+Class mode derives selections from the inventory or official factory driver. For CDI Lite, the pinned TestNG engine compares the original suite, the suite with challenge #485 applied, and the generated per-class XML. The runner verifies that the challenge accounts for the entire difference and that the class suites select every remaining method. The selection manifest records the excluded methods and both suite hashes. Other official XML selections and signature suites remain protected from class filtering. Compilation happens once before read-only Surefire invocations with separate reports and ports. Separate class processes do not solve archive isolation or multi-deployment semantics within a class.
 
 The CDI Lite JPMS lane resolves Guiced CDI and runs each deployment in its own Guiced JVM using the official group-filtered selection.
 

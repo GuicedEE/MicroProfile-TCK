@@ -9,7 +9,7 @@
   </parent>
   <artifactId>cdi-lite</artifactId>
   <properties>
-    <tck.cdi.suite>${project.basedir}/../target/core-profile/core-profile-tck-10.0.1/artifacts/cdi-lite-tck-suite-10.0.1.xml</tck.cdi.suite>
+    <tck.cdi.suite>${project.basedir}/../target/core-profile/cdi-lite-tck-suite-10.0.1.xml</tck.cdi.suite>
   </properties>
   <dependencies>
     <dependency>

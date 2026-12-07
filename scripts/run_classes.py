@@ -11,6 +11,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from maven import MAVEN, ROOT
+from prepare_core import CDI_CHALLENGE_485, CDI_EXCLUDED_CLASS, CDI_SUITE
 from run_tcks import execute
 
 
@@ -41,28 +42,37 @@ def split_cdi_xml(source,classes,directory):
 
 
 def discover_cdi(folder,inventory):
-    source=ROOT/'target/core-profile/core-profile-tck-10.0.1/artifacts/cdi-lite-tck-suite-10.0.1.xml'
+    core = ROOT/'target/core-profile'
+    source = core/'core-profile-tck-10.0.1/artifacts'/CDI_SUITE
+    effective = core/CDI_SUITE
     classpath=os.pathsep.join([str(ROOT/'cdi-lite/target/test-classes'),str(ROOT/'cdi-lite/target/classes'),
                               (folder/'classpath.txt').read_text().strip()])
-    selected=folder/'selected-methods.txt'
-    with (folder/'discovery.log').open('w') as stream:
-        subprocess.run(['java','-cp',classpath,'com.guicedee.tck.porting.CdiSuiteDiscovery',str(source),str(selected),
-                        str(folder/'discovery')],cwd=ROOT,stdout=stream,stderr=subprocess.STDOUT,check=True,timeout=120)
-    methods=selected.read_text().splitlines()
+
+    def discover(xml, name):
+        selected = folder/f'{name}-methods.txt'
+        with (folder/f'{name}-discovery.log').open('w') as stream:
+            subprocess.run(['java','-cp',classpath,'com.guicedee.tck.porting.CdiSuiteDiscovery',
+                            str(xml),str(selected),str(folder/f'{name}-discovery')],
+                           cwd=ROOT,stdout=stream,stderr=subprocess.STDOUT,check=True,timeout=120)
+        return selected.read_text().splitlines()
+
+    official = set(discover(source, 'official'))
+    methods = discover(effective, 'selected')
+    excluded = {method for method in official if method.startswith(CDI_EXCLUDED_CLASS+'#')}
+    if not excluded or set(methods) != official - excluded:
+        raise ValueError('Effective CDI Lite selection differs from the official suite beyond challenge #485')
     classes=sorted({m.split('#')[0] for m in methods})
     if not classes or not set(classes)<={c['name'] for c in inventory['candidateClasses']}:
         raise ValueError('Official CDI discovery disagrees with artifact inventory')
     directory=folder/'suite-selection';directory.mkdir()
     paths=split_cdi_xml(source,classes,directory)
-    partitioned=folder/'partitioned-methods.txt'
-    with (folder/'partition-discovery.log').open('w') as stream:
-        subprocess.run(['java','-cp',classpath,'com.guicedee.tck.porting.CdiSuiteDiscovery',str(directory),str(partitioned),
-                        str(folder/'partition-discovery')],cwd=ROOT,stdout=stream,stderr=subprocess.STDOUT,check=True,timeout=120)
-    if set(partitioned.read_text().splitlines())!=set(methods):
-        raise ValueError('Partitioned CDI suite does not select exactly the official method set')
+    if set(discover(directory, 'partitioned')) != set(methods):
+        raise ValueError('Partitioned CDI suites do not match the effective method set')
     manifest=dict(source=str(source),sourceSha256=hashlib.sha256(source.read_bytes()).hexdigest(),
+                  effectiveSuite=str(effective),effectiveSuiteSha256=hashlib.sha256(effective.read_bytes()).hexdigest(),
+                  exclusionSource=CDI_CHALLENGE_485,excludedMethods=sorted(excluded),
                   selectedMethods=methods,selectedClasses=classes,
-                  note='Pinned TestNG selected identical method sets from official XML and every generated class suite; interceptor prevented invocation during discovery.')
+                  note='Pinned TestNG verified the challenge exclusion against the original suite and identical remaining methods in the generated class suites.')
     (folder/'selection.json').write_text(json.dumps(manifest,indent=2)+'\n')
     return classes,paths
 
