@@ -257,6 +257,11 @@
         <tck.fork.timeout>1680</tck.fork.timeout>
       </properties>
       <dependencies>
+        <dependency>
+          <groupId>org.eclipse.yasson</groupId>
+          <artifactId>yasson</artifactId>
+          <scope>test</scope>
+        </dependency>
         <!-- The Arquillian controller owns its Jakarta REST client. -->
         <dependency>
           <groupId>org.jboss.resteasy</groupId>
