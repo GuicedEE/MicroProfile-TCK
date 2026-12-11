@@ -86,7 +86,8 @@ def suite_maven_options(suite, jvm_args_file):
         return ['-Pjakarta-rest-core-profile']
     if suite['id'] != 'core-profile':
         return []
-    options = ['-Pcore-profile-jpms-client'] if jvm_args_file else []
+    profiles = 'core-profile-cdi-client,core-profile-jpms-client' if jvm_args_file else 'core-profile-cdi-client'
+    options = [f'-P{profiles}']
     if suite.get('stackwalkerDiagnostic'):
         options.append(f'-Dcore.profile.integration.artifact={core_profile_stackwalker.DIAGNOSTIC_ARTIFACT}')
     return options

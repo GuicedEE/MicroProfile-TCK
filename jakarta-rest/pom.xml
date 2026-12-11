@@ -8,6 +8,9 @@
     <relativePath>../pom.xml</relativePath>
   </parent>
   <artifactId>jakarta-rest</artifactId>
+  <properties>
+    <resteasy.client.version>6.2.20.Final</resteasy.client.version>
+  </properties>
   <dependencies>
     <dependency>
       <groupId>org.junit.jupiter</groupId>
@@ -254,6 +257,43 @@
         <tck.fork.timeout>1680</tck.fork.timeout>
       </properties>
       <dependencies>
+        <!-- The Arquillian controller owns its Jakarta REST client. -->
+        <dependency>
+          <groupId>org.jboss.resteasy</groupId>
+          <artifactId>resteasy-client</artifactId>
+          <version>${resteasy.client.version}</version>
+          <scope>test</scope>
+          <exclusions>
+            <exclusion>
+              <groupId>org.jboss.resteasy</groupId>
+              <artifactId>resteasy-core</artifactId>
+            </exclusion>
+            <exclusion>
+              <groupId>org.reactivestreams</groupId>
+              <artifactId>reactive-streams</artifactId>
+            </exclusion>
+            <exclusion>
+              <groupId>org.apache.httpcomponents</groupId>
+              <artifactId>httpclient</artifactId>
+            </exclusion>
+            <exclusion>
+              <groupId>org.apache.httpcomponents</groupId>
+              <artifactId>httpcore</artifactId>
+            </exclusion>
+          </exclusions>
+        </dependency>
+        <dependency>
+          <groupId>guiced.net.services</groupId>
+          <artifactId>resteasy-core</artifactId>
+          <version>${guiced.version}</version>
+          <scope>test</scope>
+        </dependency>
+        <dependency>
+          <groupId>guiced.net.services</groupId>
+          <artifactId>httpclient</artifactId>
+          <version>${guiced.version}</version>
+          <scope>test</scope>
+        </dependency>
         <dependency>
           <groupId>jakarta.ee.tck.coreprofile</groupId>
           <artifactId>rest-tck-suite</artifactId>

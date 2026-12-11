@@ -99,6 +99,11 @@ Some upstream TCKs declare their APIs as provided dependencies. The harness supp
 
 ### Core Profile 10 integration on JPMS
 
+The Core Profile compatibility runner opts in to the test-scoped RESTEasy client.
+The standalone Jakarta REST suite uses the default Guiced runtime. The
+`jakarta-rest-core-profile` profile adds the RESTEasy client to the test controller
+for the Jakarta Core Profile distribution.
+
 Run on Linux x86-64 with JDK 25. Use the Maven repository and `core-profile-10-modulepath.json` from the [DevelopmentSuite runtime replay](https://github.com/GuicedEE/DevelopmentSuite/tree/master/tools/tck-runtime). Run the commands from this checkout after installing the harness and the official TCK artifacts into that repository.
 
 ```sh

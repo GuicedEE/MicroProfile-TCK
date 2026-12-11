@@ -9,6 +9,7 @@
   </parent>
   <artifactId>core-profile</artifactId>
   <properties>
+    <resteasy.client.version>6.2.20.Final</resteasy.client.version>
     <core.profile.integration.artifact>core-profile-tck-impl</core.profile.integration.artifact>
   </properties>
   <dependencies>
@@ -86,11 +87,50 @@
   </build>
   <profiles>
     <profile>
+      <id>core-profile-cdi-client</id>
+      <dependencies>
+        <!-- The Arquillian controller owns its Jakarta REST client. -->
+        <dependency>
+          <groupId>org.jboss.resteasy</groupId>
+          <artifactId>resteasy-client</artifactId>
+          <version>${resteasy.client.version}</version>
+          <scope>test</scope>
+          <exclusions>
+            <exclusion>
+              <groupId>org.jboss.resteasy</groupId>
+              <artifactId>resteasy-core</artifactId>
+            </exclusion>
+            <exclusion>
+              <groupId>org.reactivestreams</groupId>
+              <artifactId>reactive-streams</artifactId>
+            </exclusion>
+            <exclusion>
+              <groupId>org.apache.httpcomponents</groupId>
+              <artifactId>httpclient</artifactId>
+            </exclusion>
+            <exclusion>
+              <groupId>org.apache.httpcomponents</groupId>
+              <artifactId>httpcore</artifactId>
+            </exclusion>
+          </exclusions>
+        </dependency>
+        <dependency>
+          <groupId>guiced.net.services</groupId>
+          <artifactId>resteasy-core</artifactId>
+          <version>${guiced.version}</version>
+          <scope>test</scope>
+        </dependency>
+        <dependency>
+          <groupId>guiced.net.services</groupId>
+          <artifactId>httpclient</artifactId>
+          <version>${guiced.version}</version>
+          <scope>test</scope>
+        </dependency>
+      </dependencies>
+    </profile>
+    <profile>
       <id>core-profile-jpms-client</id>
-      <properties>
-        <resteasy.client.version>6.2.20.Final</resteasy.client.version>
-      </properties>
-      <!-- The separate Arquillian controller adds JSON-B support to the shipped REST client. -->
+      <!-- The JPMS controller also needs a JSON-B provider. -->
       <dependencies>
         <dependency>
           <groupId>org.jboss.resteasy</groupId>
