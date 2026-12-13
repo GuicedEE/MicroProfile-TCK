@@ -5,7 +5,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
-from maven import MAVEN, ROOT
+from maven import MAVEN, ROOT, CDI_SUITES
 from prepare_core import INJECT_ARTIFACT_SHA256, prepare_inject_artifact
 
 
@@ -58,7 +58,40 @@ def add_inject_fixture(module_path, roots):
     }
 
 
-def prepare_runtime_manifest(suite, manifest, repository):
+def runtime_inputs(suite, with_cdi=False):
+    artifacts = ['inject']
+    roots = ['com.guicedee.guicedinjection']
+    if suite in CDI_SUITES or with_cdi:
+        artifacts.append('cdi')
+        roots.append('com.guicedee.cdi')
+    if suite in COMPONENT_MODULES:
+        artifacts.append(suite)
+        roots.append(COMPONENT_MODULES[suite])
+    if suite in ('jakarta-rest', 'core-profile'):
+        artifacts.append('rest')
+        roots.append('com.guicedee.rest')
+    if suite == 'core-profile':
+        roots.extend(['jakarta.json', 'jakarta.json.bind'])
+    return artifacts, roots
+
+
+def verify_bridge(module_path, suite, with_cdi):
+    # Service binding can resolve the bridge even when it is not an explicit root.
+    listing = subprocess.check_output(['java', '--module-path', module_path, '--list-modules'],
+                                      text=True, timeout=60)
+    modules = {line.split()[0].split('@')[0] for line in listing.splitlines() if line.strip()}
+    if ('com.guicedee.cdi' in modules) != (with_cdi or suite in CDI_SUITES):
+        raise ValueError('CDI bridge on the module path must match suite requirements and --with-cdi')
+
+
+def output_folder(suite, with_cdi):
+    name = 'cdi' if suite == 'cdi-lite' else suite
+    if with_cdi and suite not in CDI_SUITES:
+        name += '-with-cdi'
+    return ROOT / 'target' / f'jpms-{name}'
+
+
+def prepare_runtime_manifest(suite, manifest, repository, with_cdi=False):
     nodes = json.loads(manifest.read_text(encoding='utf-8'))
     if not nodes:
         raise ValueError('The Core Profile runtime manifest is empty')
@@ -71,16 +104,11 @@ def prepare_runtime_manifest(suite, manifest, repository):
             raise ValueError(f'Core Profile runtime checksum mismatch for {path}')
         paths.append(path.as_posix())
 
-    folder = ROOT / 'target' / f'jpms-{suite}'
+    folder = output_folder(suite, with_cdi)
     folder.mkdir(parents=True, exist_ok=True)
-    roots = 'com.guicedee.cdi,com.guicedee.guicedinjection'
-    if suite == 'core-profile':
-        roots += ',com.guicedee.rest,jakarta.json,jakarta.json.bind'
-    if suite == 'jakarta-rest':
-        roots += ',com.guicedee.rest'
-    if suite in COMPONENT_MODULES:
-        roots += ',' + COMPONENT_MODULES[suite]
+    roots = ','.join(runtime_inputs(suite, with_cdi)[1])
     module_path = os.pathsep.join(paths)
+    verify_bridge(module_path, suite, with_cdi)
     fixture = None
     if suite == 'jakarta-inject':
         module_path, roots, fixture = add_inject_fixture(module_path, roots)
@@ -105,48 +133,53 @@ def prepare_runtime_manifest(suite, manifest, repository):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--suite', choices=['cdi-lite', 'cdi-lang-model', 'jakarta-inject', 'config', 'health', 'core-profile', 'jakarta-rest'], default='cdi-lite')
+    parser.add_argument('--suite', choices=['inject', 'cdi-lite', 'cdi-lang-model', 'jakarta-inject', 'config', 'health', 'core-profile', 'jakarta-rest'], default='cdi-lite')
+    parser.add_argument('--rest-smoke', action='store_true', help='Startup only, no REST signature artifacts')
+    parser.add_argument('--with-cdi', action='store_true', help='Add the Guiced CDI bridge to an optional runtime')
     parser.add_argument('--runtime-manifest', type=Path)
     parser.add_argument('--runtime-repository', type=Path)
     args = parser.parse_args()
     suite = args.suite
-    if suite in ('core-profile', 'jakarta-rest') or args.runtime_manifest or args.runtime_repository:
+    if args.rest_smoke and (suite != 'jakarta-rest' or args.runtime_manifest or args.runtime_repository):
+        parser.error('--rest-smoke requires --suite jakarta-rest without replay inputs')
+    if (suite in ('core-profile', 'jakarta-rest') and not args.rest_smoke) or args.runtime_manifest or args.runtime_repository:
         if suite not in ('core-profile', 'jakarta-inject', 'jakarta-rest', *COMPONENT_MODULES):
             parser.error('Runtime manifest inputs apply only to core-profile, jakarta-inject, jakarta-rest, config and health')
         if not args.runtime_manifest or not args.runtime_repository:
             parser.error('Provide --runtime-manifest and --runtime-repository from the DevSuite replay')
-        prepare_runtime_manifest(suite, args.runtime_manifest, args.runtime_repository.resolve(strict=True))
+        prepare_runtime_manifest(suite, args.runtime_manifest, args.runtime_repository.resolve(strict=True), args.with_cdi)
         return
     component = 'cdi' if suite in ('cdi-lite', 'cdi-lang-model', 'jakarta-inject') else suite
-    folder = ROOT / 'target' / f"jpms-{component if suite == 'cdi-lite' else suite}"
+    folder = output_folder('rest-smoke' if args.rest_smoke else suite, args.with_cdi)
     folder.mkdir(parents=True, exist_ok=True)
     version=json.loads((ROOT/'matrix.json').read_text())['guicedee']
-    artifacts = ['inject', 'cdi']
-    roots = ['com.guicedee.cdi', 'com.guicedee.guicedinjection']
-    if component != 'cdi':
-        artifacts.append(component)
-        roots.append(COMPONENT_MODULES[component])
+    artifacts, roots = runtime_inputs(suite, args.with_cdi)
     dependencies = ''.join(f'<dependency><groupId>guiced.net</groupId><artifactId>{artifact}</artifactId>'
                            f'<version>{version}</version></dependency>' for artifact in artifacts)
     pom=f'''<project xmlns="http://maven.apache.org/POM/4.0.0"><modelVersion>4.0.0</modelVersion>
 <groupId>guiced.net.tck</groupId><artifactId>{component}-runtime-resolution</artifactId><version>1</version>
 <dependencies>{dependencies}</dependencies></project>'''
     (folder/'pom.xml').write_text(pom)
+    (folder/'modulepath.txt').unlink(missing_ok=True)
     with (folder/'resolve.log').open('w') as log:
         subprocess.run([MAVEN,'-B','-ntp','-f',str(folder/'pom.xml'),
                         'org.apache.maven.plugins:maven-dependency-plugin:3.11.0:build-classpath',
                         f'-Dmdep.outputFile={folder/"modulepath.txt"}'],cwd=ROOT,stdout=log,stderr=subprocess.STDOUT,check=True,timeout=300)
     paths=[Path(p) for p in (folder/'modulepath.txt').read_text().strip().split(os.pathsep)]
     modulepath=os.pathsep.join(p.as_posix() for p in paths)
+    verify_bridge(modulepath, suite, args.with_cdi)
     roots=','.join(roots)
     fixture = None
     if suite == 'jakarta-inject':
         modulepath, roots, fixture = add_inject_fixture(modulepath, roots)
     with (folder/'module-resolution.log').open('w') as log:
+        subprocess.run(['java','--module-path',modulepath,'--add-modules',roots,'--validate-modules'],
+                       stdout=log,stderr=subprocess.STDOUT,check=True,timeout=60)
         subprocess.run(['java','--module-path',modulepath,'--add-modules',roots,'--show-module-resolution','-version'],
                        stdout=log,stderr=subprocess.STDOUT,check=True,timeout=60)
+    arguments = deployment_arguments(suite, roots, in_memory_telemetry=suite == 'jakarta-rest')
     (folder/'jvm.args').write_text('\n'.join([
-        *deployment_arguments(suite, roots), '--module-path', f'"{modulepath}"', '--add-modules', roots,
+        *arguments, '--module-path', f'"{modulepath}"', '--add-modules', roots,
     ]) + '\n', encoding='utf-8')
     manifest=dict(roots=roots,guicedeeVersion=version,fixtureModule=fixture,artifacts=[dict(path=p.as_posix(),sha256=hashlib.sha256(p.read_bytes()).hexdigest()) for p in paths],
                   note='The manifest identifies the resolved runtime artifacts. Test libraries run on the classpath.')

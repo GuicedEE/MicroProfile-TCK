@@ -38,8 +38,20 @@ jobs:
           ./mvnw -B -ntp -pl harness -am install
           ./mvnw -B -ntp -fae test-compile
           ./mvnw -B -ntp -f cdi-lite/pom.xml test -Dtest=com.guicedee.tck.porting.PortingContractTest
+      - name: Check plain Guiced and explicit CDI startup on the generated module paths
+        run: |
+          python scripts/prepare_jpms.py --suite inject
+          python scripts/prepare_jpms.py --suite config
+          python scripts/prepare_jpms.py --suite health
+          python scripts/prepare_jpms.py --suite jakarta-rest --rest-smoke
+          python scripts/prepare_jpms.py --suite config --with-cdi
+          python scripts/prepare_jpms.py --suite health --with-cdi
+          python scripts/prepare_jpms.py --suite jakarta-rest --rest-smoke --with-cdi
+          python scripts/prepare_jpms.py --suite cdi-lite
+          python scripts/check_bridge.py
       - name: Run every suite and retain failures
-        run: python scripts/run_tcks.py --jobs 2 --run-id ci --isolate-suite rest-client --isolate-suite cdi-lite
+        if: always() && steps.build.outcome == 'success'
+        run: python scripts/run_tcks.py --with-cdi --jobs 2 --run-id ci --isolate-suite rest-client --isolate-suite cdi-lite
       - name: Run CDI Lite with the actual JPMS runtime graph
         if: always() && steps.build.outcome == 'success'
         run: |
@@ -59,5 +71,10 @@ jobs:
             target/runs/
             target/ci-inventory.json
             target/jpms-cdi/
+            target/jpms-health/
+            target/jpms-rest-smoke/
+            target/jpms-*-with-cdi/
+            target/jpms-config/
+            target/jpms-inject/
           if-no-files-found: warn
           retention-days: 30

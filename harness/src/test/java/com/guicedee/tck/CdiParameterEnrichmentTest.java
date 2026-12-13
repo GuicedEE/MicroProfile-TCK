@@ -46,7 +46,7 @@ class CdiParameterEnrichmentTest {
             }
             default -> throw new UnsupportedOperationException(m.getName());
         });
-        assertSame(expected, GuicedEETestEnricher.resolveCdiParameters(method, manager)[0]);
+        assertSame(expected, CdiParameters.resolveCdiParameters(method, manager)[0]);
         assertEquals(1, calls.get());
     }
 
@@ -57,7 +57,7 @@ class CdiParameterEnrichmentTest {
         });
         Method method = getClass().getDeclaredMethod("fixture", Instance.class);
         var failure = assertThrows(
-                UnsupportedOperationException.class, () -> GuicedEETestEnricher.resolveCdiParameters(method, manager));
+                UnsupportedOperationException.class, () -> CdiParameters.resolveCdiParameters(method, manager));
         assertEquals("runtime API missing", failure.getMessage());
     }
 
@@ -71,6 +71,6 @@ class CdiParameterEnrichmentTest {
         Method method = getClass().getDeclaredMethod("fixture", Instance.class);
         assertThrows(
                 jakarta.enterprise.inject.UnsatisfiedResolutionException.class,
-                () -> GuicedEETestEnricher.resolveCdiParameters(method, manager));
+                () -> CdiParameters.resolveCdiParameters(method, manager));
     }
 }

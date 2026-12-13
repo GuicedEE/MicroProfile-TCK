@@ -11,7 +11,7 @@
   <dependencies>
     <dependency>
       <groupId>guiced.net</groupId>
-      <artifactId>cdi</artifactId>
+      <artifactId>inject</artifactId>
       <version>${guiced.version}</version>
     </dependency>
   </dependencies>

@@ -20,9 +20,10 @@
       <version>${guiced.version}</version>
     </dependency>
     <dependency>
-      <groupId>guiced.net</groupId>
-      <artifactId>cdi</artifactId>
-      <version>${guiced.version}</version>
+      <groupId>jakarta.enterprise</groupId>
+      <artifactId>jakarta.enterprise.cdi-api</artifactId>
+      <version>4.1.0</version>
+      <scope>provided</scope>
     </dependency>
     <dependency>
       <groupId>org.jboss.arquillian.container</groupId>

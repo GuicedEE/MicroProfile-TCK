@@ -31,7 +31,7 @@ python scripts/inventory.py
 python scripts/validate.py
 ./mvnw -B -ntp -pl harness -am install
 ./mvnw -B -ntp -fae test-compile
-python scripts/run_tcks.py --jobs 2 --isolate-suite rest-client --isolate-suite cdi-lite
+python scripts/run_tcks.py --with-cdi --jobs 2 --isolate-suite rest-client --isolate-suite cdi-lite
 ```
 
 The harness installation builds infrastructure only. The final command runs the actual TCKs, continues through failures, and returns nonzero for failures, timeouts, skips or missing results. Every run uses a fresh report directory. Surefire is configured to fork per test class with a 240-second timeout, but the original REST Client run exceeded that limit. `--isolate-suite rest-client` enforces an outer process deadline for each selected class, kills that process tree on timeout, and continues through the full inventory. Other suites default to a 30-minute deadline. Timeouts remain incomplete results.
@@ -65,6 +65,39 @@ Each archive-worker test invocation enters a Guiced call on its own Vert.x conte
 The porting adapters delegate serialization, context lookup and EL access where possible. Proxy introspection delegates to Guiced CDI. Unsupported context lifecycle operations throw explicit errors. These are diagnostic adapters, not replacement CDI functionality. CDI method parameter resolution uses only the real BeanContainer's Lite APIs rather than supplying null arguments or requiring CDI Full metadata APIs.
 
 The Lite/Full API boundary follows the [CDI 4.0 programmatic container access specification](https://jakarta.ee/specifications/cdi/4.0/jakarta-cdi-spec-4.0.html). Unsupported Full-only metadata operations are not treated as Lite defects.
+
+## Optional CDI bridge
+
+Plain Guiced has no dependency on the Guiced CDI implementation. The shared
+Arquillian harness uses the CDI API only for compilation and its own tests.
+The four wrappers listed in cdi-suites.json explicitly depend on the bridge.
+Naming one with --suite selects that add-on runtime. An unnamed diagnostic run
+omits those four and records the omission. Use --with-cdi for the full 26-suite
+matrix, including mixed suites with CDI tests. No official methods are removed.
+Plain diagnostics cannot establish Jakarta Core Profile compatibility.
+
+Config, Health and standalone Jakarta REST do not add a CDI root by default.
+For an optional CDI component run, use --with-cdi for both prepare_jpms.py
+and run_tcks.py and supply an add-on-inclusive graph for manifest replay.
+Optional component graphs use a separate target/jpms-<suite>-with-cdi directory.
+Manifest replay retains all input JARs, verifies their checksums and rejects
+a bridge mismatch. The standalone REST path is a startup check. The REST
+signature tests still require the full replay manifest and its API artifacts.
+
+Run the bridge checks with JDK 25 from the repository root.
+
+    python scripts/prepare_jpms.py --suite inject
+    python scripts/prepare_jpms.py --suite config
+    python scripts/prepare_jpms.py --suite health
+    python scripts/prepare_jpms.py --suite jakarta-rest --rest-smoke
+    python scripts/prepare_jpms.py --suite config --with-cdi
+    python scripts/prepare_jpms.py --suite health --with-cdi
+    python scripts/prepare_jpms.py --suite jakarta-rest --rest-smoke --with-cdi
+    python scripts/prepare_jpms.py --suite cdi-lite
+    python scripts/check_bridge.py
+
+The same named application starts and awaits the real injector in each graph.
+The last launch also verifies the provider returned by CDI.current().
 
 ## Evidence
 

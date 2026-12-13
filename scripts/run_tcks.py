@@ -12,7 +12,8 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import core_profile_stackwalker
-from maven import MAVEN, ROOT
+from maven import MAVEN, ROOT, CDI_SUITES
+from prepare_jpms import verify_bridge
 
 
 def core_profile_selection(cases, inventory):
@@ -81,11 +82,45 @@ def reconcile_rest(row, folder, inventory, jvm_args_file):
     (folder / 'result.json').write_text(json.dumps(row, indent=2) + '\n')
 
 
+def check_launch_graph(args_file, suites):
+    # Inspect the generated path without executing options from the input file.
+    lines = args_file.read_text(encoding='utf-8').splitlines()
+    if lines.count('--module-path') != 1 or lines[-1] == '--module-path':
+        raise ValueError('Expected a generated JPMS argument file with one module path')
+    path = lines[lines.index('--module-path') + 1].strip('"')
+    if lines.count('--add-modules') != 1 or lines[-1] == '--add-modules':
+        raise ValueError('Expected one generated root list')
+    roots = lines[lines.index('--add-modules') + 1]
+    if not all(part and all(c.isalnum() or c in '._' for c in part) for part in roots.split(',')):
+        raise ValueError('Invalid module roots')
+    checked = set()
+    for row in suites:
+        expected = row['id'] in CDI_SUITES or row['withCdi']
+        if expected not in checked:
+            if ('com.guicedee.cdi' in roots.split(',')) != expected:
+                raise ValueError('CDI root does not match requested runtime')
+            verify_bridge(path, row['id'], row['withCdi'])
+            resolution = subprocess.check_output(['java', '--module-path', path, '--add-modules', roots,
+                                                  '--show-module-resolution', '-version'],
+                                                 stderr=subprocess.STDOUT, text=True, timeout=60)
+            if any(line.startswith('root com.guicedee.cdi ') for line in resolution.splitlines()) != expected:
+                raise ValueError('CDI resolution does not match requested runtime')
+            checked.add(expected)
+
+
+def select_suites(suites, names, with_cdi):
+    # Named bridge suites declare the add-on directly. Mixed suites request it via the profile.
+    if names:
+        return [dict(row, withCdi=with_cdi) for row in suites if row['id'] in names]
+    return [dict(row, withCdi=with_cdi) for row in suites if with_cdi or row['id'] not in CDI_SUITES]
+
+
 def suite_maven_options(suite, jvm_args_file):
+    options = ['-Dtck.withCdi=true'] if suite.get('withCdi') and suite['id'] not in CDI_SUITES else []
     if suite['id'] == 'jakarta-rest' and jvm_args_file:
-        return ['-Pjakarta-rest-core-profile']
+        return options + ['-Pjakarta-rest-core-profile']
     if suite['id'] != 'core-profile':
-        return []
+        return options
     profiles = 'core-profile-cdi-client,core-profile-jpms-client' if jvm_args_file else 'core-profile-cdi-client'
     options = [f'-P{profiles}']
     if suite.get('stackwalkerDiagnostic'):
@@ -205,6 +240,7 @@ def main():
     parser.add_argument('--timeout',type=int,default=1800);parser.add_argument('--run-id');parser.add_argument('--port-base',type=int,default=18080)
     parser.add_argument('--isolate-suite',action='append',default=[])
     parser.add_argument('--class-timeout',type=int,default=240);parser.add_argument('--class-jobs',type=int,default=2)
+    parser.add_argument('--with-cdi', action='store_true', help='Include CDI suites and add the bridge to component test runtimes')
     parser.add_argument('--jvm-args-file',type=Path)
     parser.add_argument('--core-profile-stackwalker-diagnostic', action='store_true',
                         help='run the full Core integration selection with the local StackWalker helper correction')
@@ -215,7 +251,15 @@ def main():
     if args.suite:
         unknown=set(args.suite)-{r['id'] for r in suites}
         if unknown:parser.error('Unknown suites: '+','.join(sorted(unknown)))
-        suites=[r for r in suites if r['id'] in args.suite]
+    suites=select_suites(suites,args.suite,args.with_cdi)
+    if args.jvm_args_file:
+        try:
+            check_launch_graph(args.jvm_args_file, suites)
+        except ValueError as error:
+            parser.error(str(error))
+    omitted=sorted(CDI_SUITES) if not args.suite and not args.with_cdi else []
+    if omitted:
+        print('Plain Guiced diagnostic. Not run without --with-cdi: ' + ', '.join(omitted), flush=True)
     if min(args.jobs,args.timeout,args.class_timeout,args.class_jobs)<1:parser.error('jobs and timeout must be positive')
     if set(args.isolate_suite)-{s['id'] for s in suites}:parser.error('Isolation suite must be in the selected matrix')
     if args.jvm_args_file and 'jakarta-rest' in args.isolate_suite:
@@ -243,7 +287,7 @@ def main():
             core_input = core_profile_stackwalker.prepare(run / 'stackwalker-diagnostic', inventory['sha256'])
             suites = [dict(suites[0], stackwalkerDiagnostic=True)]
         core_input['officialCoordinate'] = coordinate
-    metadata=dict(matrix=matrix,startedUTC=datetime.datetime.now(datetime.timezone.utc).isoformat(),
+    metadata=dict(matrix=matrix,withCdi=args.with_cdi,omittedCdiSuites=omitted,startedUTC=datetime.datetime.now(datetime.timezone.utc).isoformat(),
                   gitHead=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
                   gitStatus=subprocess.check_output(['git','status','--porcelain'],cwd=ROOT,text=True),
                   java=subprocess.run(['java','-version'],capture_output=True,text=True).stderr,
@@ -279,6 +323,8 @@ def main():
             result_path.write_text(json.dumps(row, indent=2) + '\n')
     (run/'summary.json').write_text(json.dumps(rows,indent=2)+'\n')
     lines=['# TCK run '+run_id,'','Diagnostic counts from Surefire testcase records.','']
+    if omitted:
+        lines += ['Plain Guiced diagnostic. Not run without --with-cdi: ' + ', '.join(omitted), '']
     if args.core_profile_stackwalker_diagnostic:
         lines += ['Core Profile used a locally corrected StackWalker helper. These results are diagnostic only.', '']
     lines += ['| Suite | Status | Passed | Failed | Skipped |','| --- | --- | ---: | ---: | ---: |']

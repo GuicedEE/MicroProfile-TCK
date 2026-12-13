@@ -123,4 +123,20 @@
       </plugins>
     </pluginManagement>
   </build>
+  <profiles>
+    <profile>
+      <id>guiced-cdi</id>
+      <activation>
+        <property><name>tck.withCdi</name><value>true</value></property>
+      </activation>
+      <dependencies>
+        <dependency>
+          <groupId>guiced.net</groupId>
+          <artifactId>cdi</artifactId>
+          <version>${guiced.version}</version>
+          <scope>test</scope>
+        </dependency>
+      </dependencies>
+    </profile>
+  </profiles>
 </project>
