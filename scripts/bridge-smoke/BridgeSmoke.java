@@ -14,9 +14,14 @@ public class BridgeSmoke {
         var paths = java.util.Arrays.stream(System.getProperty("jdk.module.path").split(java.io.File.pathSeparator))
                 .map(java.nio.file.Path::of).toArray(java.nio.file.Path[]::new);
         var modules = java.lang.module.ModuleFinder.of(paths);
-        for (var name : java.util.List.of("com.guicedee.cdi", "jakarta.cdi")) {
-            if (modules.find(name).isPresent() != expected)
-                throw new AssertionError("Wrong presence on complete module path: " + name);
+        if (modules.find("com.guicedee.cdi").isPresent() != expected)
+            throw new AssertionError("Wrong bridge presence on complete module path");
+        boolean apiPresent = modules.find("jakarta.cdi").isPresent();
+        if (expected && !apiPresent) throw new AssertionError("Missing CDI API");
+        if (!expected && apiPresent) {
+            if (!Boolean.getBoolean("smoke.allowApiOnly"))
+                throw new AssertionError("Unexpected CDI API on clean plain module path");
+            System.out.println("API_ONLY Jakarta CDI API is present in the published graph");
         }
         boolean bridge = ModuleLayer.boot().findModule("com.guicedee.cdi").isPresent();
         if (bridge != expected) throw new AssertionError("Unexpected bridge visibility");
@@ -26,6 +31,15 @@ public class BridgeSmoke {
             context.inject();
             context.getLoadingFinished().toCompletionStage().toCompletableFuture().get(60, java.util.concurrent.TimeUnit.SECONDS);
             if (IGuiceContext.get(Injector.class) == null) throw new AssertionError("Missing injector");
+            if (!bridge && ModuleLayer.boot().findModule("jakarta.cdi").isPresent()) {
+                var api = Class.forName("jakarta.enterprise.inject.spi.CDI");
+                try {
+                    api.getMethod("current").invoke(null);
+                    throw new AssertionError("CDI provider active without the add-on");
+                } catch (java.lang.reflect.InvocationTargetException unavailable) {
+                    if (!(unavailable.getCause() instanceof IllegalStateException)) throw unavailable;
+                }
+            }
             if (bridge) {
                 var api = Class.forName("jakarta.enterprise.inject.spi.CDI");
                 var provider = api.getMethod("current").invoke(null);

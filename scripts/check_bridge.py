@@ -1,4 +1,5 @@
 """Run the same named Guice application against each complete generated graph."""
+import argparse
 import os
 from pathlib import Path
 import subprocess
@@ -7,9 +8,11 @@ import tempfile
 from maven import ROOT
 
 
-def launch(graph, mode):
+def launch(graph, mode, published=False):
     folder = ROOT / 'target' / ('jpms-' + graph)
     args = (folder / 'jvm.args').read_text(encoding='utf-8').splitlines()
+    if published:
+        args.append('-Dsmoke.allowApiOnly=true')
     i = args.index('--module-path') + 1
     path = args[i].strip('"')
     sources = sorted((ROOT / 'scripts/bridge-smoke').glob('*.java'))
@@ -25,12 +28,18 @@ def launch(graph, mode):
         evidence = (folder / 'boot.log').read_text(encoding='utf-8', errors='replace')
         if '[ERROR]' in evidence or f'BridgeSmoke OK {mode}' not in evidence:
             raise RuntimeError(f'Incomplete or failed startup in {folder / "boot.log"}')
+        if 'API_ONLY' in evidence:
+            print(f'::warning::{graph} published graph carries the CDI API without a provider')
         print(graph, mode, 'OK')
 
 
 if __name__ == '__main__':
-    launch('inject', 'plain')
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--published', action='store_true',
+                        help='Report API-only dependency drift, still require no bridge or active CDI provider')
+    published = parser.parse_args().published
+    launch('inject', 'plain', published)
     for name in ('config', 'health', 'rest-smoke'):
-        launch(name, 'plain')
+        launch(name, 'plain', published)
         launch(name + '-with-cdi', 'cdi')
     launch('cdi', 'cdi')

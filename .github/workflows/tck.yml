@@ -48,7 +48,7 @@ jobs:
           python scripts/prepare_jpms.py --suite health --with-cdi
           python scripts/prepare_jpms.py --suite jakarta-rest --rest-smoke --with-cdi
           python scripts/prepare_jpms.py --suite cdi-lite
-          python scripts/check_bridge.py
+          python scripts/check_bridge.py --published
       - name: Run every suite and retain failures
         if: always() && steps.build.outcome == 'success'
         run: python scripts/run_tcks.py --with-cdi --jobs 2 --run-id ci --isolate-suite rest-client --isolate-suite cdi-lite

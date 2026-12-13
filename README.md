@@ -97,7 +97,11 @@ Run the bridge checks with JDK 25 from the repository root.
     python scripts/check_bridge.py
 
 The same named application starts and awaits the real injector in each graph.
-The last launch also verifies the provider returned by CDI.current().
+Each add-on launch verifies the provider returned by CDI.current(). Plain
+source builds reject both the bridge and the Jakarta CDI API on the module
+path. The hosted snapshot diagnostic uses --published to warn on a transitive
+API JAR, while still rejecting the bridge and checking that a resolved API
+cannot supply a CDI provider. No artifacts are removed from the path.
 
 ## Evidence
 
