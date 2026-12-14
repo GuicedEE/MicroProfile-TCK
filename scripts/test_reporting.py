@@ -9,6 +9,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import Mock, patch
 
+import record_baseline
 import run_tcks
 
 
@@ -160,6 +161,67 @@ class ReportingTests(unittest.TestCase):
         result = self.classify({'TEST-a.xml': '<testsuite tests="2">' + case * 2 + '</testsuite>'})
         self.assertEqual('PASSED_DIAGNOSTIC', result['status'])
         self.assertEqual(2, result['counts']['passed'])
+
+
+class BaselineTests(unittest.TestCase):
+    def test_refresh_keeps_suite_scoped_findings_and_prior_evidence(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            reports = root / 'reports'
+            previous = reports / 'october'
+            previous.mkdir(parents=True)
+            (previous / 'README.md').write_text('# October baseline\n')
+            prior_occurrence = dict(suite='core-profile', run='october-run', test='A#test', report='old.xml')
+            prior_findings = json.dumps([dict(id='TCK-example', occurrences=[prior_occurrence])])
+            (previous / 'findings.json').write_text(prior_findings)
+            suites = [{'id': 'core-profile'}, {'id': 'cdi-lite'}]
+            (root / 'matrix.json').write_text(json.dumps(dict(suites=suites)))
+            (reports / 'inventory.json').write_text(json.dumps([dict(suite, candidateClasses=[]) for suite in suites]))
+            selection = dict(expected=2, reported=1, missing=['A#missing'], unexpected=[])
+            case = dict(classname='A', name='test', status='failed', report='TEST-A.xml', issue='TCK-example')
+            failure = dict(id='TCK-example', kind='TEST_OR_DEPLOYMENT_FAILURE', message='fixture error',
+                           test='A#test', report='TEST-A.xml')
+            exclusion = dict(selectedMethods=['A#test'], excludedMethods=['B#excluded'], exclusionSource='challenge #485')
+            run = root / 'target/runs/candidate'
+            for suite in suites:
+                name = suite['id']
+                folder = run / name
+                folder.mkdir(parents=True)
+                row = dict(id=name, status='FAILED', exitCode=1, elapsedSeconds=1,
+                           counts=dict(passed=0, failed=1, skipped=0), command=[], cases=[case], issues=[failure])
+                if name == 'core-profile':
+                    row['selection'] = selection
+                    row['issues'] = [failure, dict(kind='TEST_SELECTION_MISMATCH', message='missing invocation'),
+                                     dict(kind='ARTIFACT_MISMATCH', message='unexpected artifact')]
+                else:
+                    (folder / 'selection.json').write_text(json.dumps(exclusion))
+                (folder / 'result.json').write_text(json.dumps(row))
+            environment = dict(gitHead='candidate-commit', java='fixture JDK', maven='fixture Maven')
+            (run / 'environment.json').write_text(json.dumps(environment))
+
+            with patch.object(record_baseline, 'ROOT', root), contextlib.redirect_stdout(io.StringIO()):
+                record_baseline.main(['--run', 'candidate', '--previous', 'reports/october', '--output', 'reports/refresh'])
+
+            output = reports / 'refresh'
+            summaries = json.loads((output / 'summary.json').read_text())
+            self.assertEqual(selection, summaries[0]['selectionEvidence'])
+            self.assertEqual(['B#excluded'], summaries[1]['cdiSelection']['excludedMethods'])
+            findings = json.loads((output / 'findings.json').read_text())
+            self.assertEqual(4, len(findings))
+            by_suite = {f['suite']: f for f in findings if f['id'] == 'TCK-example'}
+            self.assertEqual([prior_occurrence], by_suite['core-profile']['previousOccurrences'])
+            self.assertEqual([], by_suite['cdi-lite']['previousOccurrences'])
+            self.assertEqual('candidate', by_suite['core-profile']['occurrences'][0]['run'])
+            for finding in findings:
+                if finding['id'] != 'TCK-example':
+                    self.assertEqual('result.json', finding['occurrences'][0]['report'])
+            provenance = json.loads((output / 'provenance.json').read_text())
+            manifest = run / 'cdi-lite/selection.json'
+            self.assertIn(dict(path=manifest.relative_to(root).as_posix(),
+                               sha256=hashlib.sha256(manifest.read_bytes()).hexdigest()), provenance[1]['rawFiles'])
+            self.assertEqual({'candidate': environment}, json.loads((output / 'environments.json').read_text()))
+            self.assertIn('../october/README.md', (output / 'README.md').read_text())
+            self.assertEqual(prior_findings, (previous / 'findings.json').read_text())
 
 
 if __name__ == '__main__':
