@@ -69,3 +69,24 @@ summary = dict(revision=os.environ['GITHUB_SHA'], run=os.environ['GITHUB_RUN_ID'
                graphs=graphs, negativeControl=dict(exit=int((root/'negative-exit').read_text()), marker='EXPECTED_DEPLOYMENT_FAILURE', xml=sha(bad)))
 (root/'reconciliation.json').write_text(json.dumps(summary,indent=2))
 print(json.dumps(summary))
+
+# Preserve mutable Guiced snapshots beside their hashes. Never package the runner's Maven settings.
+import shutil
+repository = (Path.home()/'.m2/repository').resolve()
+frozen = {}
+for graph in graphs:
+    path = Path('target')/graph/'manifest.json'
+    for entry in json.loads(path.read_text())['artifacts']:
+        jar = Path(entry['path']).resolve()
+        if 'SNAPSHOT' not in jar.name:
+            continue
+        relative = jar.relative_to(repository)
+        if relative.parts[:2] != ('guiced','net') or jar.suffix != '.jar':
+            raise ValueError(f'Unexpected mutable input: {jar}')
+        dest = Path('target/frozen-snapshots')/relative
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(jar, dest)
+        if sha(dest) != entry['sha256']:
+            raise ValueError('Frozen snapshot mismatch')
+        frozen[str(dest)] = entry['sha256']
+(root/'snapshots.json').write_text(json.dumps(frozen,indent=2))

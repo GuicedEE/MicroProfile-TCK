@@ -9,6 +9,9 @@ jobs:
   harness:
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -32,17 +35,17 @@ jobs:
         run: python scripts/verify_harness.py
       - name: Harness and CDI porting contracts
         run: |
-          ./mvnw -B -ntp -pl harness -am install
-          ./mvnw -B -ntp -f cdi-lite/pom.xml test -Dtest=com.guicedee.tck.porting.PortingContractTest
+          ./mvnw -B -ntp -pl harness -am install 2>&1 | tee target/harness-proof/contract.log
+          ./mvnw -B -ntp -f cdi-lite/pom.xml test -Dtest=com.guicedee.tck.porting.PortingContractTest 2>&1 | tee target/harness-proof/porting.log
       - name: Plain Config deployment isolation
         run: |
           python scripts/prepare_jpms.py --suite config
-          ./mvnw -B -ntp -f config/pom.xml test "-Dtck.jvm.args=@$PWD/target/jpms-config/jvm.args" -Dtest=ArchiveIsolationIT
+          ./mvnw -B -ntp -f config/pom.xml test "-Dtck.jvm.args=@$PWD/target/jpms-config/jvm.args" -Dtest=ArchiveIsolationIT 2>&1 | tee target/harness-proof/isolation.log
       - name: Official Config TestNG smoke with CDI injection
         if: ${{ !cancelled() }}
         run: |
           python scripts/prepare_jpms.py --suite config --with-cdi
-          ./mvnw -B -ntp -f config/pom.xml test -Dtck.withCdi=true "-Dtck.jvm.args=@$PWD/target/jpms-config-with-cdi/jvm.args" -Dtest=org.eclipse.microprofile.config.tck.ArrayConverterTest "-Dtck.reports.directory=$PWD/target/config-smoke"
+          ./mvnw -B -ntp -f config/pom.xml test -Dtck.withCdi=true "-Dtck.jvm.args=@$PWD/target/jpms-config-with-cdi/jvm.args" -Dtest=org.eclipse.microprofile.config.tck.ArrayConverterTest "-Dtck.reports.directory=$PWD/target/config-smoke" 2>&1 | tee target/harness-proof/config.log
       - name: Jakarta Inject JUnit smoke
         if: ${{ !cancelled() }}
         run: |
@@ -50,11 +53,12 @@ jobs:
           python scripts/run_tcks.py --suite jakarta-inject --run-id inject-smoke --jvm-args-file target/jpms-jakarta-inject/jvm.args
       - name: JSON-P JUnit 5 smoke
         if: ${{ !cancelled() }}
-        run: ./mvnw -B -ntp -f jsonp/pom.xml test -Dtest=ee.jakarta.tck.jsonp.api.jsonstringtests.ClientTests
+        run: |
+          ./mvnw -B -ntp -f jsonp/pom.xml test -Dtest=ee.jakarta.tck.jsonp.api.jsonstringtests.ClientTests 2>&1 | tee target/harness-proof/jsonp.log
       - name: Core annotations SigTest
         if: ${{ !cancelled() }}
         run: |
-          ./mvnw -B -ntp -f annotations-signature/pom.xml -Pcore10-signature clean test
+          ./mvnw -B -ntp -f annotations-signature/pom.xml -Pcore10-signature clean test 2>&1 | tee target/harness-proof/sigtest.log
           echo "5f65fdaf424eee2b55e1d882ba9bb376be93fb09b37b808be6e22e8851c909fe  $HOME/.m2/repository/jakarta/annotation/jakarta.annotation-api/2.1.1/jakarta.annotation-api-2.1.1.jar" | sha256sum -c -
           test -s annotations-signature/target/surefire-reports/TEST-annotations.xml
       - name: Confirm induced archive deployment failure stays red
@@ -80,11 +84,14 @@ jobs:
           persist-credentials: false
       - name: Verify real HTTP route isolation and listener teardown
         run: |
-          ./mvnw -B -ntp -s "$PWD/.mvn/settings.xml" -f web-fixtures/pom.xml test '-Dtest=ManagedHttpListenerTest#deploymentContextPathsAndRequestStateStayIsolatedThroughUndeploy+deploymentContextPathsRejectRoutePatternsAndAmbiguousSegments'
+          ./mvnw -B -ntp -s "$PWD/.mvn/settings.xml" -f web-fixtures/pom.xml test '-Dtest=ManagedHttpListenerTest#deploymentContextPathsAndRequestStateStayIsolatedThroughUndeploy+deploymentContextPathsRejectRoutePatternsAndAmbiguousSegments' 2>&1 | tee target/harness-proof/http.log
       - name: Reconcile deployed selections and provider hashes
         run: |
           cp .github/workflows/project7.yml target/harness-proof/commands.yml
           cp config/src/test/java/com/guicedee/tck/isolation/ArchiveIsolationIT.java web-fixtures/src/test/java/com/guicedee/vertx/web/test/ManagedHttpListenerTest.java target/harness-proof/
+          cp jakarta-inject/src/test/java/com/guicedee/tck/InjectionVerificationTest.java target/harness-proof/
+          cp annotations-signature/pom.xml target/harness-proof/sigtest-pom.xml
+          cp config/pom.xml target/harness-proof/config-pom.xml
           python scripts/reconcile_harness.py
       - uses: actions/upload-artifact@v4
         if: always()
@@ -93,6 +100,7 @@ jobs:
           path: |
             **/target/surefire-reports/TEST-*.xml
             target/harness-proof/
+            target/frozen-snapshots/
             target/config-smoke/
             target/negative/
             target/induced.log
