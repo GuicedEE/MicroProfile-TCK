@@ -9,7 +9,7 @@ from maven import MAVEN, ROOT, CDI_SUITES
 from prepare_core import INJECT_ARTIFACT_SHA256, prepare_inject_artifact
 
 
-COMPONENT_MODULES = {'config': 'com.guicedee.microprofile.config', 'health': 'com.guicedee.health'}
+COMPONENT_MODULES = {'metrics-api': 'com.guicedee.metrics', 'config': 'com.guicedee.microprofile.config', 'health': 'com.guicedee.health'}
 REST_SIGNATURE_MODULES = ('java.base', 'java.rmi', 'java.sql', 'java.naming')
 
 
@@ -65,7 +65,7 @@ def runtime_inputs(suite, with_cdi=False):
         artifacts.append('cdi')
         roots.append('com.guicedee.cdi')
     if suite in COMPONENT_MODULES:
-        artifacts.append(suite)
+        artifacts.append('metrics' if suite == 'metrics-api' else suite)
         roots.append(COMPONENT_MODULES[suite])
     if suite in ('jakarta-rest', 'core-profile'):
         artifacts.append('rest')
@@ -133,7 +133,7 @@ def prepare_runtime_manifest(suite, manifest, repository, with_cdi=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--suite', choices=['inject', 'cdi-lite', 'cdi-lang-model', 'jakarta-inject', 'config', 'health', 'core-profile', 'jakarta-rest'], default='cdi-lite')
+    parser.add_argument('--suite', choices=['inject', 'cdi-lite', 'cdi-lang-model', 'jakarta-inject', 'config', 'health', 'metrics-api', 'core-profile', 'jakarta-rest'], default='cdi-lite')
     parser.add_argument('--rest-smoke', action='store_true', help='Startup only, no REST signature artifacts')
     parser.add_argument('--with-cdi', action='store_true', help='Add the Guiced CDI bridge to an optional runtime')
     parser.add_argument('--runtime-manifest', type=Path)
@@ -144,7 +144,7 @@ def main():
         parser.error('--rest-smoke requires --suite jakarta-rest without replay inputs')
     if (suite in ('core-profile', 'jakarta-rest') and not args.rest_smoke) or args.runtime_manifest or args.runtime_repository:
         if suite not in ('core-profile', 'jakarta-inject', 'jakarta-rest', *COMPONENT_MODULES):
-            parser.error('Runtime manifest inputs apply only to core-profile, jakarta-inject, jakarta-rest, config and health')
+            parser.error('Runtime manifest inputs apply only to core-profile, jakarta-inject, jakarta-rest, config, metrics-api and health')
         if not args.runtime_manifest or not args.runtime_repository:
             parser.error('Provide --runtime-manifest and --runtime-repository from the DevSuite replay')
         prepare_runtime_manifest(suite, args.runtime_manifest, args.runtime_repository.resolve(strict=True), args.with_cdi)
