@@ -137,13 +137,25 @@ def core_profile_artifacts_match(records, expected):
 
 
 def parse_reports(reports):
-    cases=[];issues=[]
+    cases = []
+    issues = []
+    seen_reports = {}
+    # TestNG also emits nested junitreports copies. Only top-level Surefire XML supplies cases.
     for xml in sorted(reports.glob('TEST-*.xml')):
-        try: tree=ET.parse(xml)
-        except ET.ParseError as error:
-            issues.append(dict(kind='REPORT_PARSE',message=str(error),report=xml.name));continue
-        tests = list(tree.iter('testcase'))
-        declared = tree.getroot().get('tests')
+        try:
+            contents = xml.read_bytes()
+            root = ET.fromstring(contents)
+        except (OSError, ET.ParseError) as error:
+            issues.append(dict(kind='REPORT_PARSE', message=str(error), report=xml.name))
+            continue
+        digest = hashlib.sha256(contents).hexdigest()
+        if digest in seen_reports:
+            issues.append(dict(kind='DUPLICATE_REPORT', report=xml.name,
+                               message=f'Identical to top-level report {seen_reports[digest]}'))
+            continue
+        seen_reports[digest] = xml.name
+        tests = list(root.iter('testcase'))
+        declared = root.get('tests')
         if declared is not None and declared != str(len(tests)):
             issues.append(dict(kind='REPORT_COUNT_MISMATCH', report=xml.name,
                                message=f'Surefire declares {declared} invocations and lists {len(tests)} testcase elements'))
@@ -160,6 +172,11 @@ def parse_reports(reports):
                 entry.update(issue='TCK-'+key,exception=problem.get('type',''),message=message)
                 issues.append(dict(id=entry['issue'],kind='TEST_OR_DEPLOYMENT_FAILURE',message=message,
                                    test=entry['classname']+'#'+entry['name'],report=xml.name))
+            elif skip is not None:
+                message = skip.get('message') or (skip.text or '').strip() or 'Surefire reported a skipped invocation'
+                entry['message'] = message
+                issues.append(dict(kind='TEST_SKIPPED', message=message,
+                                   test=entry['classname']+'#'+entry['name'], report=xml.name))
             cases.append(entry)
     return cases,issues
 
@@ -222,14 +239,21 @@ def execute(suite, run, timeout, port, test_class=None, suite_xml=None, jvm_args
     text=log.read_text(encoding='utf-8',errors='replace')
     if timed_out: status='TIMED_OUT'
     elif not cases: status='BLOCKED_NO_RESULTS'
-    elif code or counts['failed'] or issues: status='FAILED'
+    elif code or any(issue['kind'] != 'TEST_SKIPPED' for issue in issues): status='FAILED'
     elif counts['skipped']:status='INCOMPLETE_SKIPS'
     else:status='PASSED_DIAGNOSTIC'
     if code or not cases:
         errors=[line for line in text.splitlines() if '[ERROR]' in line]
         issues.append(dict(id='BUILD-'+name,kind='BUILD_OR_RUN_FAILURE',message='\n'.join(errors[-16:]) or status,report='maven.log'))
-    row=dict(id=name,status=status,exitCode=code,elapsedSeconds=round(time.monotonic()-start,2),
-             counts=counts,command=command,cases=cases,issues=issues)
+    raw_files = []
+    for path in [log, *sorted(reports.rglob('*'))]:
+        if path.is_file():
+            with path.open('rb') as stream:
+                digest = hashlib.file_digest(stream, 'sha256').hexdigest()
+            raw_files.append(dict(path=path.relative_to(folder).as_posix(), sha256=digest))
+    row=dict(id=name,status=status,exitCode=code or int(status != 'PASSED_DIAGNOSTIC'),
+             mavenExitCode=None if timed_out else code,elapsedSeconds=round(time.monotonic()-start,2),
+             counts=counts,command=command,cases=cases,issues=issues,rawFiles=raw_files)
     if test_class: row['selectedClass']=test_class
     (folder/'result.json').write_text(json.dumps(row,indent=2)+'\n')
     print(test_class or name,status,counts,flush=True)
