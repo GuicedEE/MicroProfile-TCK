@@ -32,15 +32,22 @@ jobs:
         run: |
           ./mvnw -B -ntp -pl harness -am install
           ./mvnw -B -ntp -f cdi-lite/pom.xml test -Dtest=com.guicedee.tck.porting.PortingContractTest
-      - name: Config deployment isolation and TestNG smoke
+      - name: Plain Config deployment isolation
         run: |
           python scripts/prepare_jpms.py --suite config
-          ./mvnw -B -ntp -f config/pom.xml test "-Dtck.jvm.args=@$PWD/target/jpms-config/jvm.args" -Dtest=ArchiveIsolationIT,org.eclipse.microprofile.config.tck.ArrayConverterTest
+          ./mvnw -B -ntp -f config/pom.xml test "-Dtck.jvm.args=@$PWD/target/jpms-config/jvm.args" -Dtest=ArchiveIsolationIT
+      - name: Official Config TestNG smoke with CDI injection
+        if: ${{ !cancelled() }}
+        run: |
+          python scripts/prepare_jpms.py --suite config --with-cdi
+          ./mvnw -B -ntp -f config/pom.xml test -Dtck.withCdi=true "-Dtck.jvm.args=@$PWD/target/jpms-config-with-cdi/jvm.args" -Dtest=org.eclipse.microprofile.config.tck.ArrayConverterTest "-Dtck.reports.directory=$PWD/target/config-smoke"
       - name: Jakarta Inject JUnit smoke
+        if: ${{ !cancelled() }}
         run: |
           python scripts/prepare_jpms.py --suite jakarta-inject
           python scripts/run_tcks.py --suite jakarta-inject --run-id inject-smoke --jvm-args-file target/jpms-jakarta-inject/jvm.args
       - name: Confirm induced archive deployment failure stays red
+        if: ${{ !cancelled() }}
         run: |
           fixture=config/src/test/java/com/guicedee/tck/isolation/ArchiveIsolationIT.java
           trap 'git restore -- "$fixture"' EXIT
@@ -58,6 +65,7 @@ jobs:
           name: harness-evidence
           path: |
             **/target/surefire-reports/TEST-*.xml
+            target/config-smoke/
             target/negative/
             target/induced.log
             target/ci-inventory.json
