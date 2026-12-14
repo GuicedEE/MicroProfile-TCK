@@ -5,6 +5,7 @@ import json
 import struct
 import urllib.request
 import zipfile
+from io import BytesIO
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -74,9 +75,12 @@ def artifact(suite):
         from prepare_core import INJECT_URL, prepare_inject_artifact
         return prepare_inject_artifact(), INJECT_URL
     if suite.get('distribution'):
-        path = ROOT/'target/core-profile/core-profile-tck-10.0.1/artifacts'/f"{suite['artifact']}-10.0.1.jar"
+        from prepare_core import CORE_ARTIFACTS, CORE_VERSION, URL
+        if suite['distribution'] != URL or suite['version'] != CORE_VERSION:
+            raise ValueError('Core Profile inventory coordinate differs from the pinned distribution')
+        path = ROOT / 'target/core-profile' / CORE_ARTIFACTS / f"{suite['artifact']}-{CORE_VERSION}.jar"
         if not path.exists(): raise FileNotFoundError('Run scripts/prepare_core.py first')
-        return path, suite['distribution']
+        return path, URL
     suffix = '-'+suite['classifier'] if suite.get('classifier') else ''
     relative = '/'.join([suite['group'].replace('.', '/'), suite['artifact'], suite['version'],
                          suite['artifact'] + '-' + suite['version'] + suffix + '.jar'])
@@ -88,12 +92,18 @@ def artifact(suite):
 
 def inventory(suite):
     if suite.get('signature'):
-        path=ROOT/suite['signature']
-        return dict(id=suite['id'],signature=suite['signature'],sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
+        from prepare_core import read_core_artifact
+        data = read_core_artifact(ROOT / suite['signature'])
+        return dict(id=suite['id'],signature=suite['signature'],sha256=hashlib.sha256(data).hexdigest(),
                     candidateClasses=[],declaredTestMethodCount=0,
-                    signatureClasses=sum(line.startswith('CLSS ') for line in path.read_text().splitlines()))
+                    signatureClasses=sum(line.startswith(b'CLSS ') for line in data.splitlines()))
     path, url = artifact(suite)
-    with zipfile.ZipFile(path) as jar:
+    if suite.get('distribution') and suite['id'] != 'jakarta-inject':
+        from prepare_core import read_core_artifact
+        data = read_core_artifact(path)
+    else:
+        data = path.read_bytes()
+    with zipfile.ZipFile(BytesIO(data)) as jar:
         classes = [parse_class(jar.read(n)) for n in jar.namelist() if n.endswith('.class') and not n.startswith('META-INF/') and n != 'module-info.class']
         by_name = {c['name']:c for c in classes}
         def inherited(c, seen=None):
@@ -104,7 +114,7 @@ def inventory(suite):
                         c['parent'] in by_name and inherited(by_name[c['parent']], seen))
         candidates = [c for c in classes if not c['abstract'] and inherited(c)]
         return dict(id=suite['id'], coordinate=f"{suite['group']}:{suite['artifact']}:{suite['version']}"+(':'+suite['classifier'] if suite.get('classifier') else ''),
-                    url=url, sha256=hashlib.sha256(path.read_bytes()).hexdigest(), classCount=len(classes),
+                    url=url, sha256=hashlib.sha256(data).hexdigest(), classCount=len(classes),
                     candidateClasses=candidates, declaredTestMethodCount=sum(len(c['methods']) for c in classes),
                     suiteResources=[n for n in jar.namelist() if n.endswith('.xml') and 'testng' in n.lower()],
                     note='Static candidates include factories and inherited tests; runtime data providers determine invocation counts.')
