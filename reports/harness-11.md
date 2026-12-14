@@ -6,7 +6,34 @@ separate matrix. Local extensions are limited to the [Arquillian adapter](../har
 [CDI porting hooks](../cdi-lite/src/test/java/com/guicedee/tck/porting), and the
 [Jakarta Inject adapter](../jakarta-inject/src/test/java/com/guicedee/tck/InjectionVerificationTest.java).
 The workflow changes only a local fixture for the negative control. No upstream classes are modified.
-The checked inventory establishes SHA-256 identity. It does not establish a cryptographic signer.
+[Provenance verification](../scripts/verify_harness.py) checks the SHA-256 pins and detached OpenPGP
+signatures on Config and JSON-P from Maven Central and the [Core Profile 10](https://jakarta.ee/specifications/coreprofile/10/)
+and [Inject 2.0](https://jakarta.ee/specifications/dependency-injection/2.0/) distributions. The two Jakarta
+ZIP signatures are historical SHA-1 signatures made in 2022 under the Specification Committee signing
+subkey, expired in 2024. Only the two independently SHA-256-pinned archives use historical verification.
+The key fingerprints identify the observed signers. No current trust or certification is inferred.
+
+## Reproduction and boundaries
+
+Replay the commands in the archived commands.yml on Temurin 25. Keep the provider manifests, module
+resolution logs, JVM arguments and classpath hashes with the result. Snapshot names alone are insufficient
+to replay the exact inputs. Compare hashes before reusing this evidence for a component. Only the
+listed selections count toward the harness smoke. Each engine uses its upstream test classes, the
+[Config 3.1](https://microprofile.io/specifications/config/3-1/) TestNG deployment, the complete upstream
+Inject factory with static and private tests enabled, the [JSON-P](https://jakarta.ee/specifications/jsonp/2.1/)
+Jupiter class or the unaltered Core signature map. No exclusions, replaced providers or rewritten tests
+are permitted. The [reconciler](../scripts/reconcile_harness.py) compares selected names and multiplicities
+against XML, refuses skips, and checks the runtime hashes. The factory is independently reconciled by class
+and method in run_tcks.py. This scope does not claim complete platform conformance.
+
+[HTTP contract](https://github.com/GuicedEE/GuicedVertxWeb/blob/e3b001bc8ed92dfebcb8752fc9674c04308215ea/src/test/java/com/guicedee/vertx/web/test/ManagedHttpListenerTest.java)
+exercises isolated alpha and beta listeners on loopback. Both return 200 with independent counters,
+wrong and cross-archive paths return 404, the removed listener refuses connections, and beta remains live.
+The separate Arquillian fixture uses two named deployment workers, asserts distinct PIDs, classloader
+and resource isolation and service identity, checks process and directory removal, and redeploys one
+archive while retaining the sibling counter. These are separate listener and archive contracts.
+They do not establish Servlet support. The negative control must fail Maven with the injected marker
+in the XML and log and records its actual exit status.
 
 | Engine | Selection | Runtime |
 | --- | --- | --- |

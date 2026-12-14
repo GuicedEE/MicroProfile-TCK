@@ -28,6 +28,8 @@ jobs:
           python scripts/inventory.py --output target/ci-inventory.json
           python scripts/validate.py --inventory target/ci-inventory.json
           python -m unittest discover -s scripts -p 'test_*.py'
+      - name: Verify signed distributions and Maven inputs
+        run: python scripts/verify_harness.py
       - name: Harness and CDI porting contracts
         run: |
           ./mvnw -B -ntp -pl harness -am install
@@ -64,16 +66,33 @@ jobs:
           if ./mvnw -B -ntp -f config/pom.xml test "-Dtck.jvm.args=@$PWD/target/jpms-config/jvm.args" -Dtest=ArchiveIsolationIT "-Dtck.reports.directory=$PWD/target/negative" > target/induced.log 2>&1; then
             echo "::error::Broken deployment passed"
             exit 1
+          else
+            echo "$?" > target/harness-proof/negative-exit
           fi
           grep -F EXPECTED_DEPLOYMENT_FAILURE target/induced.log
           grep -Eq '<(failure|error)[ >]' target/negative/TEST-*.xml
           echo "Induced deployment failure confirmed OK"
+      - uses: actions/checkout@v4
+        with:
+          repository: GuicedEE/GuicedVertxWeb
+          ref: e3b001bc8ed92dfebcb8752fc9674c04308215ea
+          path: web-fixtures
+          persist-credentials: false
+      - name: Verify real HTTP route isolation and listener teardown
+        run: |
+          ./mvnw -B -ntp -s "$PWD/.mvn/settings.xml" -f web-fixtures/pom.xml test '-Dtest=ManagedHttpListenerTest#deploymentContextPathsAndRequestStateStayIsolatedThroughUndeploy+deploymentContextPathsRejectRoutePatternsAndAmbiguousSegments'
+      - name: Reconcile deployed selections and provider hashes
+        run: |
+          cp .github/workflows/project7.yml target/harness-proof/commands.yml
+          cp config/src/test/java/com/guicedee/tck/isolation/ArchiveIsolationIT.java web-fixtures/src/test/java/com/guicedee/vertx/web/test/ManagedHttpListenerTest.java target/harness-proof/
+          python scripts/reconcile_harness.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: harness-evidence
           path: |
             **/target/surefire-reports/TEST-*.xml
+            target/harness-proof/
             target/config-smoke/
             target/negative/
             target/induced.log
