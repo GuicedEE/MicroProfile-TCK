@@ -46,6 +46,12 @@ jobs:
         run: |
           python scripts/prepare_jpms.py --suite jakarta-inject
           python scripts/run_tcks.py --suite jakarta-inject --run-id inject-smoke --jvm-args-file target/jpms-jakarta-inject/jvm.args
+      - name: JSON-P JUnit 5 smoke
+        if: ${{ !cancelled() }}
+        run: ./mvnw -B -ntp -f jsonp/pom.xml test -Dtest=ee.jakarta.tck.jsonp.api.jsonstringtests.ClientTests
+      - name: Core annotations SigTest
+        if: ${{ !cancelled() }}
+        run: ./mvnw -B -ntp -f annotations-signature/pom.xml test
       - name: Confirm induced archive deployment failure stays red
         if: ${{ !cancelled() }}
         run: |
@@ -72,4 +78,6 @@ jobs:
             target/jpms-*/
             target/runs/
             reports/WORK_REGISTER.md
+            reports/harness-11.md
+            matrix.json
           if-no-files-found: error
