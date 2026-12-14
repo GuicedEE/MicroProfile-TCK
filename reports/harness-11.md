@@ -73,7 +73,7 @@ The Config guide states “The TCK uses `TestNG` and `Arquillian`.” The isolat
 all seven environment values and all three forwarded system properties in deployed workers.
 The Inject README specifies a “JUnit 4.x Test suite” bootstrapped from the implementation.
 JSON-P documents “mvn verify -Dtest={singleTestExample}”. The class selector uses that Surefire
-mechanism in the test phase. JsonProviderIdentityTest records the service implementation and JAR in
+mechanism in the upstream verify lifecycle. JsonProviderIdentityTest records the service implementation and JAR in
 the same invocation, separately from the three upstream methods. SigTest checks one signature map
 without modifying it. Compatibility of the complete CDI suite is outside the engine smoke.
 The HTTP fixture is pinned to GuicedVertxWeb master commit e3b001bc8ed92dfebcb8752fc9674c04308215ea.

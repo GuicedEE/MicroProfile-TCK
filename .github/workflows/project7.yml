@@ -32,7 +32,9 @@ jobs:
           python scripts/validate.py --inventory target/ci-inventory.json
           python -m unittest discover -s scripts -p 'test_*.py'
       - name: Verify signed distributions and Maven inputs
-        run: python scripts/verify_harness.py
+        run: |
+          python scripts/verify_harness.py
+          python scripts/harness_rules.py
       - name: Harness and CDI porting contracts
         run: |
           ./mvnw -B -ntp -pl harness -am install 2>&1 | tee target/harness-proof/contract.log
@@ -54,7 +56,7 @@ jobs:
       - name: JSON-P JUnit 5 smoke
         if: ${{ !cancelled() }}
         run: |
-          ./mvnw -B -ntp -f jsonp/pom.xml test -Dtest=ee.jakarta.tck.jsonp.api.jsonstringtests.ClientTests,com.guicedee.tck.JsonProviderIdentityTest 2>&1 | tee target/harness-proof/jsonp.log
+          ./mvnw -B -ntp -f jsonp/pom.xml verify -Dtest=ee.jakarta.tck.jsonp.api.jsonstringtests.ClientTests,com.guicedee.tck.JsonProviderIdentityTest 2>&1 | tee target/harness-proof/jsonp.log
       - name: Core annotations SigTest
         if: ${{ !cancelled() }}
         run: |
