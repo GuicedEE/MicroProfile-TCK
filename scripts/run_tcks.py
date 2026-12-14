@@ -136,6 +136,23 @@ def core_profile_artifacts_match(records, expected):
             and selected[0]['sha256'] == expected['sha256'])
 
 
+def fault_tolerance_input(suite, inventory, artifacts):
+    coordinate = f"{suite['group']}:{suite['artifact']}:{suite['version']}"
+    filename = f"{suite['artifact']}-{suite['version']}.jar"
+    candidates = [entry for entry in artifacts
+                  if Path(entry['path']).name.startswith(suite['artifact'] + '-')
+                  and Path(entry['path']).suffix == '.jar']
+    evidence = dict(coordinate=coordinate, inventoryCoordinate=inventory.get('coordinate'),
+                    sha256=inventory.get('sha256'), artifacts=candidates)
+    if evidence['inventoryCoordinate'] != coordinate or not evidence['sha256']:
+        return evidence, 'The upstream inventory must pin a SHA-256 for the matrix coordinate'
+    if len(candidates) != 1 or Path(candidates[0]['path']).name != filename:
+        return evidence, f'Expected exactly one Fault Tolerance TCK jar on the classpath, named {filename}'
+    if candidates[0]['sha256'] != evidence['sha256']:
+        return evidence, f'The classpath SHA-256 for {filename} differs from the upstream inventory'
+    return evidence, None
+
+
 def parse_reports(reports):
     cases = []
     issues = []
@@ -181,7 +198,7 @@ def parse_reports(reports):
     return cases,issues
 
 
-def execute(suite, run, timeout, port, test_class=None, suite_xml=None, jvm_args_file=None):
+def execute(suite, run, timeout, port, test_class=None, suite_xml=None, jvm_args_file=None, inventory=None):
     name=suite['id']; folder=run/(test_class or name);folder.mkdir(parents=True)
     reports=folder/'surefire'; log=folder/'maven.log'
     command=[MAVEN,'-B','-ntp','-f',str(ROOT/name/'pom.xml'),'dependency:build-classpath','test',
@@ -236,6 +253,11 @@ def execute(suite, run, timeout, port, test_class=None, suite_xml=None, jvm_args
                 with jar.open('rb') as stream: digest=hashlib.file_digest(stream,'sha256').hexdigest()
                 provenance.append(dict(path=str(jar),sha256=digest,bytes=jar.stat().st_size))
     (folder/'artifacts.json').write_text(json.dumps(provenance,indent=2)+'\n')
+    fault_tolerance = None
+    if name == 'fault-tolerance' and not test_class:
+        fault_tolerance, mismatch = fault_tolerance_input(suite, inventory or {}, provenance)
+        if mismatch:
+            issues.append(dict(kind='ARTIFACT_MISMATCH', report='artifacts.json', message=mismatch))
     text=log.read_text(encoding='utf-8',errors='replace')
     if timed_out: status='TIMED_OUT'
     elif not cases: status='BLOCKED_NO_RESULTS'
@@ -255,6 +277,8 @@ def execute(suite, run, timeout, port, test_class=None, suite_xml=None, jvm_args
              mavenExitCode=None if timed_out else code,elapsedSeconds=round(time.monotonic()-start,2),
              counts=counts,command=command,cases=cases,issues=issues,rawFiles=raw_files)
     if test_class: row['selectedClass']=test_class
+    if fault_tolerance is not None:
+        row['faultToleranceInput'] = fault_tolerance
     (folder/'result.json').write_text(json.dumps(row,indent=2)+'\n')
     print(test_class or name,status,counts,flush=True)
     return row
@@ -324,7 +348,9 @@ def main():
     (run/'environment.json').write_text(json.dumps(metadata,indent=2)+'\n')
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.jobs) as pool:
         futures=[pool.submit(execute_classes,suite,run,args.class_timeout,ports[suite['id']],args.class_jobs,args.jvm_args_file)
-                 if suite['id'] in args.isolate_suite else pool.submit(execute,suite,run,args.timeout,ports[suite['id']],jvm_args_file=args.jvm_args_file) for suite in suites]
+                 if suite['id'] in args.isolate_suite else pool.submit(
+                     execute, suite, run, args.timeout, ports[suite['id']],
+                     jvm_args_file=args.jvm_args_file, inventory=inventories.get(suite['id'])) for suite in suites]
         rows=[f.result() for f in futures]
     for row in rows:
         if row['id'] == 'jakarta-rest' and args.jvm_args_file:
