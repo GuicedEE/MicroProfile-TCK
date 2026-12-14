@@ -8,6 +8,7 @@ import json
 import os
 import subprocess
 import time
+import traceback
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -292,6 +293,66 @@ def execute(suite, run, timeout, port, test_class=None, suite_xml=None, jvm_args
     print(test_class or name,status,counts,flush=True)
     return row
 
+
+def record_suite_error(run, suite, row, error):
+    folder = run / suite['id']
+    folder.mkdir(parents=True, exist_ok=True)
+    log = folder / 'runner-error.log'
+    log.write_text(traceback.format_exc(), encoding='utf-8')
+    if row is None:
+        row = dict(id=suite['id'], counts=dict(passed=0, failed=0, skipped=0),
+                   cases=[], issues=[])
+    row.update(status='FAILED' if row['cases'] else 'BLOCKED_NO_RESULTS', exitCode=1)
+    row['issues'].append(dict(kind='RUNNER_ERROR', report=log.name,
+                              message=f'{type(error).__name__}: {error}'))
+    row.setdefault('rawFiles', []).append(dict(path=log.name,
+                                               sha256=hashlib.sha256(log.read_bytes()).hexdigest()))
+    (folder / 'result.json').write_text(json.dumps(row, indent=2) + '\n', encoding='utf-8')
+    return row
+
+
+def write_run_summary(run, suites, rows, omitted=(), stackwalker_diagnostic=False):
+    required = Counter(suite['id'] for suite in suites)
+    observed = Counter(row['id'] for row in rows)
+    complete = bool(required) and required == observed
+    accepted = complete and all(
+        row['status'] == 'PASSED_DIAGNOSTIC' and row['exitCode'] == 0 and not row['issues']
+        and row['counts']['passed'] == len(row['cases']) > 0
+        and row['counts']['failed'] == row['counts']['skipped'] == 0
+        and all(case['status'] == 'passed' for case in row['cases'])
+        for row in rows
+    )
+    (run / 'summary.json').write_text(json.dumps(rows, indent=2) + '\n', encoding='utf-8')
+    verdict = 'PASS' if accepted else 'BLOCKED'
+    lines = ['# TCK run', '', f'**Selected suite gate: {verdict}**', '',
+             f'Required suite results: {sum(required.values())}. Recorded suite results: {len(rows)}.', '']
+    if not required:
+        lines += ['No suites were selected.', '']
+    for label, difference in [('Missing suite results', required - observed),
+                              ('Unexpected or duplicate suite results', observed - required)]:
+        if difference:
+            lines += [f'{label}: ' + ', '.join(sorted(difference.elements())), '']
+    if omitted:
+        lines += ['Plain Guiced diagnostic. Omitted without `--with-cdi`: ' + ', '.join(omitted), '']
+    if stackwalker_diagnostic:
+        lines += ['Core Profile used a locally corrected StackWalker helper. These results are diagnostic only.', '']
+    lines += ['| Suite | Status | Expected invocations | Reported invocations | Passed | Failed | Skipped |',
+              '| --- | --- | ---: | ---: | ---: | ---: | ---: |']
+    for row in rows:
+        selection = row.get('selection', {})
+        counts = row['counts']
+        lines.append(f"| {row['id']} | {row['status']} | {selection.get('expected', '—')} | "
+                     f"{len(row['cases'])} | {counts['passed']} | {counts['failed']} | {counts['skipped']} |")
+    lines += ['', '`PASSED_DIAGNOSTIC` carries no certification credit.', '',
+              'Per-test records, failure signatures, commands and raw XML/logs are retained with the run evidence.', '']
+    summary = '\n'.join(lines)
+    (run / 'SUMMARY.md').write_text(summary, encoding='utf-8')
+    if step_summary := os.environ.get('GITHUB_STEP_SUMMARY'):
+        with Path(step_summary).open('a', encoding='utf-8') as stream:
+            stream.write('\n' + summary)
+    return int(not accepted)
+
+
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--suite',action='append');parser.add_argument('--jobs',type=int,default=1)
     parser.add_argument('--timeout',type=int,default=1800);parser.add_argument('--run-id');parser.add_argument('--port-base',type=int,default=18080)
@@ -360,38 +421,33 @@ def main():
                  if suite['id'] in args.isolate_suite else pool.submit(
                      execute, suite, run, args.timeout, ports[suite['id']],
                      jvm_args_file=args.jvm_args_file, inventory=inventories.get(suite['id'])) for suite in suites]
-        rows=[f.result() for f in futures]
-    for row in rows:
-        if row['id'] == 'jakarta-rest' and args.jvm_args_file:
-            reconcile_rest(row, run / 'jakarta-rest', inventories['jakarta-rest'], args.jvm_args_file)
-        if row['id'] == 'jakarta-inject':
-            suite = next(s for s in suites if s['id'] == 'jakarta-inject')
-            reconcile_inject(row, run / 'jakarta-inject', inventories['jakarta-inject'], suite['factory'])
-        if row['id'] == 'core-profile':
-            selection = core_profile_selection(row['cases'], inventories['core-profile'])
-            row['selection'] = selection
-            row['coreProfileInput'] = core_input
-            artifacts = run / 'core-profile/artifacts.json'
-            if artifacts.is_file() and not core_profile_artifacts_match(json.loads(artifacts.read_text()), core_input):
-                row['issues'].append(dict(kind='ARTIFACT_MISMATCH', message='Core Profile integration artifact does not match the run input'))
-            if selection['missing'] or selection['unexpected']:
-                row['issues'].append(dict(kind='TEST_SELECTION_MISMATCH', message='The reported invocations differ from the pinned integration selection'))
-            if row['issues'] and row['status'] == 'PASSED_DIAGNOSTIC':
-                row.update(status='FAILED', exitCode=1)
-            result_path = run / 'core-profile/result.json'
-            result_path.write_text(json.dumps(row, indent=2) + '\n')
-    (run/'summary.json').write_text(json.dumps(rows,indent=2)+'\n')
-    lines=['# TCK run '+run_id,'','Diagnostic counts from Surefire testcase records.','']
-    if omitted:
-        lines += ['Plain Guiced diagnostic. Not run without --with-cdi: ' + ', '.join(omitted), '']
-    if args.core_profile_stackwalker_diagnostic:
-        lines += ['Core Profile used a locally corrected StackWalker helper. These results are diagnostic only.', '']
-    lines += ['| Suite | Status | Passed | Failed | Skipped |','| --- | --- | ---: | ---: | ---: |']
-    for r in rows:lines.append(f"| {r['id']} | {r['status']} | {r['counts']['passed']} | {r['counts']['failed']} | {r['counts']['skipped']} |")
-    lines+=['','A skipped or unexecuted test is not a pass. `PASSED_DIAGNOSTIC` is not certification.','',
-            'Per-test records, failure signatures, commands and raw XML/logs are retained beside this file.','']
-    (run/'SUMMARY.md').write_text('\n'.join(lines))
-    print('Results:',run,flush=True)
-    return int(any(r['status']!='PASSED_DIAGNOSTIC' for r in rows))
+    rows = []
+    for suite, future in zip(suites, futures, strict=True):
+        row = None
+        try:
+            row = future.result()
+            if row['id'] == 'jakarta-rest' and args.jvm_args_file:
+                reconcile_rest(row, run / 'jakarta-rest', inventories['jakarta-rest'], args.jvm_args_file)
+            if row['id'] == 'jakarta-inject':
+                reconcile_inject(row, run / 'jakarta-inject', inventories['jakarta-inject'], suite['factory'])
+            if row['id'] == 'core-profile':
+                selection = core_profile_selection(row['cases'], inventories['core-profile'])
+                row['selection'] = selection
+                row['coreProfileInput'] = core_input
+                artifacts = run / 'core-profile/artifacts.json'
+                if artifacts.is_file() and not core_profile_artifacts_match(json.loads(artifacts.read_text()), core_input):
+                    row['issues'].append(dict(kind='ARTIFACT_MISMATCH', message='Core Profile integration artifact does not match the run input'))
+                if selection['missing'] or selection['unexpected']:
+                    row['issues'].append(dict(kind='TEST_SELECTION_MISMATCH', message='The reported invocations differ from the pinned integration selection'))
+                if row['issues'] and row['status'] == 'PASSED_DIAGNOSTIC':
+                    row.update(status='FAILED', exitCode=1)
+                result_path = run / 'core-profile/result.json'
+                result_path.write_text(json.dumps(row, indent=2) + '\n')
+        except Exception as error:
+            row = record_suite_error(run, suite, row, error)
+        rows.append(row)
+    exit_code = write_run_summary(run, suites, rows, omitted, args.core_profile_stackwalker_diagnostic)
+    print('Results:', run, flush=True)
+    return exit_code
 
 if __name__=='__main__':raise SystemExit(main())

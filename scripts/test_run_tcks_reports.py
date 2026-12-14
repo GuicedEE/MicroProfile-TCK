@@ -1,9 +1,12 @@
 """Regression tests for the Surefire evidence consumed by the TCK gate."""
+import hashlib
+import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
-from run_tcks import parse_reports
+from run_tcks import parse_reports, record_suite_error, write_run_summary
 
 
 class SurefireReportsTest(unittest.TestCase):
@@ -53,6 +56,77 @@ class SurefireReportsTest(unittest.TestCase):
         cases, issues = self.parse('<report><testcase classname="Smoke" name="deploy"/></report>')
         self.assertEqual(cases, [])
         self.assertEqual([issue['kind'] for issue in issues], ['REPORT_STRUCTURE'])
+
+
+class RunSummaryTest(unittest.TestCase):
+    def setUp(self):
+        directory = self.enterContext(tempfile.TemporaryDirectory())
+        self.run_dir = Path(directory) / 'run'
+        self.run_dir.mkdir()
+        self.step_summary = Path(directory) / 'step-summary.md'
+        self.step_summary.write_text('Previous step\n', encoding='utf-8')
+        self.enterContext(patch.dict('os.environ', GITHUB_STEP_SUMMARY=str(self.step_summary)))
+        self.suite = dict(id='smoke')
+        self.reports = self.run_dir / 'smoke' / 'surefire'
+        self.reports.mkdir(parents=True)
+        self.xml = self.reports / 'TEST-Smoke.xml'
+
+    def result(self, report):
+        self.xml.write_text(report, encoding='utf-8')
+        cases, issues = parse_reports(self.reports)
+        counts = {status: sum(case['status'] == status for case in cases)
+                  for status in ('passed', 'failed', 'skipped')}
+        # Model a Maven success and verify that the gate still checks the evidence.
+        return dict(id='smoke', status='PASSED_DIAGNOSTIC', exitCode=0,
+                    counts=counts, cases=cases, issues=issues)
+
+    def test_pass_publishes_summary(self):
+        row = self.result('<testsuite tests="1"><testcase classname="Smoke" name="deploy"/></testsuite>')
+        self.assertEqual(write_run_summary(self.run_dir, [self.suite], [row]), 0)
+        local = (self.run_dir / 'SUMMARY.md').read_text(encoding='utf-8')
+        self.assertIn('Selected suite gate: PASS', local)
+        self.assertIn('| smoke | PASSED_DIAGNOSTIC | — | 1 | 1 | 0 | 0 |', local)
+        self.assertEqual(self.step_summary.read_text(encoding='utf-8'), 'Previous step\n\n' + local)
+
+    def test_failed_and_empty_reports_block_and_retain_xml(self):
+        reports = (
+            '<testsuite tests="1" errors="1"><testcase classname="Smoke" name="deploy">'
+            '<error message="induced deployment failure"/></testcase></testsuite>',
+            '<testsuite tests="0"/>',
+        )
+        for report in reports:
+            with self.subTest(report=report):
+                row = self.result(report)
+                self.assertEqual(write_run_summary(self.run_dir, [self.suite], [row]), 1)
+                self.assertEqual(self.xml.read_text(encoding='utf-8'), report)
+                evidence = json.loads((self.run_dir / 'summary.json').read_text(encoding='utf-8'))
+                self.assertEqual(evidence, [row])
+        self.assertIn('Selected suite gate: BLOCKED', self.step_summary.read_text(encoding='utf-8'))
+
+    def test_empty_missing_and_duplicate_suite_results_block(self):
+        row = self.result('<testsuite><testcase classname="Smoke" name="deploy"/></testsuite>')
+        for required, results, summary_line in (
+            ([], [], 'No suites were selected.'),
+            ([self.suite], [], 'Missing suite results: smoke'),
+            ([self.suite], [row, row], 'Unexpected or duplicate suite results: smoke'),
+        ):
+            with self.subTest(summary_line=summary_line):
+                self.assertEqual(write_run_summary(self.run_dir, required, results), 1)
+                self.assertIn(summary_line, (self.run_dir / 'SUMMARY.md').read_text(encoding='utf-8'))
+
+    def test_runner_error_keeps_parsed_cases_and_traceback(self):
+        row = self.result('<testsuite><testcase classname="Smoke" name="deploy"/></testsuite>')
+        try:
+            raise ValueError('fixture reconciliation failed')
+        except ValueError as error:
+            result = record_suite_error(self.run_dir, self.suite, row, error)
+        self.assertEqual(write_run_summary(self.run_dir, [self.suite], [result]), 1)
+        self.assertEqual(result['status'], 'FAILED')
+        self.assertEqual(result['cases'][0]['name'], 'deploy')
+        log = self.run_dir / 'smoke' / 'runner-error.log'
+        self.assertIn('ValueError: fixture reconciliation failed', log.read_text(encoding='utf-8'))
+        self.assertEqual(result['rawFiles'][0]['sha256'], hashlib.sha256(log.read_bytes()).hexdigest())
+        self.assertTrue(self.xml.is_file())
 
 
 if __name__ == '__main__':

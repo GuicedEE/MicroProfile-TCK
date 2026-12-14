@@ -110,7 +110,9 @@ cannot supply a CDI provider. No artifacts are removed from the path.
 - [Execution follow-up](reports/execution-followup-2026-10-23/README.md): hosted baseline and bounded REST Client class execution.
 - [CDI follow-up](reports/cdi-followup-2026-10-23/README.md): official selection proof, porting hooks, and separate classpath/JPMS results.
 - Raw logs, XML, dumps, classpaths, dependency hashes and environment metadata: `target/runs/<run-id>/`.
-- GitHub Actions runs the matrix, stays red on failures, and uploads evidence even when the test step fails.
+- The TCK runner appends its suite verdict and invocation totals to the GitHub Actions job summary when `GITHUB_STEP_SUMMARY` is available. The verdict covers the selected suites and requires a passing result with recorded invocations for each suite.
+
+For a hosted run, open the run ID in the repository's Actions tab and download its evidence from **Artifacts** when available. Use `environment.json` to identify the harness revision and reported toolchain. Use `summary.json` and each suite's `result.json` to reconcile the disposition with the retained Surefire XML, Maven logs and dependency hashes. If execution or reconciliation raises a runner exception, look for `runner-error.log` alongside that suite's existing evidence.
 
 Retain a new baseline with completed run IDs in order; later records replace earlier records for a suite:
 
