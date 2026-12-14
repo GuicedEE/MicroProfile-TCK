@@ -17,19 +17,23 @@ public final class ArchiveWorker {
     public static void main(String[] args) throws Exception {
         Path directory = Path.of(args[0]);
         String moduleName = args[1];
-        ClassLoader deploymentLoader = ArchiveWorker.class.getClassLoader();
-        var context = IGuiceContext.instance();
+        boolean layered = args.length > 2;
+        Module deployment;
+        IGuiceContext context = null;
         try {
             try {
-                if (args.length > 2) {
-                    // A deployment's own service providers take precedence through its loader and layer.
-                    var boot = ModuleLayer.boot();
+                var boot = ModuleLayer.boot();
+                if (layered) {
                     var finder = ModuleFinder.of(Path.of(args[2]));
                     var configuration = boot.configuration().resolve(finder, ModuleFinder.of(), Set.of(moduleName));
-                    var layer = boot.defineModulesWithOneLoader(configuration, deploymentLoader);
-                    var deployment = layer.findModule(moduleName).orElseThrow();
-                    deploymentLoader = deployment.getClassLoader();
-                    Thread.currentThread().setContextClassLoader(deploymentLoader);
+                    var layer = boot.defineModulesWithOneLoader(configuration, ArchiveWorker.class.getClassLoader());
+                    deployment = layer.findModule(moduleName).orElseThrow();
+                } else {
+                    deployment = boot.findModule(moduleName).orElseThrow();
+                }
+                Thread.currentThread().setContextClassLoader(deployment.getClassLoader());
+                context = IGuiceContext.instance();
+                if (layered) {
                     IGuiceContext.registerModule(deployment);
                 } else {
                     IGuiceContext.registerModule(moduleName);
@@ -55,7 +59,10 @@ public final class ArchiveWorker {
                 String method = commands.readUTF();
                 TestResult result;
                 try (var request = new InvocationScope()) {
-                    result = TestRunners.getTestRunner().execute(Class.forName(type, true, deploymentLoader), method);
+                    Class<?> testClass = Class.forName(deployment, type);
+                    if (testClass == null)
+                        throw new ClassNotFoundException(type + " is absent from deployment module " + moduleName);
+                    result = TestRunners.getTestRunner().execute(testClass, method);
                     if (result == null) throw new IllegalStateException("No Arquillian result for " + type + "." + method);
                 } catch (Throwable failure) {
                     result = TestResult.failed(failure);
@@ -64,7 +71,7 @@ public final class ArchiveWorker {
             }
         } finally {
             active = false;
-            context.destroy();
+            if (context != null) context.destroy();
         }
     }
 

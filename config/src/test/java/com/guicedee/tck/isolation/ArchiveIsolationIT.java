@@ -1,6 +1,7 @@
 package com.guicedee.tck.isolation;
 
 import static org.testng.Assert.*;
+import java.nio.charset.StandardCharsets;
 import java.util.ServiceLoader;
 import java.util.function.IntSupplier;
 import jakarta.inject.Inject;
@@ -30,11 +31,14 @@ public class ArchiveIsolationIT extends Arquillian {
     private static JavaArchive contents(String name, Class<? extends IntSupplier> provider, int id) {
         return ShrinkWrap.create(JavaArchive.class, name).addClass(provider)
                 .addAsServiceProvider(IntSupplier.class, provider)
-                .addAsManifestResource(new StringAsset("deployment.id=" + id), "microprofile-config.properties");
+                .addAsManifestResource(new StringAsset("deployment.id=" + id
+                        + "\ndeployment.runner.pid=" + ProcessHandle.current().pid()), "microprofile-config.properties")
+                .addAsManifestResource(new StringAsset(name), "isolation-fixture.txt");
     }
 
     @ArquillianResource private Deployer deployer;
     @Inject @ConfigProperty(name = "deployment.id") private int id;
+    @Inject @ConfigProperty(name = "deployment.runner.pid") private long runnerPid;
     private static int calls;
 
     @Test(priority = 1) @RunAsClient @OperateOnDeployment("second")
@@ -64,10 +68,25 @@ public class ArchiveIsolationIT extends Arquillian {
     private void check(int expected, int previous, String sibling) throws Exception {
         assertEquals(id, expected);
         assertEquals(calls++, previous);
+        var deployment = ArchiveIsolationIT.class.getModule();
+        var loader = Thread.currentThread().getContextClassLoader();
+        long workerPid = ProcessHandle.current().pid();
+        System.out.printf("Archive fixture %d runner PID %d worker PID %d module %s loader %s@%x%n",
+                expected, runnerPid, workerPid, deployment.getName(), loader.getClass().getName(),
+                System.identityHashCode(loader));
+        assertNotEquals(workerPid, runnerPid);
+        assertTrue(deployment.isNamed());
+        assertSame(loader, deployment.getClassLoader());
+        try (var stream = loader.getResourceAsStream("META-INF/isolation-fixture.txt")) {
+            assertNotNull(stream);
+            assertEquals(new String(stream.readAllBytes(), StandardCharsets.UTF_8),
+                    expected == 1 ? "first.jar" : "second.jar");
+        }
         var services = ServiceLoader.load(IntSupplier.class).stream().toList();
         assertEquals(services.size(), 1);
-        assertEquals(services.getFirst().get().getAsInt(), expected);
-        var loader = Thread.currentThread().getContextClassLoader();
+        var provider = services.getFirst();
+        assertSame(provider.type().getModule(), deployment);
+        assertEquals(provider.get().getAsInt(), expected);
         assertThrows(ClassNotFoundException.class, () -> loader.loadClass("com.guicedee.tck.isolation.ArchiveProviders$" + sibling));
         assertThrows(ClassNotFoundException.class, () -> loader.loadClass("org.eclipse.microprofile.config.tck.ConverterTest"));
         assertFalse(loader.getResources("org/eclipse/microprofile/config/tck/ConverterTest.class").hasMoreElements());
