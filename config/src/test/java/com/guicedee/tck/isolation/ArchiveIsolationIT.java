@@ -101,6 +101,16 @@ public class ArchiveIsolationIT extends Arquillian {
     }
 
     private void check(int expected, int previous, String sibling) throws Exception {
+        assertEquals(System.getProperty("config_ordinal"), "120");
+        assertEquals(System.getProperty("mp.tck.prop.dummy"), "dummy");
+        assertEquals(System.getProperty("customer.hobby"), "Tennis");
+        assertEquals(System.getenv("config_ordinal"), "45");
+        assertEquals(System.getenv("my_int_property"), "45");
+        assertEquals(System.getenv("MY_BOOLEAN_PROPERTY"), "true");
+        assertEquals(System.getenv("my_string_property"), "haha");
+        assertEquals(System.getenv("MY_STRING_PROPERTY"), "woohoo");
+        assertEquals(System.getenv("MP_TCK_ENV_DUMMY"), "dummy");
+        assertEquals(System.getenv("customer_name"), "Bob");
         assertEquals(id, expected);
         assertEquals(calls++, previous);
         var deployment = ArchiveIsolationIT.class.getModule();

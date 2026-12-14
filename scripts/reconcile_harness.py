@@ -74,13 +74,18 @@ print(json.dumps(summary))
 import shutil
 repository = (Path.home()/'.m2/repository').resolve()
 frozen = {}
-for graph in graphs:
-    path = Path('target')/graph/'manifest.json'
-    for entry in json.loads(path.read_text())['artifacts']:
+inputs = [json.loads((Path('target')/graph/'manifest.json').read_text())['artifacts'] for graph in graphs]
+for file in root.glob('*-classpath.json'):
+    inputs.append([dict(path=p,sha256=h) for p,h in json.loads(file.read_text()).items()])
+for group in inputs:
+    for entry in group:
         jar = Path(entry['path']).resolve()
         if 'SNAPSHOT' not in jar.name:
             continue
-        relative = jar.relative_to(repository)
+        if jar.name == 'harness-1.0-SNAPSHOT.jar' and jar.is_relative_to(Path.cwd()):
+            relative = Path('guiced/net/tck/harness/1.0-SNAPSHOT')/jar.name
+        else:
+            relative = jar.relative_to(repository)
         if relative.parts[:2] != ('guiced','net') or jar.suffix != '.jar':
             raise ValueError(f'Unexpected mutable input: {jar}')
         dest = Path('target/frozen-snapshots')/relative

@@ -66,3 +66,17 @@ Maven process, the injected marker and an XML failure or error.
 * The Core Profile reference guide identifies CDI as the full Annotations compatibility route. This independent SigTest engine smoke uses the bundled JDK 11 common-annotations map, the package jakarta.annotation and the API approved in issue 21. See sigtest-pom.xml, sigtest.log and the complete TEST-annotations.xml. This smoke grants no CDI compatibility credit.
 
 The evidence ZIP contains full logs, XML, manifest.json, module-resolution.log and jvm.args per applicable graph, the Inject fixture identity, and frozen Guiced snapshot JARs. Restore target/frozen-snapshots relative to an isolated Maven repository, verify snapshots.json and compare every resolved SHA-256 before treating a replay as equivalent. The release inputs remain available from their recorded coordinates. The harness and adapters are built from the recorded source revision.
+
+## Scope and handoff for this run
+
+The Config guide states “The TCK uses `TestNG` and `Arquillian`.” The isolation fixture now asserts
+all seven environment values and all three forwarded system properties in deployed workers.
+The Inject README specifies a “JUnit 4.x Test suite” bootstrapped from the implementation.
+JSON-P documents “mvn verify -Dtest={singleTestExample}”. The class selector uses that Surefire
+mechanism in the test phase. JsonProviderIdentityTest records the service implementation and JAR in
+the same invocation, separately from the three upstream methods. SigTest checks one signature map
+without modifying it. Compatibility of the complete CDI suite is outside the engine smoke.
+The HTTP fixture is pinned to GuicedVertxWeb master commit e3b001bc8ed92dfebcb8752fc9674c04308215ea.
+No downstream production code is changed by the harness run. The remaining streaming follow-up is
+[issue 13](https://github.com/GuicedEE/MicroProfile-TCK/issues/13). The release and matrix handoff
+remains [issue 2](https://github.com/GuicedEE/MicroProfile-TCK/issues/2).
