@@ -6,6 +6,7 @@ import hashlib
 import json
 import subprocess
 import time
+import traceback
 import os
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -94,6 +95,31 @@ def aggregate(suite, rows, elapsed):
                 classResults=[{k:r[k] for k in ['selectedClass','status','exitCode','counts','elapsedSeconds']} for r in rows])
 
 
+def execute_selected_class(suite, directory, timeout, port, name, suite_path, jvm_args_file):
+    start = time.monotonic()
+    try:
+        return execute(suite, directory, timeout, port, name, suite_path, jvm_args_file)
+    except Exception as error:
+        # A runner or report-processing exception must still leave a terminal class record.
+        timed_out = isinstance(error, subprocess.TimeoutExpired)
+        class_folder = directory / name
+        class_folder.mkdir(parents=True, exist_ok=True)
+        report = 'class-execution-error.log'
+        (class_folder / report).write_text(traceback.format_exc(), encoding='utf-8')
+        return dict(
+            selectedClass=name,
+            status='TIMED_OUT' if timed_out else 'BLOCKED_NO_RESULTS',
+            exitCode=1,
+            elapsedSeconds=round(time.monotonic() - start, 2),
+            counts=dict(passed=0, failed=0, skipped=0),
+            cases=[],
+            command=[],
+            issues=[dict(id='CLASS-EXECUTION-' + name,
+                         kind='BUILD_OR_RUN_FAILURE',
+                         message=f'{type(error).__name__}: {error}', report=report)],
+        )
+
+
 def execute_classes(suite,run,timeout,port,jobs,jvm_args_file=None):
     inventory=next(r for r in json.loads((ROOT/'reports/inventory.json').read_text()) if r['id']==suite['id'])
     classes=selection_candidates(suite,inventory)
@@ -120,7 +146,9 @@ def execute_classes(suite,run,timeout,port,jobs,jvm_args_file=None):
     if suite['id']=='cdi-lite': classes,suite_paths=discover_cdi(folder,inventory)
     start=time.monotonic()
     with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as pool:
-        futures=[pool.submit(execute,suite,folder/'classes',timeout,port+i,name,suite_paths.get(name),jvm_args_file) for i,name in enumerate(classes)]
+        futures = [pool.submit(execute_selected_class, suite, folder / 'classes', timeout,
+                               port + i, name, suite_paths.get(name), jvm_args_file)
+                   for i, name in enumerate(classes)]
         rows=[f.result() for f in futures]
     result=aggregate(suite,rows,time.monotonic()-start)
     (folder/'result.json').write_text(json.dumps(result,indent=2)+'\n')
