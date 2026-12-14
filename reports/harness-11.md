@@ -13,7 +13,7 @@ The checked inventory establishes SHA-256 identity. It does not establish a cryp
 | TestNG | Config 3.1.2 ArrayConverterTest, all 138 cases | Generated Config JPMS graph with explicit CDI |
 | JUnit 4 | Jakarta Inject 2.0.2 adapter, all 61 cases | Generated Jakarta Inject JPMS graph |
 | JUnit 5 | JSON-P 2.1.1 jsonstringtests.ClientTests | JSON-P wrapper with Parsson |
-| SigTest | Core 10.0.1 common annotations signature | Jakarta Annotations 3.0.0 |
+| SigTest | Core 10.0.1 common annotations signature | [Approved Jakarta Annotations 2.1.1 and SHA-256](https://github.com/GuicedEE/MicroProfile-TCK/issues/21). The default matrix retains the 3.0.0 diagnostic |
 
 Use the uploaded inventory, JVM argument files, raw XML, command log and negative-control log for the tested
 revision. The seven isolation tests run on the plain Config graph. The negative control requires a failed

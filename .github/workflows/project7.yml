@@ -51,7 +51,10 @@ jobs:
         run: ./mvnw -B -ntp -f jsonp/pom.xml test -Dtest=ee.jakarta.tck.jsonp.api.jsonstringtests.ClientTests
       - name: Core annotations SigTest
         if: ${{ !cancelled() }}
-        run: ./mvnw -B -ntp -f annotations-signature/pom.xml test
+        run: |
+          ./mvnw -B -ntp -f annotations-signature/pom.xml -Pcore10-signature clean test
+          echo "5f65fdaf424eee2b55e1d882ba9bb376be93fb09b37b808be6e22e8851c909fe  $HOME/.m2/repository/jakarta/annotation/jakarta.annotation-api/2.1.1/jakarta.annotation-api-2.1.1.jar" | sha256sum -c -
+          test -s annotations-signature/target/surefire-reports/TEST-annotations.xml
       - name: Confirm induced archive deployment failure stays red
         if: ${{ !cancelled() }}
         run: |

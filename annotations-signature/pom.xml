@@ -8,6 +8,24 @@
     <relativePath>../pom.xml</relativePath>
   </parent>
   <artifactId>annotations-signature</artifactId>
+  <properties>
+    <signature.annotations.version>3.0.0</signature.annotations.version>
+  </properties>
+  <profiles>
+    <profile>
+      <id>core10-signature</id>
+      <properties>
+        <signature.annotations.version>2.1.1</signature.annotations.version>
+      </properties>
+      <dependencies>
+        <dependency>
+          <groupId>jakarta.annotation</groupId>
+          <artifactId>jakarta.annotation-api</artifactId>
+          <version>${signature.annotations.version}</version>
+        </dependency>
+      </dependencies>
+    </profile>
+  </profiles>
   <dependencies>
     <dependency>
       <groupId>guiced.net</groupId>
@@ -31,7 +49,7 @@
                 <artifactItem>
                   <groupId>jakarta.annotation</groupId>
                   <artifactId>jakarta.annotation-api</artifactId>
-                  <version>3.0.0</version>
+                  <version>${signature.annotations.version}</version>
                   <outputDirectory>${project.build.directory}/signature-classes</outputDirectory>
                 </artifactItem>
               </artifactItems>
