@@ -1,0 +1,67 @@
+name: Project 7 harness evidence
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  harness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: bash scripts/bootstrap-maven.sh
+      - name: Verify reactor and inventory
+        run: |
+          java -version
+          ./mvnw -B -ntp validate
+          python scripts/prepare_core.py
+          python scripts/inventory.py --output target/ci-inventory.json
+          python scripts/validate.py --inventory target/ci-inventory.json
+          python -m unittest discover -s scripts -p 'test_*.py'
+      - name: Harness and CDI porting contracts
+        run: |
+          ./mvnw -B -ntp -pl harness -am install
+          ./mvnw -B -ntp -f cdi-lite/pom.xml test -Dtest=com.guicedee.tck.porting.PortingContractTest
+      - name: Config deployment isolation and TestNG smoke
+        run: |
+          python scripts/prepare_jpms.py --suite config
+          ./mvnw -B -ntp -f config/pom.xml test "-Dtck.jvm.args=@$PWD/target/jpms-config/jvm.args" -Dtest=ArchiveIsolationIT,org.eclipse.microprofile.config.tck.ArrayConverterTest
+      - name: Jakarta Inject JUnit smoke
+        run: |
+          python scripts/prepare_jpms.py --suite jakarta-inject
+          python scripts/run_tcks.py --suite jakarta-inject --run-id inject-smoke --jvm-args-file target/jpms-jakarta-inject/jvm.args
+      - name: Confirm induced archive deployment failure stays red
+        run: |
+          fixture=config/src/test/java/com/guicedee/tck/isolation/ArchiveIsolationIT.java
+          trap 'git restore -- "$fixture"' EXIT
+          sed -i '/public static WebArchive second() {/a\        if (System.nanoTime() != 0) throw new IllegalStateException("EXPECTED_DEPLOYMENT_FAILURE");' "$fixture"
+          if ./mvnw -B -ntp -f config/pom.xml test "-Dtck.jvm.args=@$PWD/target/jpms-config/jvm.args" -Dtest=ArchiveIsolationIT "-Dtck.reports.directory=$PWD/target/negative" > target/induced.log 2>&1; then
+            echo "::error::Broken deployment passed"
+            exit 1
+          fi
+          grep -F EXPECTED_DEPLOYMENT_FAILURE target/induced.log
+          grep -Eq '<(failure|error)[ >]' target/negative/TEST-*.xml
+          echo "Induced deployment failure confirmed OK"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: harness-evidence
+          path: |
+            **/target/surefire-reports/TEST-*.xml
+            target/negative/
+            target/induced.log
+            target/ci-inventory.json
+            target/jpms-*/
+            target/runs/
+            reports/WORK_REGISTER.md
+          if-no-files-found: error
