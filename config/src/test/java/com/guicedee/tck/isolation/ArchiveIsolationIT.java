@@ -1,7 +1,10 @@
 package com.guicedee.tck.isolation;
 
 import static org.testng.Assert.*;
+import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ServiceLoader;
 import java.util.function.IntSupplier;
 import jakarta.inject.Inject;
@@ -51,8 +54,14 @@ public class ArchiveIsolationIT extends Arquillian {
     public void insideSecond() throws Exception { check(2, 0, "First"); }
 
     @Test(priority = 4) @RunAsClient @OperateOnDeployment("second")
-    public void replaceFirst() {
+    public void replaceFirst() throws IOException {
+        var first = worker(1);
+        var second = worker(2);
+        assertNotEquals(first.pid(), second.pid());
         deployer.undeploy("first");
+        assertStopped(first);
+        assertEquals(worker(2), second);
+        assertTrue(ProcessHandle.of(second.pid()).map(ProcessHandle::isAlive).orElse(false));
         deployer.deploy("first");
     }
 
@@ -63,7 +72,33 @@ public class ArchiveIsolationIT extends Arquillian {
     public void secondStayedLive() throws Exception { check(2, 1, "First"); }
 
     @Test(priority = 7) @RunAsClient @OperateOnDeployment("second")
-    public void removeFirst() { deployer.undeploy("first"); }
+    public void removeFirst() throws IOException {
+        var replacement = worker(1);
+        deployer.undeploy("first");
+        assertStopped(replacement);
+    }
+
+    private record Worker(Path directory, long pid) {}
+
+    private static String marker(long controllerPid, int id) {
+        return "isolation-worker-" + controllerPid + "-" + id;
+    }
+
+    private static Worker worker(int id) throws IOException {
+        String marker = marker(ProcessHandle.current().pid(), id);
+        try (var directories = Files.list(Path.of("target", "deployments"))) {
+            var matches = directories.filter(path -> Files.isRegularFile(path.resolve(marker))).toList();
+            assertEquals(matches.size(), 1, "Expected one worker directory for deployment " + id);
+            var directory = matches.getFirst();
+            return new Worker(directory, Long.parseLong(Files.readString(directory.resolve(marker))));
+        }
+    }
+
+    private static void assertStopped(Worker worker) {
+        assertFalse(ProcessHandle.of(worker.pid()).map(ProcessHandle::isAlive).orElse(false),
+                "Worker still running after undeploy: " + worker.pid());
+        assertTrue(Files.notExists(worker.directory()), "Worker directory remains: " + worker.directory());
+    }
 
     private void check(int expected, int previous, String sibling) throws Exception {
         assertEquals(id, expected);
@@ -90,5 +125,6 @@ public class ArchiveIsolationIT extends Arquillian {
         assertThrows(ClassNotFoundException.class, () -> loader.loadClass("com.guicedee.tck.isolation.ArchiveProviders$" + sibling));
         assertThrows(ClassNotFoundException.class, () -> loader.loadClass("org.eclipse.microprofile.config.tck.ConverterTest"));
         assertFalse(loader.getResources("org/eclipse/microprofile/config/tck/ConverterTest.class").hasMoreElements());
+        Files.writeString(Path.of(marker(runnerPid, expected)), Long.toString(workerPid));
     }
 }

@@ -5,8 +5,11 @@ import java.io.File;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.net.URISyntaxException;
+import java.nio.file.FileVisitResult;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.SimpleFileVisitor;
+import java.nio.file.attribute.BasicFileAttributes;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.LinkedHashSet;
@@ -23,6 +26,7 @@ final class ArchiveRuntime implements AutoCloseable {
     final String contextPath;
     private final Path directory;
     private final DataOutputStream commands;
+    private boolean closed;
 
     private ArchiveRuntime(Process process, Path directory, int port, String contextPath) {
         this.port = port;
@@ -35,6 +39,26 @@ final class ArchiveRuntime implements AutoCloseable {
     static ArchiveRuntime start(Archive<?> archive, String host, int port) throws Exception {
         Path base = Files.createDirectories(Path.of("target", "deployments").toAbsolutePath());
         Path dir = Files.createTempDirectory(base, "runtime-");
+        ArchiveRuntime runtime = null;
+        try {
+            runtime = launch(archive, host, port, dir);
+            var result = runtime.reply(45);
+            if (result.getStatus() != TestResult.Status.PASSED)
+                throw new IOException("Deployment startup failed for " + archive.getName(), result.getThrowable());
+            return runtime;
+        } catch (Exception | Error failure) {
+            if (failure instanceof InterruptedException) Thread.currentThread().interrupt();
+            try {
+                if (runtime == null) deleteDirectory(dir);
+                else runtime.close(true);
+            } catch (Exception | Error cleanup) {
+                failure.addSuppressed(cleanup);
+            }
+            throw failure;
+        }
+    }
+
+    private static ArchiveRuntime launch(Archive<?> archive, String host, int port, Path dir) throws Exception {
         Path root = archive.as(ExplodedExporter.class).exportExploded(dir.toFile()).toPath();
         String archiveName = archive.getName();
         boolean war = archiveName.endsWith(".war");
@@ -73,16 +97,7 @@ final class ArchiveRuntime implements AutoCloseable {
         if (deploymentLayer) command.add(deployment.jar.toString());
         var process = new ProcessBuilder(command).directory(dir.toFile()).redirectErrorStream(true)
                 .redirectOutput(dir.resolve("runtime.log").toFile()).start();
-        var runtime = new ArchiveRuntime(process, dir, port, contextPath);
-        try {
-            var result = runtime.reply(45);
-            if (result.getStatus() != TestResult.Status.PASSED)
-                throw new IOException("Deployment startup failed. See " + dir.resolve("runtime.log"), result.getThrowable());
-            return runtime;
-        } catch (Throwable failure) {
-            try { runtime.close(); } catch (Exception cleanup) { failure.addSuppressed(cleanup); }
-            throw failure;
-        }
+        return new ArchiveRuntime(process, dir, port, contextPath);
     }
 
     private static Path location(Class<?> type) throws URISyntaxException {
@@ -107,7 +122,12 @@ final class ArchiveRuntime implements AutoCloseable {
             commands.flush();
             return reply(180);
         } catch (Exception failure) {
-            process.destroyForcibly();
+            if (failure instanceof InterruptedException) Thread.currentThread().interrupt();
+            try {
+                close(true);
+            } catch (Exception cleanup) {
+                failure.addSuppressed(cleanup);
+            }
             return TestResult.failed(failure);
         }
     }
@@ -116,8 +136,12 @@ final class ArchiveRuntime implements AutoCloseable {
         long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(timeout);
         Path file = directory.resolve("result");
         while (!Files.exists(file)) {
-            if ((!process.isAlive() || System.nanoTime() >= deadline) && !Files.exists(file))
-                throw new IOException("Deployment exited or timed out. See " + directory.resolve("runtime.log"));
+            boolean alive = process.isAlive();
+            if ((!alive || System.nanoTime() >= deadline) && !Files.exists(file)) {
+                if (!alive)
+                    throw new IOException("Deployment exited with status " + process.exitValue() + " before replying");
+                throw new IOException("Deployment did not reply within " + timeout + " seconds");
+            }
             Thread.sleep(10);
         }
         try (var input = new ObjectInputStream(Files.newInputStream(file))) {
@@ -127,16 +151,67 @@ final class ArchiveRuntime implements AutoCloseable {
         }
     }
 
-    public synchronized void close() throws Exception {
+    public synchronized void close() throws IOException {
+        close(false);
+    }
+
+    private void close(boolean force) throws IOException {
+        if (closed) return;
+        Throwable failure = null;
         try {
+            if (force && process.isAlive()) process.destroyForcibly();
             commands.close(); // EOF also shuts down a deployment whose controller exits.
-            if (!process.waitFor(35, TimeUnit.SECONDS) || process.exitValue() != 0)
-                throw new IOException("Deployment did not stop cleanly. See " + directory.resolve("runtime.log"));
+            if (!force) {
+                if (!process.waitFor(35, TimeUnit.SECONDS))
+                    throw new IOException("Deployment did not stop within 35 seconds");
+                if (process.exitValue() != 0)
+                    throw new IOException("Deployment exited with status " + process.exitValue() + " during shutdown");
+            }
+        } catch (InterruptedException interrupted) {
+            Thread.currentThread().interrupt();
+            var shutdown = new IOException("Interrupted while waiting for deployment shutdown", interrupted);
+            failure = shutdown;
+            throw shutdown;
+        } catch (IOException | RuntimeException | Error shutdown) {
+            failure = shutdown;
+            throw shutdown;
         } finally {
-            if (process.isAlive()) {
-                process.destroyForcibly();
-                process.waitFor(5, TimeUnit.SECONDS);
+            try {
+                reapAndDelete();
+            } catch (IOException | RuntimeException | Error cleanup) {
+                if (failure == null) throw cleanup;
+                failure.addSuppressed(cleanup);
             }
         }
+    }
+
+    private void reapAndDelete() throws IOException {
+        if (process.isAlive()) {
+            process.destroyForcibly();
+            // Finish reaping even when the controller thread was interrupted.
+            process.onExit().completeOnTimeout(null, 5, TimeUnit.SECONDS).join();
+            if (process.isAlive())
+                throw new IOException("Deployment process " + process.pid() + " is still alive after forced shutdown");
+        }
+        deleteDirectory(directory);
+        closed = true;
+    }
+
+    private static void deleteDirectory(Path directory) throws IOException {
+        if (Files.notExists(directory)) return;
+        Files.walkFileTree(directory, new SimpleFileVisitor<Path>() {
+            @Override
+            public FileVisitResult visitFile(Path file, BasicFileAttributes attributes) throws IOException {
+                Files.delete(file);
+                return FileVisitResult.CONTINUE;
+            }
+
+            @Override
+            public FileVisitResult postVisitDirectory(Path visited, IOException failure) throws IOException {
+                if (failure != null) throw failure;
+                Files.delete(visited);
+                return FileVisitResult.CONTINUE;
+            }
+        });
     }
 }
