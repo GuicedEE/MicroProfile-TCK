@@ -171,11 +171,20 @@ def parse_reports(reports):
                                message=f'Identical to top-level report {seen_reports[digest]}'))
             continue
         seen_reports[digest] = xml.name
-        tests = list(root.iter('testcase'))
-        declared = root.get('tests')
-        if declared is not None and declared != str(len(tests)):
-            issues.append(dict(kind='REPORT_COUNT_MISMATCH', report=xml.name,
-                               message=f'Surefire declares {declared} invocations and lists {len(tests)} testcase elements'))
+        if root.tag != 'testsuite':
+            issues.append(dict(kind='REPORT_STRUCTURE', report=xml.name,
+                               message=f'Expected a Surefire testsuite root, found {root.tag}'))
+            continue
+        tests = root.findall('testcase')
+        observed = dict(tests=len(tests),
+                        failures=sum(test.find('failure') is not None for test in tests),
+                        errors=sum(test.find('error') is not None for test in tests),
+                        skipped=sum(test.find('skipped') is not None for test in tests))
+        for attribute, count in observed.items():
+            declared = root.get(attribute)
+            if declared is not None and declared != str(count):
+                issues.append(dict(kind='REPORT_COUNT_MISMATCH', report=xml.name,
+                                   message=f'Surefire declares {attribute}={declared}, but testcase records show {count}'))
         for test in tests:
             failure=test.find('failure'); error=test.find('error'); skip=test.find('skipped')
             problem=failure if failure is not None else error
