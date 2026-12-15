@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from run_tcks import parse_reports, record_suite_error, write_run_summary
+from run_tcks import metrics_api_evidence, parse_reports, record_suite_error, write_run_summary
 
 
 class SurefireReportsTest(unittest.TestCase):
@@ -56,6 +56,55 @@ class SurefireReportsTest(unittest.TestCase):
         cases, issues = self.parse('<report><testcase classname="Smoke" name="deploy"/></report>')
         self.assertEqual(cases, [])
         self.assertEqual([issue['kind'] for issue in issues], ['REPORT_STRUCTURE'])
+
+
+class MetricsApiEvidenceTest(unittest.TestCase):
+    def setUp(self):
+        self.suite = dict(group='org.eclipse.microprofile.metrics',
+                          artifact='microprofile-metrics-api-tck', version='5.1.2')
+        checksum = hashlib.sha256(b'fixture').hexdigest()
+        self.inventory = dict(
+            coordinate='org.eclipse.microprofile.metrics:microprofile-metrics-api-tck:5.1.2',
+            sha256=checksum,
+            candidateClasses=[dict(name='tck.Outer$Nested', methods=[]), dict(name='tck.Parameterized')],
+        )
+        self.artifact = dict(path='microprofile-metrics-api-tck-5.1.2.jar', sha256=checksum)
+        self.cases = [dict(classname='tck.Outer$Nested', name='inheritedMethod'),
+                      dict(classname='tck.Parameterized', name='verify[0]'),
+                      dict(classname='tck.Parameterized', name='verify[1]')]
+
+    def test_nested_and_parameterized_reports_cover_the_inventory(self):
+        evidence, issues = metrics_api_evidence(self.suite, self.inventory, [self.artifact], self.cases)
+        self.assertEqual(issues, [])
+        self.assertEqual(evidence['selection'], dict(expectedClasses=2, reportedClasses=2,
+                                                     reportedInvocations=3, missing=[], unexpected=[]))
+        self.assertEqual(evidence['metricsApiInput']['artifacts'], [self.artifact])
+
+    def test_equal_class_totals_can_hide_missing_and_unexpected_classes(self):
+        cases = self.cases[1:] + [dict(classname='local.Smoke', name='deploy')]
+        evidence, issues = metrics_api_evidence(self.suite, self.inventory, [self.artifact], cases)
+        self.assertEqual(evidence['selection']['missing'], ['tck.Outer$Nested'])
+        self.assertEqual(evidence['selection']['unexpected'], ['local.Smoke'])
+        self.assertEqual([issue['kind'] for issue in issues], ['TEST_SELECTION_MISMATCH'])
+
+    def test_empty_inventory_selection_is_an_issue(self):
+        inventory = dict(self.inventory, candidateClasses=[])
+        _, issues = metrics_api_evidence(self.suite, inventory, [self.artifact], [])
+        self.assertEqual([issue['kind'] for issue in issues], ['TEST_SELECTION_MISMATCH'])
+
+    def test_missing_wrong_or_ambiguous_artifact_is_an_issue(self):
+        wrong_version = dict(self.artifact, path='microprofile-metrics-api-tck-5.1.1.jar')
+        for inventory, artifacts in (
+            (dict(self.inventory, coordinate='different:artifact:5.1.2'), [self.artifact]),
+            (dict(self.inventory, sha256=None), [self.artifact]),
+            (self.inventory, []),
+            (self.inventory, [wrong_version]),
+            (self.inventory, [self.artifact, wrong_version]),
+            (self.inventory, [dict(self.artifact, sha256='0' * 64)]),
+        ):
+            with self.subTest(inventory=inventory, artifacts=artifacts):
+                _, issues = metrics_api_evidence(self.suite, inventory, artifacts, self.cases)
+                self.assertEqual([issue['kind'] for issue in issues], ['ARTIFACT_MISMATCH'])
 
 
 class RunSummaryTest(unittest.TestCase):

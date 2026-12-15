@@ -137,7 +137,7 @@ def core_profile_artifacts_match(records, expected):
             and selected[0]['sha256'] == expected['sha256'])
 
 
-def fault_tolerance_input(suite, inventory, artifacts):
+def pinned_tck_input(suite, inventory, artifacts, suite_label):
     coordinate = f"{suite['group']}:{suite['artifact']}:{suite['version']}"
     filename = f"{suite['artifact']}-{suite['version']}.jar"
     candidates = [entry for entry in artifacts
@@ -148,10 +148,31 @@ def fault_tolerance_input(suite, inventory, artifacts):
     if evidence['inventoryCoordinate'] != coordinate or not evidence['sha256']:
         return evidence, 'The upstream inventory must pin a SHA-256 for the matrix coordinate'
     if len(candidates) != 1 or Path(candidates[0]['path']).name != filename:
-        return evidence, f'Expected exactly one Fault Tolerance TCK jar on the classpath, named {filename}'
+        return evidence, f'Expected exactly one {suite_label} TCK jar on the classpath, named {filename}'
     if candidates[0]['sha256'] != evidence['sha256']:
         return evidence, f'The classpath SHA-256 for {filename} differs from the upstream inventory'
     return evidence, None
+
+
+def fault_tolerance_input(suite, inventory, artifacts):
+    return pinned_tck_input(suite, inventory, artifacts, 'Fault Tolerance')
+
+
+def metrics_api_evidence(suite, inventory, artifacts, cases):
+    tck_input, mismatch = pinned_tck_input(suite, inventory, artifacts, 'Metrics API')
+    issues = []
+    if mismatch:
+        issues.append(dict(kind='ARTIFACT_MISMATCH', report='artifacts.json', message=mismatch))
+
+    expected = {candidate['name'] for candidate in inventory.get('candidateClasses', [])}
+    reported = {case['classname'] for case in cases}
+    selection = dict(expectedClasses=len(expected), reportedClasses=len(reported),
+                     reportedInvocations=len(cases), missing=sorted(expected - reported),
+                     unexpected=sorted(reported - expected))
+    if not expected or expected != reported:
+        issues.append(dict(kind='TEST_SELECTION_MISMATCH',
+                           message='Metrics API Surefire case classes must match a nonempty upstream inventory'))
+    return dict(metricsApiInput=tck_input, selection=selection), issues
 
 
 def parse_reports(reports):
@@ -268,6 +289,10 @@ def execute(suite, run, timeout, port, test_class=None, suite_xml=None, jvm_args
         fault_tolerance, mismatch = fault_tolerance_input(suite, inventory or {}, provenance)
         if mismatch:
             issues.append(dict(kind='ARTIFACT_MISMATCH', report='artifacts.json', message=mismatch))
+    metrics_evidence = {}
+    if name == 'metrics-api' and not test_class:
+        metrics_evidence, metrics_issues = metrics_api_evidence(suite, inventory or {}, provenance, cases)
+        issues.extend(metrics_issues)
     text=log.read_text(encoding='utf-8',errors='replace')
     if timed_out: status='TIMED_OUT'
     elif not cases: status='BLOCKED_NO_RESULTS'
@@ -285,7 +310,8 @@ def execute(suite, run, timeout, port, test_class=None, suite_xml=None, jvm_args
             raw_files.append(dict(path=path.relative_to(folder).as_posix(), sha256=digest))
     row=dict(id=name,status=status,exitCode=code or int(status != 'PASSED_DIAGNOSTIC'),
              mavenExitCode=None if timed_out else code,elapsedSeconds=round(time.monotonic()-start,2),
-             counts=counts,command=command,cases=cases,issues=issues,rawFiles=raw_files)
+             counts=counts,command=command,cases=cases,issues=issues,rawFiles=raw_files,
+             **metrics_evidence)
     if test_class: row['selectedClass']=test_class
     if fault_tolerance is not None:
         row['faultToleranceInput'] = fault_tolerance
