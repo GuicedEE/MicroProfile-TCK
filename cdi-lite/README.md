@@ -1,7 +1,7 @@
 # cdi-lite
 
 Official artifact: `jakarta.enterprise:cdi-tck-core-impl:4.0.13`.
-Guiced runtime: `guiced.net:cdi:2.7.0-SNAPSHOT`. Engine: testng.
+Guiced runtime: `com.guicedee:cdi:2.7.0`. Engine: testng.
 
 Selection: Core Profile 10.0.1 cdi-lite-tck-suite XML; excludes upstream cdi-full and se groups
 

@@ -1,13 +1,13 @@
 <?xml version='1.0' encoding='utf-8'?>
 <project xmlns="http://maven.apache.org/POM/4.1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.1.0 https://maven.apache.org/xsd/maven-4.1.0.xsd">
   <modelVersion>4.1.0</modelVersion>
-  <groupId>guiced.net.tck</groupId>
+  <groupId>com.guicedee.tck</groupId>
   <artifactId>microprofile-tck</artifactId>
   <version>1.0-SNAPSHOT</version>
   <packaging>pom</packaging>
   <name>Guiced MicroProfile TCK</name>
   <properties>
-    <guiced.version>2.7.0-SNAPSHOT</guiced.version>
+    <guiced.version>2.7.0</guiced.version>
     <maven.compiler.release>25</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <arquillian.version>1.10.2.Final</arquillian.version>
@@ -131,7 +131,7 @@
       </activation>
       <dependencies>
         <dependency>
-          <groupId>guiced.net</groupId>
+          <groupId>com.guicedee</groupId>
           <artifactId>cdi</artifactId>
           <version>${guiced.version}</version>
           <scope>test</scope>

@@ -35,7 +35,7 @@ The existing Health TCK `CDIProducedProceduresTest` uses Arquillian's advertised
 
 ### Verification on 7 December 2026
 
-Run `tck6-worker-interface-20261207` tested harness revision [`c74e4e6`](https://github.com/GuicedEE/MicroProfile-TCK/commit/c74e4e67d3fb74d154a2c0a3cd4993de690e94a3) on Windows 11 x64 with Oracle JDK `25+37-LTS-3491`, Maven wrapper `4.0.0-rc-7` and Python `3.15.2`. Maven ran offline against the locally built Guiced `2.7.0-SNAPSHOT` artifacts. The full generated Config and Health module paths contained 59 and 64 artifacts respectively, and both passed `java --validate-modules`.
+Run `tck6-worker-interface-20261207` tested harness revision [`c74e4e6`](https://github.com/GuicedEE/MicroProfile-TCK/commit/c74e4e67d3fb74d154a2c0a3cd4993de690e94a3) on Windows 11 x64 with Oracle JDK `25+37-LTS-3491`, Maven wrapper `4.0.0-rc-7` and Python `3.15.2`. Maven ran offline against the locally built Guiced `2.7.0` artifacts. The full generated Config and Health module paths contained 59 and 64 artifacts respectively, and both passed `java --validate-modules`.
 
 | Surefire report | Passed | Failed | Errors | Skipped | Raw XML SHA-256 |
 | --- | ---: | ---: | ---: | ---: | --- |

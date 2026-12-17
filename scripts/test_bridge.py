@@ -30,7 +30,7 @@ class BridgeBoundary(unittest.TestCase):
         for name in ['harness'] + [s['id'] for s in self.rows]:
             tree = ET.parse(ROOT / name / 'pom.xml')
             for dep in tree.findall('{*}dependencies/{*}dependency'):
-                if (dep.findtext('{*}groupId'), dep.findtext('{*}artifactId')) == ('guiced.net', 'cdi'):
+                if (dep.findtext('{*}groupId'), dep.findtext('{*}artifactId')) == ('com.guicedee', 'cdi'):
                     found.add(name)
         self.assertEqual(found, CDI_SUITES)
         self.assertEqual(len(select_suites(self.rows, ['cdi-lite'], False)), 1)
@@ -41,7 +41,7 @@ class BridgeBoundary(unittest.TestCase):
 
     @patch('prepare_jpms.subprocess.check_output')
     def test_service_binding_cannot_silently_enable_cdi(self, listing):
-        listing.return_value = 'com.guicedee.cdi@2.7.0-SNAPSHOT file:///test.jar'
+        listing.return_value = 'com.guicedee.cdi@2.7.0 file:///test.jar'
         with self.assertRaises(ValueError):
             verify_bridge('provided', 'config', False)
         verify_bridge('provided', 'config', True)

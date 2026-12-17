@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "guicedee": "2.7.0-SNAPSHOT",
+  "guicedee": "2.7.0",
   "jdk": 25,
   "baseline": "MicroProfile 7.1 component coverage; JWT 2.2 additionally matches Guiced API",
   "suites": [
@@ -12,7 +12,7 @@
       "runtime": "config",
       "engine": "testng",
       "category": "platform",
-      "runtimeGroup": "guiced.net"
+      "runtimeGroup": "com.guicedee"
     },
     {
       "id": "health",
@@ -41,7 +41,7 @@
       "engine": "testng",
       "category": "platform",
       "classifier": "tests",
-      "runtimeGroup": "guiced.net"
+      "runtimeGroup": "com.guicedee"
     },
     {
       "id": "openapi",

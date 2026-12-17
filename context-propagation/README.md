@@ -1,7 +1,7 @@
 # context-propagation
 
 Official artifact: `org.eclipse.microprofile.context-propagation:microprofile-context-propagation-tck:1.3`.
-Guiced runtime: `guiced.net:vertx:2.7.0-SNAPSHOT`. Engine: testng.
+Guiced runtime: `com.guicedee:vertx:2.7.0`. Engine: testng.
 
 Selection: All inventoried concrete test classes, including nested and inherited tests.
 

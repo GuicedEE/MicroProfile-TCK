@@ -1,7 +1,7 @@
 # jakarta-rest
 
 Official artifact: `jakarta.ws.rs:jakarta-restful-ws-tck:3.1.5`.
-Guiced runtime: `guiced.net:rest:2.7.0-SNAPSHOT`. Engine: junit5.
+Guiced runtime: `com.guicedee:rest:2.7.0`. Engine: junit5.
 
 The Core Profile lane executes the upstream `rest-tck-suite:10.0.1` selector against REST TCK 3.1.5. The selector excludes the upstream `xml_binding`, `servlet`, and `security` tags. Each WAR starts a Guiced worker at its archive context path. Signature testing uses the shipped API JARs from the same runtime manifest.
 

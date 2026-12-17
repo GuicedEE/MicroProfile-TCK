@@ -154,10 +154,10 @@ def main():
     folder.mkdir(parents=True, exist_ok=True)
     version=json.loads((ROOT/'matrix.json').read_text())['guicedee']
     artifacts, roots = runtime_inputs(suite, args.with_cdi)
-    dependencies = ''.join(f'<dependency><groupId>guiced.net</groupId><artifactId>{artifact}</artifactId>'
+    dependencies = ''.join(f'<dependency><groupId>com.guicedee</groupId><artifactId>{artifact}</artifactId>'
                            f'<version>{version}</version></dependency>' for artifact in artifacts)
     pom=f'''<project xmlns="http://maven.apache.org/POM/4.0.0"><modelVersion>4.0.0</modelVersion>
-<groupId>guiced.net.tck</groupId><artifactId>{component}-runtime-resolution</artifactId><version>1</version>
+<groupId>com.guicedee.tck</groupId><artifactId>{component}-runtime-resolution</artifactId><version>1</version>
 <dependencies>{dependencies}</dependencies></project>'''
     (folder/'pom.xml').write_text(pom)
     (folder/'modulepath.txt').unlink(missing_ok=True)

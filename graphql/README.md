@@ -1,7 +1,7 @@
 # graphql
 
 Official artifact: `org.eclipse.microprofile.graphql:microprofile-graphql-tck:2.0`.
-Guiced runtime: `guiced.net:graphql:2.7.0-SNAPSHOT`. Engine: testng.
+Guiced runtime: `com.guicedee:graphql:2.7.0`. Engine: testng.
 
 Selection: All inventoried concrete test classes, including nested and inherited tests.
 

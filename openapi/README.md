@@ -1,7 +1,7 @@
 # openapi
 
 Official artifact: `org.eclipse.microprofile.openapi:microprofile-openapi-tck:4.1.1`.
-Guiced runtime: `guiced.net:openapi:2.7.0-SNAPSHOT`. Engine: testng.
+Guiced runtime: `com.guicedee:openapi:2.7.0`. Engine: testng.
 
 Selection: All inventoried concrete test classes, including nested and inherited tests.
 

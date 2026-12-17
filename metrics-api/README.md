@@ -1,7 +1,7 @@
 # metrics-api
 
 Official artifact: `org.eclipse.microprofile.metrics:microprofile-metrics-api-tck:5.1.2`.
-Guiced runtime: `guiced.net:metrics:2.7.0-SNAPSHOT`. Engine: junit4.
+Guiced runtime: `com.guicedee:metrics:2.7.0`. Engine: junit4.
 
 Selection: All inventoried concrete test classes, including nested classes and classes with inherited tests. The standard suite run checks the Maven classpath artifact against the inventory coordinate and SHA-256. Its `result.json` records expected and reported class totals, missing and unexpected classes, and the invocation records from Surefire XML. Class coverage does not establish that every parameterized invocation ran.
 

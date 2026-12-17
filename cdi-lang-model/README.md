@@ -1,7 +1,7 @@
 # cdi-lang-model
 
 Official artifact: `jakarta.enterprise:cdi-tck-lang-model:4.0.13`.
-Guiced runtime: `guiced.net:cdi:2.7.0-SNAPSHOT`. Engine: testng.
+Guiced runtime: `com.guicedee:cdi:2.7.0`. Engine: testng.
 
 Selection: `com.guicedee.tck.langmodel.LanguageModelVerificationTest`.
 

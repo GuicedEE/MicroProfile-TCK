@@ -13,7 +13,7 @@ def cdi_dependencies(element):
     return [
         dependency
         for dependency in element.findall("dependencies/dependency", NS)
-        if dependency.findtext("groupId", namespaces=NS) == "guiced.net"
+        if dependency.findtext("groupId", namespaces=NS) == "com.guicedee"
         and dependency.findtext("artifactId", namespaces=NS) == "cdi"
     ]
 
@@ -45,7 +45,7 @@ class CdiProfileContract(unittest.TestCase):
         self.assertEqual(active_by_default.strip().lower(), "false")
 
         dependencies = cdi_dependencies(profile)
-        self.assertEqual(len(dependencies), 1, "Expected one guiced.net:cdi dependency")
+        self.assertEqual(len(dependencies), 1, "Expected one com.guicedee:cdi dependency")
         dependency = dependencies[0]
         self.assertEqual(dependency.findtext("scope", namespaces=NS), "test")
         self.assertEqual(
@@ -54,5 +54,5 @@ class CdiProfileContract(unittest.TestCase):
 
     def test_root_has_no_unconditional_cdi_dependency(self):
         self.assertEqual(
-            cdi_dependencies(self.pom), [], "guiced.net:cdi must require opt-in"
+            cdi_dependencies(self.pom), [], "com.guicedee:cdi must require opt-in"
         )

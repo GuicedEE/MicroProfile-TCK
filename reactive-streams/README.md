@@ -1,7 +1,7 @@
 # reactive-streams
 
 Official artifact: `org.eclipse.microprofile.reactive-streams-operators:microprofile-reactive-streams-operators-tck:3.0.1`.
-Guiced runtime: `guiced.net:vertx:2.7.0-SNAPSHOT`. Engine: testng.
+Guiced runtime: `com.guicedee:vertx:2.7.0`. Engine: testng.
 
 Selection: com.guicedee.tck.ReactiveStreamsVerificationTest
 

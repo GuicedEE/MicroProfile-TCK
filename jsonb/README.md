@@ -1,7 +1,7 @@
 # jsonb
 
 Official artifact: `jakarta.json.bind:jakarta.json.bind-tck:3.0.4`.
-Guiced runtime: `guiced.net:rest:2.7.0-SNAPSHOT`. Engine: junit5.
+Guiced runtime: `com.guicedee:rest:2.7.0`. Engine: junit5.
 
 Selection: All inventoried concrete test classes, including nested and inherited tests.
 
