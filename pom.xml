@@ -6,6 +6,14 @@
   <version>1.0-SNAPSHOT</version>
   <packaging>pom</packaging>
   <name>Guiced MicroProfile TCK</name>
+  <licenses>
+    <license>
+      <name>Apache License, Version 2.0</name>
+      <url>https://www.apache.org/licenses/LICENSE-2.0</url>
+      <distribution>repo</distribution>
+    </license>
+  </licenses>
+
   <properties>
     <guiced.version>2.8.0-SNAPSHOT</guiced.version>
     <maven.compiler.release>25</maven.compiler.release>

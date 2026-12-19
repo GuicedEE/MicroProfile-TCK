@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 package com.guicedee.tck.langmodel;
 
 import jakarta.enterprise.inject.build.compatible.spi.BuildCompatibleExtension;

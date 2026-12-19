@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 package com.guicedee.tck.rest;
 
 import org.junit.platform.engine.discovery.DiscoverySelectors;
