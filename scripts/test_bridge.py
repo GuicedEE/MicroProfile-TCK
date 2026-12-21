@@ -41,7 +41,7 @@ class BridgeBoundary(unittest.TestCase):
 
     @patch('prepare_jpms.subprocess.check_output')
     def test_service_binding_cannot_silently_enable_cdi(self, listing):
-        listing.return_value = 'com.guicedee.cdi@2.8.0-SNAPSHOT file:///test.jar'
+        listing.return_value = 'com.guicedee.cdi@2.8.0 file:///test.jar'
         with self.assertRaises(ValueError):
             verify_bridge('provided', 'config', False)
         verify_bridge('provided', 'config', True)
