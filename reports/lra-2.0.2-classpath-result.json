@@ -1,0 +1,321 @@
+{
+  "id": "lra",
+  "status": "FAILED",
+  "exitCode": 1,
+  "mavenExitCode": 1,
+  "elapsedSeconds": 14.26,
+  "counts": {
+    "passed": 0,
+    "failed": 13,
+    "skipped": 0
+  },
+  "command": [
+    "C:\\Java\\DevSuite\\GuicedEE\\microprofile-tck\\mvnw.cmd",
+    "-B",
+    "-ntp",
+    "-f",
+    "C:\\Java\\DevSuite\\GuicedEE\\microprofile-tck\\lra\\pom.xml",
+    "dependency:build-classpath",
+    "test",
+    "-Dmdep.outputFile=C:\\Java\\DevSuite\\GuicedEE\\microprofile-tck\\target\\runs\\lra-16-20261224230636\\lra\\classpath.txt",
+    "-Dtck.reports.directory=C:\\Java\\DevSuite\\GuicedEE\\microprofile-tck\\target\\runs\\lra-16-20261224230636\\lra\\surefire",
+    "-Dtck.http.port=31180",
+    "-DtempDir=surefire-262ca535b508e921"
+  ],
+  "cases": [
+    {
+      "classname": "org.eclipse.microprofile.lra.tck.TckCancelOnTests",
+      "name": "",
+      "status": "failed",
+      "report": "TEST-org.eclipse.microprofile.lra.tck.TckCancelOnTests.xml",
+      "issue": "TCK-2186df4a0f8c",
+      "exception": "java.lang.RuntimeException",
+      "message": "Caused by: java.lang.ClassNotFoundException: org.eclipse.microprofile.lra.LRAResponse"
+    },
+    {
+      "classname": "org.eclipse.microprofile.lra.tck.TckContextTests",
+      "name": "",
+      "status": "failed",
+      "report": "TEST-org.eclipse.microprofile.lra.tck.TckContextTests.xml",
+      "issue": "TCK-2186df4a0f8c",
+      "exception": "java.lang.RuntimeException",
+      "message": "Caused by: java.lang.ClassNotFoundException: org.eclipse.microprofile.lra.LRAResponse"
+    },
+    {
+      "classname": "org.eclipse.microprofile.lra.tck.TckInvalidSignaturesTests",
+      "name": "invalidReturnTypeInParticipantMethodTest",
+      "status": "failed",
+      "report": "TEST-org.eclipse.microprofile.lra.tck.TckInvalidSignaturesTests.xml",
+      "issue": "TCK-56f89b13999c",
+      "exception": "java.lang.NoClassDefFoundError",
+      "message": "Caused by: java.lang.ClassNotFoundException: jakarta.enterprise.inject.spi.BeanContainer"
+    },
+    {
+      "classname": "org.eclipse.microprofile.lra.tck.TckInvalidSignaturesTests",
+      "name": "tooManyArgsInParticipantMethodTest",
+      "status": "failed",
+      "report": "TEST-org.eclipse.microprofile.lra.tck.TckInvalidSignaturesTests.xml",
+      "issue": "TCK-56f89b13999c",
+      "exception": "java.lang.NoClassDefFoundError",
+      "message": "Caused by: java.lang.ClassNotFoundException: jakarta.enterprise.inject.spi.BeanContainer"
+    },
+    {
+      "classname": "org.eclipse.microprofile.lra.tck.TckInvalidSignaturesTests",
+      "name": "invalidArgumentTypeInParticipantMethodTest",
+      "status": "failed",
+      "report": "TEST-org.eclipse.microprofile.lra.tck.TckInvalidSignaturesTests.xml",
+      "issue": "TCK-56f89b13999c",
+      "exception": "java.lang.NoClassDefFoundError",
+      "message": "Caused by: java.lang.ClassNotFoundException: jakarta.enterprise.inject.spi.BeanContainer"
+    },
+    {
+      "classname": "org.eclipse.microprofile.lra.tck.TckInvalidSignaturesTests",
+      "name": "invalidLRAResourceWithoutCompensateOrAfterLRATest",
+      "status": "failed",
+      "report": "TEST-org.eclipse.microprofile.lra.tck.TckInvalidSignaturesTests.xml",
+      "issue": "TCK-56f89b13999c",
+      "exception": "java.lang.NoClassDefFoundError",
+      "message": "Caused by: java.lang.ClassNotFoundException: jakarta.enterprise.inject.spi.BeanContainer"
+    },
+    {
+      "classname": "org.eclipse.microprofile.lra.tck.TckInvalidSignaturesTests",
+      "name": "invalidAfterLRASignatureTest",
+      "status": "failed",
+      "report": "TEST-org.eclipse.microprofile.lra.tck.TckInvalidSignaturesTests.xml",
+      "issue": "TCK-56f89b13999c",
+      "exception": "java.lang.NoClassDefFoundError",
+      "message": "Caused by: java.lang.ClassNotFoundException: jakarta.enterprise.inject.spi.BeanContainer"
+    },
+    {
+      "classname": "org.eclipse.microprofile.lra.tck.TckLRATypeTests",
+      "name": "",
+      "status": "failed",
+      "report": "TEST-org.eclipse.microprofile.lra.tck.TckLRATypeTests.xml",
+      "issue": "TCK-2186df4a0f8c",
+      "exception": "java.lang.RuntimeException",
+      "message": "Caused by: java.lang.ClassNotFoundException: org.eclipse.microprofile.lra.LRAResponse"
+    },
+    {
+      "classname": "org.eclipse.microprofile.lra.tck.TckParticipantTests",
+      "name": "",
+      "status": "failed",
+      "report": "TEST-org.eclipse.microprofile.lra.tck.TckParticipantTests.xml",
+      "issue": "TCK-2186df4a0f8c",
+      "exception": "java.lang.RuntimeException",
+      "message": "Caused by: java.lang.ClassNotFoundException: org.eclipse.microprofile.lra.LRAResponse"
+    },
+    {
+      "classname": "org.eclipse.microprofile.lra.tck.TckRecoveryTests",
+      "name": "",
+      "status": "failed",
+      "report": "TEST-org.eclipse.microprofile.lra.tck.TckRecoveryTests.xml",
+      "issue": "TCK-2186df4a0f8c",
+      "exception": "java.lang.RuntimeException",
+      "message": "Caused by: java.lang.ClassNotFoundException: org.eclipse.microprofile.lra.LRAResponse"
+    },
+    {
+      "classname": "org.eclipse.microprofile.lra.tck.TckTests",
+      "name": "",
+      "status": "failed",
+      "report": "TEST-org.eclipse.microprofile.lra.tck.TckTests.xml",
+      "issue": "TCK-2186df4a0f8c",
+      "exception": "java.lang.RuntimeException",
+      "message": "Caused by: java.lang.ClassNotFoundException: org.eclipse.microprofile.lra.LRAResponse"
+    },
+    {
+      "classname": "org.eclipse.microprofile.lra.tck.TckUnknownStatusTests",
+      "name": "",
+      "status": "failed",
+      "report": "TEST-org.eclipse.microprofile.lra.tck.TckUnknownStatusTests.xml",
+      "issue": "TCK-2186df4a0f8c",
+      "exception": "java.lang.RuntimeException",
+      "message": "Caused by: java.lang.ClassNotFoundException: org.eclipse.microprofile.lra.LRAResponse"
+    },
+    {
+      "classname": "org.eclipse.microprofile.lra.tck.TckUnknownTests",
+      "name": "",
+      "status": "failed",
+      "report": "TEST-org.eclipse.microprofile.lra.tck.TckUnknownTests.xml",
+      "issue": "TCK-2186df4a0f8c",
+      "exception": "java.lang.RuntimeException",
+      "message": "Caused by: java.lang.ClassNotFoundException: org.eclipse.microprofile.lra.LRAResponse"
+    }
+  ],
+  "issues": [
+    {
+      "id": "TCK-2186df4a0f8c",
+      "kind": "TEST_OR_DEPLOYMENT_FAILURE",
+      "message": "Caused by: java.lang.ClassNotFoundException: org.eclipse.microprofile.lra.LRAResponse",
+      "test": "org.eclipse.microprofile.lra.tck.TckCancelOnTests#",
+      "report": "TEST-org.eclipse.microprofile.lra.tck.TckCancelOnTests.xml"
+    },
+    {
+      "id": "TCK-2186df4a0f8c",
+      "kind": "TEST_OR_DEPLOYMENT_FAILURE",
+      "message": "Caused by: java.lang.ClassNotFoundException: org.eclipse.microprofile.lra.LRAResponse",
+      "test": "org.eclipse.microprofile.lra.tck.TckContextTests#",
+      "report": "TEST-org.eclipse.microprofile.lra.tck.TckContextTests.xml"
+    },
+    {
+      "id": "TCK-56f89b13999c",
+      "kind": "TEST_OR_DEPLOYMENT_FAILURE",
+      "message": "Caused by: java.lang.ClassNotFoundException: jakarta.enterprise.inject.spi.BeanContainer",
+      "test": "org.eclipse.microprofile.lra.tck.TckInvalidSignaturesTests#invalidReturnTypeInParticipantMethodTest",
+      "report": "TEST-org.eclipse.microprofile.lra.tck.TckInvalidSignaturesTests.xml"
+    },
+    {
+      "id": "TCK-56f89b13999c",
+      "kind": "TEST_OR_DEPLOYMENT_FAILURE",
+      "message": "Caused by: java.lang.ClassNotFoundException: jakarta.enterprise.inject.spi.BeanContainer",
+      "test": "org.eclipse.microprofile.lra.tck.TckInvalidSignaturesTests#tooManyArgsInParticipantMethodTest",
+      "report": "TEST-org.eclipse.microprofile.lra.tck.TckInvalidSignaturesTests.xml"
+    },
+    {
+      "id": "TCK-56f89b13999c",
+      "kind": "TEST_OR_DEPLOYMENT_FAILURE",
+      "message": "Caused by: java.lang.ClassNotFoundException: jakarta.enterprise.inject.spi.BeanContainer",
+      "test": "org.eclipse.microprofile.lra.tck.TckInvalidSignaturesTests#invalidArgumentTypeInParticipantMethodTest",
+      "report": "TEST-org.eclipse.microprofile.lra.tck.TckInvalidSignaturesTests.xml"
+    },
+    {
+      "id": "TCK-56f89b13999c",
+      "kind": "TEST_OR_DEPLOYMENT_FAILURE",
+      "message": "Caused by: java.lang.ClassNotFoundException: jakarta.enterprise.inject.spi.BeanContainer",
+      "test": "org.eclipse.microprofile.lra.tck.TckInvalidSignaturesTests#invalidLRAResourceWithoutCompensateOrAfterLRATest",
+      "report": "TEST-org.eclipse.microprofile.lra.tck.TckInvalidSignaturesTests.xml"
+    },
+    {
+      "id": "TCK-56f89b13999c",
+      "kind": "TEST_OR_DEPLOYMENT_FAILURE",
+      "message": "Caused by: java.lang.ClassNotFoundException: jakarta.enterprise.inject.spi.BeanContainer",
+      "test": "org.eclipse.microprofile.lra.tck.TckInvalidSignaturesTests#invalidAfterLRASignatureTest",
+      "report": "TEST-org.eclipse.microprofile.lra.tck.TckInvalidSignaturesTests.xml"
+    },
+    {
+      "id": "TCK-2186df4a0f8c",
+      "kind": "TEST_OR_DEPLOYMENT_FAILURE",
+      "message": "Caused by: java.lang.ClassNotFoundException: org.eclipse.microprofile.lra.LRAResponse",
+      "test": "org.eclipse.microprofile.lra.tck.TckLRATypeTests#",
+      "report": "TEST-org.eclipse.microprofile.lra.tck.TckLRATypeTests.xml"
+    },
+    {
+      "id": "TCK-2186df4a0f8c",
+      "kind": "TEST_OR_DEPLOYMENT_FAILURE",
+      "message": "Caused by: java.lang.ClassNotFoundException: org.eclipse.microprofile.lra.LRAResponse",
+      "test": "org.eclipse.microprofile.lra.tck.TckParticipantTests#",
+      "report": "TEST-org.eclipse.microprofile.lra.tck.TckParticipantTests.xml"
+    },
+    {
+      "id": "TCK-2186df4a0f8c",
+      "kind": "TEST_OR_DEPLOYMENT_FAILURE",
+      "message": "Caused by: java.lang.ClassNotFoundException: org.eclipse.microprofile.lra.LRAResponse",
+      "test": "org.eclipse.microprofile.lra.tck.TckRecoveryTests#",
+      "report": "TEST-org.eclipse.microprofile.lra.tck.TckRecoveryTests.xml"
+    },
+    {
+      "id": "TCK-2186df4a0f8c",
+      "kind": "TEST_OR_DEPLOYMENT_FAILURE",
+      "message": "Caused by: java.lang.ClassNotFoundException: org.eclipse.microprofile.lra.LRAResponse",
+      "test": "org.eclipse.microprofile.lra.tck.TckTests#",
+      "report": "TEST-org.eclipse.microprofile.lra.tck.TckTests.xml"
+    },
+    {
+      "id": "TCK-2186df4a0f8c",
+      "kind": "TEST_OR_DEPLOYMENT_FAILURE",
+      "message": "Caused by: java.lang.ClassNotFoundException: org.eclipse.microprofile.lra.LRAResponse",
+      "test": "org.eclipse.microprofile.lra.tck.TckUnknownStatusTests#",
+      "report": "TEST-org.eclipse.microprofile.lra.tck.TckUnknownStatusTests.xml"
+    },
+    {
+      "id": "TCK-2186df4a0f8c",
+      "kind": "TEST_OR_DEPLOYMENT_FAILURE",
+      "message": "Caused by: java.lang.ClassNotFoundException: org.eclipse.microprofile.lra.LRAResponse",
+      "test": "org.eclipse.microprofile.lra.tck.TckUnknownTests#",
+      "report": "TEST-org.eclipse.microprofile.lra.tck.TckUnknownTests.xml"
+    },
+    {
+      "id": "BUILD-lra",
+      "kind": "BUILD_OR_RUN_FAILURE",
+      "message": "[ERROR]   TckTests \ufffd Runtime Could not invoke deployment method: public static org.jboss.shrinkwrap.api.spec.WebArchive org.eclipse.microprofile.lra.tck.TckTests.deploy()\n[ERROR]   TckUnknownStatusTests \ufffd Runtime Could not invoke deployment method: public static org.jboss.shrinkwrap.api.spec.WebArchive org.eclipse.microprofile.lra.tck.TckUnknownStatusTests.deploy()\n[ERROR]   TckUnknownTests \ufffd Runtime Could not invoke deployment method: public static org.jboss.shrinkwrap.api.spec.WebArchive org.eclipse.microprofile.lra.tck.TckUnknownTests.deploy()\n[ERROR] Tests run: 13, Failures: 0, Errors: 13, Skipped: 0\n[ERROR] BUILD FAILURE\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.5:test (default-test) on project lra: \n[ERROR] \n[ERROR] See C:\\Java\\DevSuite\\GuicedEE\\microprofile-tck\\target\\runs\\lra-16-20261224230636\\lra\\surefire for the individual test results.\n[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the '-e' switch\n[ERROR] Re-run Maven using the '-X' switch to enable verbose output\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException",
+      "report": "maven.log"
+    }
+  ],
+  "rawFiles": [
+    {
+      "path": "maven.log",
+      "sha256": "ea56f7e572fdb5eee63dabd184f7da47855103f2407b130e365fe0005142d32e"
+    },
+    {
+      "path": "surefire/org.eclipse.microprofile.lra.tck.TckCancelOnTests.txt",
+      "sha256": "823c723f5ccddedb4fc43fab7115910958ed216d917ed0d2615507c9ea258429"
+    },
+    {
+      "path": "surefire/org.eclipse.microprofile.lra.tck.TckContextTests.txt",
+      "sha256": "0ddaa9f0ae4ac7565b7cd5548f76b28ac20dd0b9d90ebe86c3bd5538f54ab9db"
+    },
+    {
+      "path": "surefire/org.eclipse.microprofile.lra.tck.TckInvalidSignaturesTests.txt",
+      "sha256": "4ec6ebd2dae76d1dd90ca7956ba9381ad710c89354727de252658ec20710efc8"
+    },
+    {
+      "path": "surefire/org.eclipse.microprofile.lra.tck.TckLRATypeTests.txt",
+      "sha256": "dc47a1f79abcdf3c3229e0a8930c764ac845eef64847b442ba6b4e31b0967528"
+    },
+    {
+      "path": "surefire/org.eclipse.microprofile.lra.tck.TckParticipantTests.txt",
+      "sha256": "6c84e82719e315b347081b6326178cdcbeec235d32dabdff03bf16d1b69b8526"
+    },
+    {
+      "path": "surefire/org.eclipse.microprofile.lra.tck.TckRecoveryTests.txt",
+      "sha256": "d617cb344e993e4e829199e033656d8441bb3b3b0532c2f764b7629876263a39"
+    },
+    {
+      "path": "surefire/org.eclipse.microprofile.lra.tck.TckTests.txt",
+      "sha256": "45891450e2de9ee17367b93e27dab42449ed8d3e535062bc75effac2d306cb29"
+    },
+    {
+      "path": "surefire/org.eclipse.microprofile.lra.tck.TckUnknownStatusTests.txt",
+      "sha256": "bd0e9e05043d97f3acc8c79ac38225ae5d1068b6e6958721796dd7a29273ed2e"
+    },
+    {
+      "path": "surefire/org.eclipse.microprofile.lra.tck.TckUnknownTests.txt",
+      "sha256": "4cc11d8f6fe20d7e3868890602484ac2cc16922125d67af62e0d1995f533ecda"
+    },
+    {
+      "path": "surefire/TEST-org.eclipse.microprofile.lra.tck.TckCancelOnTests.xml",
+      "sha256": "3bf9ed1a15710064b51d2cb1e1a425759a25f1b9f4b8b04e70f6bd5da657ddde"
+    },
+    {
+      "path": "surefire/TEST-org.eclipse.microprofile.lra.tck.TckContextTests.xml",
+      "sha256": "368b436c5b2bedd4c23124a64edf95de55d11cb59e2ad218c6b108c3e0e49a21"
+    },
+    {
+      "path": "surefire/TEST-org.eclipse.microprofile.lra.tck.TckInvalidSignaturesTests.xml",
+      "sha256": "24623323c68ad81c273b9f00796db849c7bfe24711797720be6b10ecdf87a27a"
+    },
+    {
+      "path": "surefire/TEST-org.eclipse.microprofile.lra.tck.TckLRATypeTests.xml",
+      "sha256": "9eced9bb43ded2f631b3aa6067d8a62cd9bc7e1d75305d786acb01efc2f10eca"
+    },
+    {
+      "path": "surefire/TEST-org.eclipse.microprofile.lra.tck.TckParticipantTests.xml",
+      "sha256": "06a12efd2e76693fd241e478e8a6d623da6ef01510f61425e4561569f2dc6d5f"
+    },
+    {
+      "path": "surefire/TEST-org.eclipse.microprofile.lra.tck.TckRecoveryTests.xml",
+      "sha256": "e59b00cd9e6ff155af5dab89410d9079405ef72017f5b385b46ce3d764841b0b"
+    },
+    {
+      "path": "surefire/TEST-org.eclipse.microprofile.lra.tck.TckTests.xml",
+      "sha256": "4125a2dc7911050e8df485ccaefb91dfa2d8cf6c9a18d529937e3a3083b222a2"
+    },
+    {
+      "path": "surefire/TEST-org.eclipse.microprofile.lra.tck.TckUnknownStatusTests.xml",
+      "sha256": "8ddbd06a13c6e62b0c7fbac4c41d18bbce6ed82f60aa64cdb64899ed30cdd990"
+    },
+    {
+      "path": "surefire/TEST-org.eclipse.microprofile.lra.tck.TckUnknownTests.xml",
+      "sha256": "a512612f7c83e0968fd84dd9234b970f96ee3739d2d949394d914bc98342ec0b"
+    }
+  ]
+}
