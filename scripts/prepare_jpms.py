@@ -9,7 +9,7 @@ from maven import MAVEN, ROOT, CDI_SUITES
 from prepare_core import INJECT_ARTIFACT_SHA256, prepare_inject_artifact
 
 
-COMPONENT_MODULES = {'metrics-api': 'com.guicedee.metrics', 'config': 'com.guicedee.microprofile.config', 'health': 'com.guicedee.health'}
+COMPONENT_MODULES = {'metrics-api': 'com.guicedee.metrics', 'config': 'com.guicedee.microprofile.config', 'health': 'com.guicedee.health', 'openapi': 'com.guicedee.openapi'}
 REST_SIGNATURE_MODULES = ('java.base', 'java.rmi', 'java.sql', 'java.naming')
 
 
@@ -133,7 +133,7 @@ def prepare_runtime_manifest(suite, manifest, repository, with_cdi=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--suite', choices=['inject', 'cdi-lite', 'cdi-lang-model', 'jakarta-inject', 'config', 'health', 'metrics-api', 'core-profile', 'jakarta-rest'], default='cdi-lite')
+    parser.add_argument('--suite', choices=['inject', 'cdi-lite', 'cdi-lang-model', 'jakarta-inject', 'config', 'health', 'openapi', 'metrics-api', 'core-profile', 'jakarta-rest'], default='cdi-lite')
     parser.add_argument('--rest-smoke', action='store_true', help='Startup only, no REST signature artifacts')
     parser.add_argument('--with-cdi', action='store_true', help='Add the Guiced CDI bridge to an optional runtime')
     parser.add_argument('--runtime-manifest', type=Path)

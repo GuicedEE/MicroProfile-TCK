@@ -8,6 +8,9 @@
     <relativePath>../pom.xml</relativePath>
   </parent>
   <artifactId>openapi</artifactId>
+  <properties>
+    <tck.http.port>18080</tck.http.port>
+  </properties>
   <dependencies>
     <dependency>
       <groupId>org.eclipse.microprofile.openapi</groupId>
@@ -52,6 +55,10 @@
           </dependency>
         </dependencies>
         <configuration>
+          <systemPropertyVariables>
+            <!-- The official suite reaches the deployment through test.url, not the Arquillian metadata. -->
+            <test.url>http://127.0.0.1:${tck.http.port}</test.url>
+          </systemPropertyVariables>
           <includes>
             <include>org/eclipse/microprofile/openapi/tck/AirlinesAppTest.java</include>
             <include>org/eclipse/microprofile/openapi/tck/FilterTest.java</include>
