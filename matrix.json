@@ -44,6 +44,17 @@
       "runtimeGroup": "com.guicedee"
     },
     {
+      "id": "jwt-2.1",
+      "group": "org.eclipse.microprofile.jwt",
+      "artifact": "microprofile-jwt-auth-tck",
+      "version": "2.1",
+      "runtime": "jwt",
+      "engine": "testng",
+      "category": "platform",
+      "classifier": "tests",
+      "runtimeGroup": "com.guicedee"
+    },
+    {
       "id": "openapi",
       "group": "org.eclipse.microprofile.openapi",
       "artifact": "microprofile-openapi-tck",

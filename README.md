@@ -6,7 +6,7 @@ The [approved Guiced 2.7 target manifest](reports/scope-7.1/README.md) defines t
 
 ## Coverage
 
-The `com.guicedee.tck` reactor contains a shared harness and 26 suite modules. [matrix.json](matrix.json) pins every coordinate, version and engine. [reports/inventory.json](reports/inventory.json) records upstream JAR hashes, concrete test candidates and annotated methods. Factories and data providers determine actual invocation counts at runtime.
+The `com.guicedee.tck` reactor contains a shared harness and 27 suite modules. [matrix.json](matrix.json) pins every coordinate, version and engine. [reports/inventory.json](reports/inventory.json) records upstream JAR hashes, concrete test candidates and annotated methods. Factories and data providers determine actual invocation counts at runtime.
 
 | Area | Modules |
 | --- | --- |

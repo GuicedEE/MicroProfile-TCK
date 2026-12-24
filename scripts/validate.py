@@ -5,7 +5,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
-REQUIRED={'config','health','fault-tolerance','jwt','openapi','rest-client','context-propagation','graphql',
+REQUIRED={'config','health','fault-tolerance','jwt','jwt-2.1','openapi','rest-client','context-propagation','graphql',
           'reactive-messaging','reactive-streams','lra','metrics-api','metrics-rest','metrics-optional',
           'telemetry-tracing','telemetry-metrics','telemetry-logs','core-profile','cdi-lite','cdi-lang-model',
           'jakarta-rest','jsonb','jsonp','jsonp-pluggability','jakarta-inject','annotations-signature'}
@@ -64,6 +64,6 @@ def main():
                 if 'Lorg/junit/Test;' in anns: assert suite['engine']=='junit4',(name,'wrong JUnit engine')
                 if 'Lorg/junit/jupiter/api/Test;' in anns: assert suite['engine']=='junit5',(name,'wrong Jupiter engine')
                 if 'Lorg/testng/annotations/Test;' in anns: assert suite['engine']=='testng',(name,'wrong TestNG engine')
-    print('Validated 26 suite modules, official coordinates, engines, factories and complete class selection.')
+    print('Validated 27 suite modules, official coordinates, engines, factories and complete class selection.')
 
 if __name__=='__main__':main()

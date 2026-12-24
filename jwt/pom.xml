@@ -8,6 +8,10 @@
     <relativePath>../pom.xml</relativePath>
   </parent>
   <artifactId>jwt</artifactId>
+  <properties>
+    <resteasy.client.version>6.2.20.Final</resteasy.client.version>
+    <tck.http.port>18080</tck.http.port>
+  </properties>
   <dependencies>
     <dependency>
       <groupId>org.eclipse.microprofile.jwt</groupId>
@@ -31,6 +35,55 @@
     <dependency>
       <groupId>com.guicedee</groupId>
       <artifactId>jwt</artifactId>
+      <version>${guiced.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>com.guicedee</groupId>
+      <artifactId>config</artifactId>
+      <version>${guiced.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>com.guicedee</groupId>
+      <artifactId>rest</artifactId>
+      <version>${guiced.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <!-- The official tests call the deployment through a Jakarta REST client owned by the controller. -->
+    <dependency>
+      <groupId>org.jboss.resteasy</groupId>
+      <artifactId>resteasy-client</artifactId>
+      <version>${resteasy.client.version}</version>
+      <scope>test</scope>
+      <exclusions>
+        <exclusion>
+          <groupId>org.jboss.resteasy</groupId>
+          <artifactId>resteasy-core</artifactId>
+        </exclusion>
+        <exclusion>
+          <groupId>org.reactivestreams</groupId>
+          <artifactId>reactive-streams</artifactId>
+        </exclusion>
+        <exclusion>
+          <groupId>org.apache.httpcomponents</groupId>
+          <artifactId>httpclient</artifactId>
+        </exclusion>
+        <exclusion>
+          <groupId>org.apache.httpcomponents</groupId>
+          <artifactId>httpcore</artifactId>
+        </exclusion>
+      </exclusions>
+    </dependency>
+    <dependency>
+      <groupId>com.guicedee.services</groupId>
+      <artifactId>resteasy-core</artifactId>
+      <version>${guiced.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>com.guicedee.services</groupId>
+      <artifactId>httpclient</artifactId>
       <version>${guiced.version}</version>
       <scope>test</scope>
     </dependency>
@@ -111,6 +164,9 @@
           <excludes>
             <exclude>**/package-info.class</exclude>
           </excludes>
+          <systemPropertyVariables>
+            <mp.jwt.tck.jwks.baseURL>http://127.0.0.1:${tck.http.port}/</mp.jwt.tck.jwks.baseURL>
+          </systemPropertyVariables>
           <dependenciesToScan>
             <dependency>org.eclipse.microprofile.jwt:microprofile-jwt-auth-tck</dependency>
           </dependenciesToScan>

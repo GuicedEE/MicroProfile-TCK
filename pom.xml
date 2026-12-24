@@ -29,6 +29,7 @@
         <subproject>health</subproject>
         <subproject>fault-tolerance</subproject>
         <subproject>jwt</subproject>
+        <subproject>jwt-2.1</subproject>
         <subproject>openapi</subproject>
         <subproject>rest-client</subproject>
         <subproject>context-propagation</subproject>

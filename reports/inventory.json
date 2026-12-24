@@ -9599,6 +9599,2081 @@
     "note": "Static candidates include factories and inherited tests; runtime data providers determine invocation counts."
   },
   {
+    "id": "jwt-2.1",
+    "coordinate": "org.eclipse.microprofile.jwt:microprofile-jwt-auth-tck:2.1:tests",
+    "url": "https://repo.maven.apache.org/maven2/org/eclipse/microprofile/jwt/microprofile-jwt-auth-tck/2.1/microprofile-jwt-auth-tck-2.1-tests.jar",
+    "sha256": "fa4648a58beeba1ea1d4d4eb28e7d9578e7fee23fc7654b399be72c10a28886d",
+    "classCount": 76,
+    "candidateClasses": [
+      {
+        "name": "org.eclipse.microprofile.jwt.tck.container.jaxrs.EmptyTokenTest",
+        "parent": "org.jboss.arquillian.testng.Arquillian",
+        "abstract": false,
+        "annotations": [],
+        "methods": [
+          {
+            "name": "emptyToken",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "invalidToken",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "validToken",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "org.eclipse.microprofile.jwt.tck.container.jaxrs.AudValidationBadAudTest",
+        "parent": "org.jboss.arquillian.testng.Arquillian",
+        "abstract": false,
+        "annotations": [],
+        "methods": [
+          {
+            "name": "testRequiredAudMismatchFailure",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "org.eclipse.microprofile.jwt.tck.container.jaxrs.PrincipalInjectionTest",
+        "parent": "org.jboss.arquillian.testng.Arquillian",
+        "abstract": false,
+        "annotations": [],
+        "methods": [
+          {
+            "name": "verifyInjectedPrincipal",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "org.eclipse.microprofile.jwt.tck.container.jaxrs.InvalidTokenTest",
+        "parent": "org.jboss.arquillian.testng.Arquillian",
+        "abstract": false,
+        "annotations": [],
+        "methods": [
+          {
+            "name": "callEchoExpiredToken",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "callEchoBadIssuer",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "callEchoBadSigner",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "callEchoBadSignerAlg",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "org.eclipse.microprofile.jwt.tck.container.jaxrs.RolesAllowedTest",
+        "parent": "org.jboss.arquillian.testng.Arquillian",
+        "abstract": false,
+        "annotations": [],
+        "methods": [
+          {
+            "name": "callEchoNoAuth",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "callEchoBASIC",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "callEcho",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "callEchoSignToken",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "callEchoSignEncryptToken",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "callEchoNoGroups",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "callEcho2",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "checkIsUserInRole",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "checkIsUserInRoleToken2",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "echoNeedsToken2Role",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "echoWithToken2",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "getPrincipalClass",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "testNeedsGroup1Mapping",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "getInjectedPrincipal",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "callHeartbeat",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "noTokenHeaderSetToCookie",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "org.eclipse.microprofile.jwt.tck.container.jaxrs.RsaKeySignatureTest",
+        "parent": "org.jboss.arquillian.testng.Arquillian",
+        "abstract": false,
+        "annotations": [],
+        "methods": [
+          {
+            "name": "callEcho",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "org.eclipse.microprofile.jwt.tck.container.jaxrs.jwe.DecryptKeyAlgorithmDefaultTest",
+        "parent": "org.jboss.arquillian.testng.Arquillian",
+        "abstract": false,
+        "annotations": [],
+        "methods": [
+          {
+            "name": "callEchoRsaOaep256",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "callEchoRsaOaep",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "org.eclipse.microprofile.jwt.tck.container.jaxrs.jwe.RolesAllowedSignEncryptTest",
+        "parent": "org.jboss.arquillian.testng.Arquillian",
+        "abstract": false,
+        "annotations": [],
+        "methods": [
+          {
+            "name": "callEchoNoAuth",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "callEchoBASIC",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "callEchoRsaOaep",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "callEchoWithoutCty",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "callEchoSignToken",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "callEchoSignEncryptToken",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "callEcho2",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "checkIsUserInRole",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "checkIsUserInRoleToken2",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "echoNeedsToken2Role",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "echoWithToken2",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "getPrincipalClass",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "testNeedsGroup1Mapping",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "getInjectedPrincipal",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "callHeartbeat",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "org.eclipse.microprofile.jwt.tck.container.jaxrs.jwe.RolesAllowedSignEncryptRsaOaepTest",
+        "parent": "org.jboss.arquillian.testng.Arquillian",
+        "abstract": false,
+        "annotations": [],
+        "methods": [
+          {
+            "name": "callEchoRsaOaep",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "callEchoRsaOaep256",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "org.eclipse.microprofile.jwt.tck.container.jaxrs.jwe.RolesAllowedSignEncryptRsaOaep256Test",
+        "parent": "org.jboss.arquillian.testng.Arquillian",
+        "abstract": false,
+        "annotations": [],
+        "methods": [
+          {
+            "name": "callEchoRsaOaep256",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "callEchoRsaOaep",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "org.eclipse.microprofile.jwt.tck.container.jaxrs.JsonValueInjectionTest",
+        "parent": "org.jboss.arquillian.testng.Arquillian",
+        "abstract": false,
+        "annotations": [],
+        "methods": [
+          {
+            "name": "verifyIssuerClaim",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedRawToken",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedJTI",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedAudience",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedAuthTime",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedIssuedAt",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedCustomString",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedCustomInteger",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedCustomDouble",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedCustomStringArray",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedCustomIntegerArray",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedCustomDoubleArray",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyIssuerClaim2",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedRawToken2",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedJTI2",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedAudience2",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedIssuedAt2",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedAuthTime2",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedCustomString2",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedCustomInteger2",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedCustomDouble2",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "org.eclipse.microprofile.jwt.tck.container.jaxrs.AudArrayValidationTest",
+        "parent": "org.jboss.arquillian.testng.Arquillian",
+        "abstract": false,
+        "annotations": [],
+        "methods": [
+          {
+            "name": "testRequiredAudMatch",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "org.eclipse.microprofile.jwt.tck.container.jaxrs.AudValidationTest",
+        "parent": "org.jboss.arquillian.testng.Arquillian",
+        "abstract": false,
+        "annotations": [],
+        "methods": [
+          {
+            "name": "testRequiredAudMatch",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "org.eclipse.microprofile.jwt.tck.container.jaxrs.RequiredClaimsTest",
+        "parent": "org.jboss.arquillian.testng.Arquillian",
+        "abstract": false,
+        "annotations": [],
+        "methods": [
+          {
+            "name": "verifyIssuerClaim",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifySubClaim",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyJTI",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyUPN",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyAudience",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyOptionalAudience",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyIssuedAt",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyExpiration",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyTokenWithoutExpiration",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyTokenWithoutName",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyTokenWithIatOlderThanExp",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "org.eclipse.microprofile.jwt.tck.container.jaxrs.AudValidationMissingAudTest",
+        "parent": "org.jboss.arquillian.testng.Arquillian",
+        "abstract": false,
+        "annotations": [],
+        "methods": [
+          {
+            "name": "testRequiredAudMissingFailure",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "org.eclipse.microprofile.jwt.tck.container.jaxrs.ProviderInjectionTest",
+        "parent": "org.jboss.arquillian.testng.Arquillian",
+        "abstract": false,
+        "annotations": [],
+        "methods": [
+          {
+            "name": "verifyIssuerClaim",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedRawToken",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedJTI",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedAudience",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedIssuedAt",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedOptionalSubject",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedOptionalAuthTime",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedOptionalCustomMissing",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedCustomString",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedCustomInteger",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedCustomDouble",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyIssuerClaim2",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedRawToken2",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedJTI2",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedAudience2",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedIssuedAt2",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedOptionalSubject2",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedOptionalAuthTime2",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedCustomString2",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedCustomInteger2",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedCustomDouble2",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "org.eclipse.microprofile.jwt.tck.container.jaxrs.CookieTokenTest",
+        "parent": "org.jboss.arquillian.testng.Arquillian",
+        "abstract": false,
+        "annotations": [],
+        "methods": [
+          {
+            "name": "validCookieJwt",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "wrongCookieName",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "emptyCookie",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "ignoreHeaderIfCookieSet",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "expiredCookie",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "org.eclipse.microprofile.jwt.tck.container.jaxrs.PrimitiveInjectionTest",
+        "parent": "org.jboss.arquillian.testng.Arquillian",
+        "abstract": false,
+        "annotations": [],
+        "methods": [
+          {
+            "name": "verifyIssuerClaim",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedRawToken",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedJTI",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedUPN",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedSUB",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedAudience",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedGroups",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedIssuedAt",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedExpiration",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedCustomString",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedCustomBoolean",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "org.eclipse.microprofile.jwt.tck.container.jaxrs.TokenAgeTest",
+        "parent": "org.jboss.arquillian.testng.Arquillian",
+        "abstract": false,
+        "annotations": [],
+        "methods": [
+          {
+            "name": "callEchoAgedToken",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "callEchoValidToken",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "org.eclipse.microprofile.jwt.tck.container.jaxrs.UnsecuredPingTest",
+        "parent": "org.jboss.arquillian.testng.Arquillian",
+        "abstract": false,
+        "annotations": [],
+        "methods": [
+          {
+            "name": "callEchoNoAuth",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "org.eclipse.microprofile.jwt.tck.container.jaxrs.ApplicationScopedInjectionTest",
+        "parent": "org.jboss.arquillian.testng.Arquillian",
+        "abstract": false,
+        "annotations": [],
+        "methods": [
+          {
+            "name": "verifyInjectedRawTokenClaimValue",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedRawTokenJwt",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedRawToken1Provider",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "org.eclipse.microprofile.jwt.tck.container.jaxrs.ClaimValueInjectionTest",
+        "parent": "org.jboss.arquillian.testng.Arquillian",
+        "abstract": false,
+        "annotations": [],
+        "methods": [
+          {
+            "name": "verifyIssuerClaim",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyIssuerStandardClaim",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedRawToken",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedRawTokenStandard",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedJTI",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedJTIStandard",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedAudience",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedAudienceStandard",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedIssuedAt",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedIssuedAtStandard",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedOptionalSubject",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedSubjectStandard",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedOptionalAuthTime",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedAuthTimeStandard",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedOptionalCustomMissing",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedCustomString",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedCustomInteger",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedCustomDouble",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "verifyInjectedCustomBoolean",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "org.eclipse.microprofile.jwt.tck.container.jacc.SubjectTest",
+        "parent": "org.jboss.arquillian.testng.Arquillian",
+        "abstract": false,
+        "annotations": [],
+        "methods": [
+          {
+            "name": "getSubjectClass",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "org.eclipse.microprofile.jwt.tck.container.servlet.ServletTest",
+        "parent": "org.jboss.arquillian.testng.Arquillian",
+        "abstract": false,
+        "annotations": [],
+        "methods": [
+          {
+            "name": "getServletPrincipalClass",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "getServletSubjectClass",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "org.eclipse.microprofile.jwt.tck.container.ejb.EjbTest",
+        "parent": "org.jboss.arquillian.testng.Arquillian",
+        "abstract": false,
+        "annotations": [],
+        "methods": [
+          {
+            "name": "callEjbEcho",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "getSubjectClass",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "testEJBPrincipalClass",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "org.eclipse.microprofile.jwt.tck.config.PublicKeyAsJWKLocationTest",
+        "parent": "org.jboss.arquillian.testng.Arquillian",
+        "abstract": false,
+        "annotations": [],
+        "methods": [
+          {
+            "name": "testKeyAsLocation",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "org.eclipse.microprofile.jwt.tck.config.PublicKeyAsPEMLocationURLTest",
+        "parent": "org.jboss.arquillian.testng.Arquillian",
+        "abstract": false,
+        "annotations": [],
+        "methods": [
+          {
+            "name": "validateLocationUrlContents",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "testKeyAsLocationUrl",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "org.eclipse.microprofile.jwt.tck.config.TokenAsCookieIgnoredTest",
+        "parent": "org.jboss.arquillian.testng.Arquillian",
+        "abstract": false,
+        "annotations": [],
+        "methods": [
+          {
+            "name": "noTokenHeaderSetToCookie",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "validJwt",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "org.eclipse.microprofile.jwt.tck.config.PublicKeyAsPEMLocationTest",
+        "parent": "org.jboss.arquillian.testng.Arquillian",
+        "abstract": false,
+        "annotations": [],
+        "methods": [
+          {
+            "name": "testKeyAsLocationResource",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "org.eclipse.microprofile.jwt.tck.config.jwe.PrivateKeyAsJWKClasspathTest",
+        "parent": "org.jboss.arquillian.testng.Arquillian",
+        "abstract": false,
+        "annotations": [],
+        "methods": [
+          {
+            "name": "testKeyAsLocation",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "org.eclipse.microprofile.jwt.tck.config.jwe.PrivateKeyAsPEMClasspathTest",
+        "parent": "org.jboss.arquillian.testng.Arquillian",
+        "abstract": false,
+        "annotations": [],
+        "methods": [
+          {
+            "name": "testKeyAsLocationResource",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "org.eclipse.microprofile.jwt.tck.config.jwe.PrivateKeyAsJWKSClasspathTest",
+        "parent": "org.jboss.arquillian.testng.Arquillian",
+        "abstract": false,
+        "annotations": [],
+        "methods": [
+          {
+            "name": "testKeyAsLocation",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "org.eclipse.microprofile.jwt.tck.config.PublicKeyAsJWKSLocationTest",
+        "parent": "org.jboss.arquillian.testng.Arquillian",
+        "abstract": false,
+        "annotations": [],
+        "methods": [
+          {
+            "name": "testKeyAsLocation",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "org.eclipse.microprofile.jwt.tck.config.ECPublicKeyAsPEMLocationTest",
+        "parent": "org.jboss.arquillian.testng.Arquillian",
+        "abstract": false,
+        "annotations": [],
+        "methods": [
+          {
+            "name": "testKeyAsLocationResource",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "org.eclipse.microprofile.jwt.tck.config.PublicKeyAsBase64JWKTest",
+        "parent": "org.jboss.arquillian.testng.Arquillian",
+        "abstract": false,
+        "annotations": [],
+        "methods": [
+          {
+            "name": "testKeyAsBase64JWK",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "org.eclipse.microprofile.jwt.tck.config.PublicKeyAsJWKLocationURLTest",
+        "parent": "org.jboss.arquillian.testng.Arquillian",
+        "abstract": false,
+        "annotations": [],
+        "methods": [
+          {
+            "name": "validateLocationUrlContents",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "testKeyAsLocationUrl",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "org.eclipse.microprofile.jwt.tck.config.PublicKeyAsJWKSTest",
+        "parent": "org.jboss.arquillian.testng.Arquillian",
+        "abstract": false,
+        "annotations": [],
+        "methods": [
+          {
+            "name": "testKeyAsJWKS",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "org.eclipse.microprofile.jwt.tck.config.TokenAsCookieTest",
+        "parent": "org.jboss.arquillian.testng.Arquillian",
+        "abstract": false,
+        "annotations": [],
+        "methods": [
+          {
+            "name": "validJwt",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "org.eclipse.microprofile.jwt.tck.config.ECPublicKeyAsJWKLocationTest",
+        "parent": "org.jboss.arquillian.testng.Arquillian",
+        "abstract": false,
+        "annotations": [],
+        "methods": [
+          {
+            "name": "testKeyAsLocation",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "org.eclipse.microprofile.jwt.tck.config.PublicKeyAsFileLocationURLTest",
+        "parent": "org.jboss.arquillian.testng.Arquillian",
+        "abstract": false,
+        "annotations": [],
+        "methods": [
+          {
+            "name": "testKeyAsLocationUrl",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "org.eclipse.microprofile.jwt.tck.config.IssValidationFailTest",
+        "parent": "org.jboss.arquillian.testng.Arquillian",
+        "abstract": false,
+        "annotations": [],
+        "methods": [
+          {
+            "name": "testNotRequiredIssMismatchFailure",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "org.eclipse.microprofile.jwt.tck.config.ECPublicKeyAsPEMTest",
+        "parent": "org.jboss.arquillian.testng.Arquillian",
+        "abstract": false,
+        "annotations": [],
+        "methods": [
+          {
+            "name": "testKeyAsPEM",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "org.eclipse.microprofile.jwt.tck.config.PublicKeyAsPEMTest",
+        "parent": "org.jboss.arquillian.testng.Arquillian",
+        "abstract": false,
+        "annotations": [],
+        "methods": [
+          {
+            "name": "testKeyAsPEM",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "org.eclipse.microprofile.jwt.tck.config.PublicKeyAsJWKTest",
+        "parent": "org.jboss.arquillian.testng.Arquillian",
+        "abstract": false,
+        "annotations": [],
+        "methods": [
+          {
+            "name": "testKeyAsJWK",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "org.eclipse.microprofile.jwt.tck.config.IssValidationTest",
+        "parent": "org.jboss.arquillian.testng.Arquillian",
+        "abstract": false,
+        "annotations": [],
+        "methods": [
+          {
+            "name": "testRequiredIss",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/jboss/arquillian/container/test/api/RunAsClient;",
+              "Lorg/testng/annotations/Test;"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "org.eclipse.microprofile.jwt.tck.util.TokenUtilsExtraTest",
+        "parent": "java.lang.Object",
+        "abstract": false,
+        "annotations": [],
+        "methods": [
+          {
+            "name": "testKeyPairGeneration2048Length",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "testKeyPairGeneration1024Length",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "testReadPrivateKey",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "testReadPublicKey",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "testReadJwkPublicKey",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "testReadJwkPrivateKey",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/testng/annotations/Test;"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "org.eclipse.microprofile.jwt.tck.util.TokenUtilsTest",
+        "parent": "java.lang.Object",
+        "abstract": false,
+        "annotations": [],
+        "methods": [
+          {
+            "name": "testFailAlgorithm",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "testFailAlgorithmDeprecated",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "testValidToken",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "testValidToken1024BitKeyLength",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "testValidTokenEC256",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "testSignedByRSKeyVerifiedByECKey",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "testSignedByECKeyVerifiedByRSKey",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "testValidTokenDeprecated",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "testFailIssuer",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "testFailIssuerDeprecated",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "testFailSignature",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "testFailSignatureDeprecated",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "testFailExpired",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "testFailExpiredDeprecated",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "testFailJustExpired",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "testFailJustExpiredDeprecated",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "testExpGrace",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "testExpGraceDeprecated",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/testng/annotations/Test;"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "org.eclipse.microprofile.jwt.tck.util.TokenUtilsEncryptTest",
+        "parent": "java.lang.Object",
+        "abstract": false,
+        "annotations": [],
+        "methods": [
+          {
+            "name": "testFailAlgorithm",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "testValidTokenWithRSAOAEP",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "testValidTokenWithRsaOaep256",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "testValidateSignedToken",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "testFailIssuer",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "testFailEncryption",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "testFailExpired",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "testFailJustExpired",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "testExpGrace",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/testng/annotations/Test;"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "org.eclipse.microprofile.jwt.tck.util.TokenUtilsSignEncryptTest",
+        "parent": "java.lang.Object",
+        "abstract": false,
+        "annotations": [],
+        "methods": [
+          {
+            "name": "testEncryptSignedClaims",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "testEncryptSignedClaimsWithRsaOaep256",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "testEncryptECSignedClaims",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "testNestedSignedByRSKeyVerifiedByECKey",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "testNestedSignedByECKeyVerifiedByRSKey",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "testEncryptSignedClaimsWithoutCty",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "testValidateSignedToken",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/testng/annotations/Test;"
+            ]
+          },
+          {
+            "name": "testValidateEncryptedOnlyToken",
+            "descriptor": "()V",
+            "annotations": [
+              "Lorg/testng/annotations/Test;"
+            ]
+          }
+        ]
+      }
+    ],
+    "declaredTestMethodCount": 214,
+    "suiteResources": [],
+    "note": "Static candidates include factories and inherited tests; runtime data providers determine invocation counts."
+  },
+  {
     "id": "openapi",
     "coordinate": "org.eclipse.microprofile.openapi:microprofile-openapi-tck:4.1.1",
     "url": "https://repo.maven.apache.org/maven2/org/eclipse/microprofile/openapi/microprofile-openapi-tck/4.1.1/microprofile-openapi-tck-4.1.1.jar",

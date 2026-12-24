@@ -60,6 +60,15 @@ final class DeploymentModule {
                     }
                 }
             }
+            // The root of a WAR is a resource root of its deployment, which is where MicroProfile deployments keep
+            // their configuration. It is carried into the module only for suites that ask for it.
+            Path rootConfig = root.resolve("META-INF/microprofile-config.properties");
+            if (war && Boolean.getBoolean("tck.deployment.war.root.config") && Files.isRegularFile(rootConfig)
+                    && deployment.entries.add("META-INF/microprofile-config.properties")) {
+                output.putNextEntry(new JarEntry("META-INF/microprofile-config.properties"));
+                Files.copy(rootConfig, output);
+                output.closeEntry();
+            }
             for (int i = 0; i < sources.size(); i++) {
                 Path source = sources.get(i);
                 Path overflow = directory.resolve("resources-" + i);

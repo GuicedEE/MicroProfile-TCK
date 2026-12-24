@@ -9,7 +9,8 @@ from maven import MAVEN, ROOT, CDI_SUITES
 from prepare_core import INJECT_ARTIFACT_SHA256, prepare_inject_artifact
 
 
-COMPONENT_MODULES = {'metrics-api': 'com.guicedee.metrics', 'config': 'com.guicedee.microprofile.config', 'health': 'com.guicedee.health', 'openapi': 'com.guicedee.openapi'}
+COMPONENT_MODULES = {'metrics-api': 'com.guicedee.metrics', 'config': 'com.guicedee.microprofile.config', 'health': 'com.guicedee.health', 'openapi': 'com.guicedee.openapi', 'jwt': 'com.guicedee.microprofile.jwt'}
+JSON_PROCESSING_VERSION = '1.1.7'
 REST_SIGNATURE_MODULES = ('java.base', 'java.rmi', 'java.sql', 'java.naming')
 
 
@@ -50,6 +51,13 @@ def deployment_arguments(suite, roots, in_memory_telemetry=False):
             'org.hamcrest.Matcher', 'org.jboss.arquillian.testng.Arquillian',
             'org.jboss.shrinkwrap.api.Archive', 'org.testng.ITestResult',
         ]))
+    if suite == 'jwt':
+        # The official deployments keep mp.jwt.* in the WAR root META-INF, a resource root of the deployment.
+        arguments.append('-Dtck.deployment.war.root.config=true')
+        # The key location tests make the resource method fetch a URL served by the same deployment, so blocking
+        # resource methods must run on workers rather than on the event loop that has to answer that request.
+        arguments.append('-Dguicedee.rest.blocking=worker')
+        properties.append('guicedee.rest.blocking')
     if suite == 'config':
         # Negative deployments can omit Arquillian auxiliaries while still containing test classes.
         arguments.append('-Dtck.deployment.support=' + ','.join([
@@ -78,9 +86,15 @@ def runtime_inputs(suite, with_cdi=False):
     if suite in COMPONENT_MODULES:
         artifacts.append('metrics' if suite == 'metrics-api' else suite)
         roots.append(COMPONENT_MODULES[suite])
-    if suite in ('jakarta-rest', 'core-profile'):
+    if suite in ('jakarta-rest', 'core-profile', 'jwt'):
         artifacts.append('rest')
         roots.append('com.guicedee.rest')
+    if suite == 'jwt':
+        # Key and claim configuration comes from MicroProfile Config, and the TCK endpoints are Jakarta REST resources.
+        artifacts.append('config')
+        roots.append('com.guicedee.microprofile.config')
+        # The endpoints and the JsonValue claim types use Jakarta JSON Processing, which Guiced does not bundle.
+        roots.append('org.eclipse.parsson')
     if suite == 'core-profile':
         roots.extend(['jakarta.json', 'jakarta.json.bind'])
     return artifacts, roots
@@ -144,7 +158,7 @@ def prepare_runtime_manifest(suite, manifest, repository, with_cdi=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--suite', choices=['inject', 'cdi-lite', 'cdi-lang-model', 'jakarta-inject', 'config', 'health', 'openapi', 'metrics-api', 'core-profile', 'jakarta-rest'], default='cdi-lite')
+    parser.add_argument('--suite', choices=['inject', 'cdi-lite', 'cdi-lang-model', 'jakarta-inject', 'config', 'health', 'openapi', 'jwt', 'metrics-api', 'core-profile', 'jakarta-rest'], default='cdi-lite')
     parser.add_argument('--rest-smoke', action='store_true', help='Startup only, no REST signature artifacts')
     parser.add_argument('--with-cdi', action='store_true', help='Add the Guiced CDI bridge to an optional runtime')
     parser.add_argument('--runtime-manifest', type=Path)
@@ -167,6 +181,9 @@ def main():
     artifacts, roots = runtime_inputs(suite, args.with_cdi)
     dependencies = ''.join(f'<dependency><groupId>com.guicedee</groupId><artifactId>{artifact}</artifactId>'
                            f'<version>{version}</version></dependency>' for artifact in artifacts)
+    if suite == 'jwt':
+        dependencies += ('<dependency><groupId>org.eclipse.parsson</groupId><artifactId>parsson</artifactId>'
+                         f'<version>{JSON_PROCESSING_VERSION}</version></dependency>')
     pom=f'''<project xmlns="http://maven.apache.org/POM/4.0.0"><modelVersion>4.0.0</modelVersion>
 <groupId>com.guicedee.tck</groupId><artifactId>{component}-runtime-resolution</artifactId><version>1</version>
 <dependencies>{dependencies}</dependencies></project>'''

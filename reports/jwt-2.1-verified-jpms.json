@@ -1,0 +1,954 @@
+{
+  "runId": "jwt7 (local, not committed: target/runs/jwt7)",
+  "date": "2026-12-25",
+  "candidateCommits": {
+    "microprofile-tck_base": "14033e7759dd140929d8a251097756d20e3038b0",
+    "jwt_base": "a02029aa146b4fc132302f044bf562c5da769b85",
+    "rest_base": "c85f8da60290d1e0d6b1703691ac14a5acad4610",
+    "note": "The candidate changes sit on these bases; the delivery commits are named on the issue."
+  },
+  "toolchain": {
+    "platform": "Windows 11",
+    "java": "Oracle JDK 25+37-LTS",
+    "maven": "4.0.0-rc-7 wrapper",
+    "python": "3.15.2",
+    "guicedee": "2.9.0-SNAPSHOT (local build)",
+    "lane": "JPMS with the Guiced CDI bridge (prepare_jpms.py --suite jwt --with-cdi)"
+  },
+  "keyFixtureOrigin": "Disposable keys and tokens that ship inside the official TCK JAR (privateKey*.pem, publicKey*.pem, *.jwk, Token*.json); nothing generated outside it",
+  "apiVersion": {
+    "jwt-2.1": "org.eclipse.microprofile.jwt:microprofile-jwt-auth-tck:2.1:tests, SHA-256 fa4648a58beeba1ea1d4d4eb28e7d9578e7fee23fc7654b399be72c10a28886d (MicroProfile 7.1 target)",
+    "jwt": "microprofile-jwt-auth-tck:2.2:tests (diagnostic lane, matches the Guiced API wrapper that embeds 2.2.1)"
+  },
+  "command": "python scripts/run_tcks.py --suite jwt --suite jwt-2.1 --jobs 2 --with-cdi --isolate-suite jwt --isolate-suite jwt-2.1 --class-timeout 240 --class-jobs 2 --port-base 31000 --run-id jwt7 --jvm-args-file target/jpms-jwt-with-cdi/jvm.args",
+  "suites": {
+    "jwt-2.1": {
+      "status": "BLOCKED_NO_RESULTS",
+      "counts": {
+        "passed": 200,
+        "failed": 0,
+        "skipped": 0
+      },
+      "selectedClasses": 49,
+      "elapsedSeconds": 308.04,
+      "classResults": [
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.config.ECPublicKeyAsJWKLocationTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.config.ECPublicKeyAsPEMLocationTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.config.ECPublicKeyAsPEMTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.config.IssValidationFailTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.config.IssValidationTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.config.PublicKeyAsBase64JWKTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.config.PublicKeyAsFileLocationURLTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.config.PublicKeyAsJWKLocationTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.config.PublicKeyAsJWKLocationURLTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 2,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.config.PublicKeyAsJWKSLocationTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.config.PublicKeyAsJWKSTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.config.PublicKeyAsJWKTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.config.PublicKeyAsPEMLocationTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.config.PublicKeyAsPEMLocationURLTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 2,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.config.PublicKeyAsPEMTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.config.TokenAsCookieIgnoredTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 2,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.config.TokenAsCookieTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.config.jwe.PrivateKeyAsJWKClasspathTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.config.jwe.PrivateKeyAsJWKSClasspathTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.config.jwe.PrivateKeyAsPEMClasspathTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.container.ejb.EjbTest",
+          "status": "BLOCKED_NO_RESULTS",
+          "counts": {
+            "passed": 0,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.container.jacc.SubjectTest",
+          "status": "BLOCKED_NO_RESULTS",
+          "counts": {
+            "passed": 0,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.container.jaxrs.ApplicationScopedInjectionTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 3,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.container.jaxrs.AudArrayValidationTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.container.jaxrs.AudValidationBadAudTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.container.jaxrs.AudValidationMissingAudTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.container.jaxrs.AudValidationTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.container.jaxrs.ClaimValueInjectionTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 19,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.container.jaxrs.CookieTokenTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 5,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.container.jaxrs.EmptyTokenTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 3,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.container.jaxrs.InvalidTokenTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 4,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.container.jaxrs.JsonValueInjectionTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 21,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.container.jaxrs.PrimitiveInjectionTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 11,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.container.jaxrs.PrincipalInjectionTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.container.jaxrs.ProviderInjectionTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 21,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.container.jaxrs.RequiredClaimsTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 11,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.container.jaxrs.RolesAllowedTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 15,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.container.jaxrs.RsaKeySignatureTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.container.jaxrs.TokenAgeTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 2,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.container.jaxrs.UnsecuredPingTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.container.jaxrs.jwe.DecryptKeyAlgorithmDefaultTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 2,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.container.jaxrs.jwe.RolesAllowedSignEncryptRsaOaep256Test",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 2,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.container.jaxrs.jwe.RolesAllowedSignEncryptRsaOaepTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 2,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.container.jaxrs.jwe.RolesAllowedSignEncryptTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 14,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.container.servlet.ServletTest",
+          "status": "BLOCKED_NO_RESULTS",
+          "counts": {
+            "passed": 0,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.util.TokenUtilsEncryptTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 9,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.util.TokenUtilsExtraTest",
+          "status": "BLOCKED_NO_RESULTS",
+          "counts": {
+            "passed": 0,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.util.TokenUtilsSignEncryptTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 8,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.util.TokenUtilsTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 18,
+            "failed": 0,
+            "skipped": 0
+          }
+        }
+      ],
+      "nonPassing": []
+    },
+    "jwt": {
+      "status": "FAILED",
+      "counts": {
+        "passed": 206,
+        "failed": 4,
+        "skipped": 0
+      },
+      "selectedClasses": 47,
+      "elapsedSeconds": 311.3,
+      "classResults": [
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.config.ECPublicKeyAsJWKLocationTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.config.ECPublicKeyAsPEMLocationTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.config.ECPublicKeyAsPEMTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.config.IssValidationFailTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.config.IssValidationTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.config.PublicKeyAsBase64JWKTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.config.PublicKeyAsFileLocationURLTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.config.PublicKeyAsJWKLocationTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.config.PublicKeyAsJWKLocationURLTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 2,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.config.PublicKeyAsJWKSLocationTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.config.PublicKeyAsJWKSTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.config.PublicKeyAsJWKTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.config.PublicKeyAsPEMLocationTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.config.PublicKeyAsPEMLocationURLTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 2,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.config.PublicKeyAsPEMTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.config.RsaAndEcSignatureAlgorithmTest",
+          "status": "FAILED",
+          "counts": {
+            "passed": 0,
+            "failed": 2,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.config.TokenAsCookieIgnoredTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 2,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.config.TokenAsCookieTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.config.jwe.PrivateKeyAsJWKClasspathTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.config.jwe.PrivateKeyAsJWKSClasspathTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.config.jwe.PrivateKeyAsPEMClasspathTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.container.jaxrs.ApplicationScopedInjectionTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 3,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.container.jaxrs.AudArrayValidationTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.container.jaxrs.AudValidationBadAudTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.container.jaxrs.AudValidationMissingAudTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.container.jaxrs.AudValidationTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.container.jaxrs.ClaimValueInjectionTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 19,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.container.jaxrs.CookieTokenTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 5,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.container.jaxrs.EmptyTokenTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 3,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.container.jaxrs.InvalidTokenTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 4,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.container.jaxrs.JsonValueInjectionTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 21,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.container.jaxrs.PrimitiveInjectionTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 11,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.container.jaxrs.PrincipalInjectionTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.container.jaxrs.ProviderInjectionTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 21,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.container.jaxrs.RequiredClaimsTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 11,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.container.jaxrs.RolesAllowedTest",
+          "status": "FAILED",
+          "counts": {
+            "passed": 15,
+            "failed": 1,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.container.jaxrs.RsaKeySignatureTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.container.jaxrs.TokenAgeTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 2,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.container.jaxrs.UnsecuredPingTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.container.jaxrs.jwe.DecryptKeyAlgorithmDefaultTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 2,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.container.jaxrs.jwe.RolesAllowedSignEncryptRsaOaep256Test",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 2,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.container.jaxrs.jwe.RolesAllowedSignEncryptRsaOaepTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 2,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.container.jaxrs.jwe.RolesAllowedSignEncryptTest",
+          "status": "FAILED",
+          "counts": {
+            "passed": 14,
+            "failed": 1,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.util.TokenUtilsEncryptTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 9,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.util.TokenUtilsExtraTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 6,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.util.TokenUtilsSignEncryptTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 8,
+            "failed": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "selectedClass": "org.eclipse.microprofile.jwt.tck.util.TokenUtilsTest",
+          "status": "PASSED_DIAGNOSTIC",
+          "counts": {
+            "passed": 18,
+            "failed": 0,
+            "skipped": 0
+          }
+        }
+      ],
+      "nonPassing": [
+        {
+          "class": "org.eclipse.microprofile.jwt.tck.config.RsaAndEcSignatureAlgorithmTest",
+          "test": "testES256Token",
+          "status": "failed",
+          "message": "expected [200] but found [401]"
+        },
+        {
+          "class": "org.eclipse.microprofile.jwt.tck.config.RsaAndEcSignatureAlgorithmTest",
+          "test": "testRS256Token",
+          "status": "failed",
+          "message": "expected [200] but found [401]"
+        },
+        {
+          "class": "org.eclipse.microprofile.jwt.tck.container.jaxrs.RolesAllowedTest",
+          "test": "testNeedsGroup1Mapping",
+          "status": "failed",
+          "message": "expected [200] but found [403]"
+        },
+        {
+          "class": "org.eclipse.microprofile.jwt.tck.container.jaxrs.jwe.RolesAllowedSignEncryptTest",
+          "test": "testNeedsGroup1Mapping",
+          "status": "failed",
+          "message": "expected [200] but found [403]"
+        }
+      ]
+    }
+  },
+  "dispositions": {
+    "jwt-2.1 EjbTest, SubjectTest, ServletTest": "BLOCKED_NO_RESULTS: container integration classes outside the official base suite; the base suite XML does not list them and no method matches its groups",
+    "jwt-2.1 TokenUtilsExtraTest": "BLOCKED_NO_RESULTS: every method is in the utils-extra group that the official base suite excludes",
+    "jwt RolesAllowedTest.testNeedsGroup1Mapping, RolesAllowedSignEncryptTest.testNeedsGroup1Mapping": "FAILED (403 for 200): ee-security group, needs container role mapping; outside the 2.1 base suite and the target",
+    "jwt RsaAndEcSignatureAlgorithmTest (2 methods)": "FAILED (401): the upstream 2.2 WAR does not package rs256es256.jwk, which its key location names, so no implementation can resolve it in a separate runtime; the Guiced key parser parses that JWKS file into the RS256 and ES256 keys when read directly. Candidate TCK fixture defect, not yet reported upstream",
+    "key location URL tests (PublicKeyAs{PEM,JWK}LocationURLTest)": "Pass with guicedee.rest.blocking=worker; they time out on the default event-loop dispatch because the resource method calls its own server"
+  },
+  "gaps": [
+    "Windows local lane; the Linux/WSL lane was not run (WSL has no 2.9.0-SNAPSHOT artifacts)",
+    "Per-class isolated results are PASSED_DIAGNOSTIC, which carries no certification credit under the runner's rules; the aggregate gate stays BLOCKED",
+    "Raw logs and Surefire XML are in target/runs/jwt7 on the run host and are not committed"
+  ],
+  "moduleTests": "com.guicedee:jwt unit and integration tests: 46 run, 0 failures, including the Docker Keycloak JWKS rotation and integration tests (mvn test, 2026-12-25)"
+}
