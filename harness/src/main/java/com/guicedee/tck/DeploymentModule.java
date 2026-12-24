@@ -47,6 +47,19 @@ final class DeploymentModule {
                 Files.copy(descriptor, output);
                 output.closeEntry();
             }
+            // Suites whose deployments keep files in the root META-INF of a WAR, such as the MicroProfile OpenAPI
+            // static document and its configuration, name them here. The files become resources of the module.
+            if (war) {
+                for (String resource : System.getProperty("tck.deployment.war.root.resources", "").split(",")) {
+                    String name = resource.trim();
+                    Path file = name.isEmpty() ? null : root.resolve(name).normalize();
+                    if (file != null && file.startsWith(root) && Files.isRegularFile(file) && deployment.entries.add(name)) {
+                        output.putNextEntry(new JarEntry(name));
+                        Files.copy(file, output);
+                        output.closeEntry();
+                    }
+                }
+            }
             for (int i = 0; i < sources.size(); i++) {
                 Path source = sources.get(i);
                 Path overflow = directory.resolve("resources-" + i);

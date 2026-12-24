@@ -39,6 +39,17 @@ def deployment_arguments(suite, roots, in_memory_telemetry=False):
     if suite == 'cdi-lite':
         arguments.append('-Dtck.deployment.support=com.guicedee.tck.porting.GuicedEEBeans')
         properties.append('tck.cdi.parameters')
+    if suite == 'openapi':
+        # The official deployments keep mp.openapi.* settings and the static document in the WAR root META-INF.
+        arguments.append('-Dtck.deployment.war.root.resources=' + ','.join([
+            'META-INF/microprofile-config.properties', 'META-INF/openapi.yaml',
+            'META-INF/openapi.yml', 'META-INF/openapi.json',
+        ]))
+        # ModelConstructionTest asserts with Hamcrest, and the suite is driven by TestNG inside the deployment.
+        arguments.append('-Dtck.deployment.support=' + ','.join([
+            'org.hamcrest.Matcher', 'org.jboss.arquillian.testng.Arquillian',
+            'org.jboss.shrinkwrap.api.Archive', 'org.testng.ITestResult',
+        ]))
     if suite == 'config':
         # Negative deployments can omit Arquillian auxiliaries while still containing test classes.
         arguments.append('-Dtck.deployment.support=' + ','.join([
