@@ -36,8 +36,8 @@ the approved target (base groups and exclusions kept, full-suite EE container in
   from the official 2.2 tests JAR into the deployment module (`tck.deployment.test.resources`). Upstream artifacts are not altered and the
   gap is not reported upstream. Note for the eventual TCK submission: the official WAR alone does not carry that file, and these two methods depend on the
   harness supplying it.
-- `PublicKeyAs{PEM,JWK}LocationURLTest` call their own server from a resource method. The lane sets `guicedee.rest.blocking=worker`, an opt-in
-  REST key. See the REST dispatch note in the issue evidence.
+- `PublicKeyAs{PEM,JWK}LocationURLTest` call their own server from a resource method. Guiced REST dispatches by return type by default
+  (RestServices `2b39400`), so the lane sets no `guicedee.rest.blocking` option and the classes pass. See the rerun section below.
 
 ## Inputs that are not published
 
@@ -49,3 +49,21 @@ tests), and `com.guicedee:rest` at `9680987` ran 116 with 0 failures.
 
 Gaps: Windows local lane only, no Linux/WSL lane and no hosted CI. Raw logs and Surefire XML are not committed. Their SHA-256 values, through the
 hash of each `result.json` (which lists every raw file's hash), are in the JSON.
+
+## Rerun without `guicedee.rest.blocking` (runs `jwt9-21` and `jwt9-22`)
+
+Local, 2026-12-25, same toolchain and method as above. Candidates, each exported with `git archive` from its pushed SHA: RestServices `2b39400dee40e189056019c05752cdf3954fb5b6`
+(return-type dispatch by default), microprofile-jwt `67c09bb473df5159e039fd328bcf500ccc5503b9`, MicroProfile-TCK `4985e4b949128e02c6c700cd8000614fa6fbbf22`
+(the lane no longer passes `-Dguicedee.rest.blocking=worker`; `jvm.args` has no such option). Guiced 2.9.0-SNAPSHOT; `resteasy-core` rebuilt from Services origin/master
+`fcc04c07` (`Libraries/resteasy-core`, version bumped only) in the private layer.
+
+| Suite | Status | Passed | Failed | Skipped | Elapsed (s) | `result.json` SHA-256 |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| jwt-2.1 | PASSED_DIAGNOSTIC, suite gate PASS | 200 | 0 | 0 | 263.72 | `cc1d8c33f21092cc011d48bb28423eed8483d69b7283766a8678ad7df3f66a26` |
+| jwt 2.2 diagnostic | FAILED, suite gate BLOCKED | 208 | 2 | 0 | 304.11 | `b50455d27bedfe97250c22609791f309f3521ea1c67c55343af434761967542f` |
+
+The counts equal `jwt8-21` and `jwt8-22`. `PublicKeyAsFileLocationURLTest`, `PublicKeyAsJWKLocationURLTest` and `PublicKeyAsPEMLocationURLTest` passed (1, 2 and 2 methods) without the override.
+The two failures are the unchanged `RolesAllowedTest.testNeedsGroup1Mapping` and `RolesAllowedSignEncryptTest.testNeedsGroup1Mapping` (403 for 200, `ee-security`).
+`rest-2.9.0-SNAPSHOT.jar` SHA-256 `bb3280f7d92e9be9e8dc681a512d6a3f2a247f50796f15a604d7a707af6a8b67`, `jwt-2.9.0-SNAPSHOT.jar` `d01914b8116a282f784f66b155071ba9f695e17ebe3e2f78d317d4b2ec144014`,
+`resteasy-core-2.9.0-SNAPSHOT.jar` `3abced1c1b1280b92fa68cb72d410e7d0eaadecd7d326c86e73418c10519adae`, `jvm.args` `10b69486b74b8688365f3fdaf29d5cc54f4deeb713ca72cb49a14a79f60b3a29`.
+RestServices ran 127 tests with 0 failures and microprofile-jwt 46 with 0 failures in the same private layer. The tables above remain the `jwt8` records; they are not regenerated.

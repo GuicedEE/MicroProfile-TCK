@@ -952,7 +952,7 @@
     "jwt-2.1 TokenUtilsExtraTest": "EXCLUDED_BY_OFFICIAL_SUITE: all 6 methods are in utils-extra, which the official base suite excludes",
     "jwt RolesAllowedTest.testNeedsGroup1Mapping, RolesAllowedSignEncryptTest.testNeedsGroup1Mapping": "FAILED (403 for 200): ee-security group, needs container role mapping; outside the 2.1 base suite and the target; the 2.2 diagnostic selection is preserved so they stay reported as failures",
     "jwt RsaAndEcSignatureAlgorithmTest (2 methods)": "PASSED in run jwt8-22. The upstream archive does not add /rs256es256.jwk; the harness now copies that public fixture, unchanged, from the official tests JAR (tck.deployment.test.resources) as an embedded container with a flat classpath would expose it. Without it the methods fail with 401 (run jwt7).",
-    "key location URL tests (PublicKeyAs{PEM,JWK}LocationURLTest)": "Pass with guicedee.rest.blocking=worker set by the lane; opt-in, not the REST default. On the event loop they hang because the resource method calls its own server."
+    "key location URL tests (PublicKeyAs{PEM,JWK}LocationURLTest)": "Pass without any guicedee.rest.blocking option (runs jwt9-21 and jwt9-22, RestServices 2b39400, TCK 4985e4b): Guiced REST dispatches non-Uni/Future methods to workers by default. Runs jwt8-* set guicedee.rest.blocking=worker because the default then ran every method on the event loop, where the resource method calling its own server hangs."
   },
   "inputsNotPublished": [
     "com.guicedee.services:resteasy-core:2.9.0-SNAPSHOT is not published and is not in ~/.m2; it was built from Services origin/master d7070431 (Libraries/resteasy-core) with only the version bumped from 2.8.0 to 2.9.0-SNAPSHOT.",
