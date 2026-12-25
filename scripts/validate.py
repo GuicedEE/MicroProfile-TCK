@@ -53,7 +53,11 @@ def main():
         if name=='cdi-lite':
             assert 'cdi-lite-tck-suite-10.0.1.xml' in text
         else:
-            expected={suite['factory'].replace('.','/')+'.java'} if suite.get('factory') else {c['name'].replace('.','/')+'.java' for c in inventory['candidateClasses']}
+            dispositions=suite.get('applicability',[])
+            known={c['name'] for c in inventory['candidateClasses']}
+            assert all(e['class'] in known and e['disposition'] and e['reason'] and e['group'] for e in dispositions),(name,'applicability entry is incomplete or names an unknown class')
+            assert len({e['class'] for e in dispositions})==len(dispositions),(name,'duplicate applicability entry')
+            expected={suite['factory'].replace('.','/')+'.java'} if suite.get('factory') else {c['name'].replace('.','/')+'.java' for c in inventory['candidateClasses'] if c['name'] not in {e['class'] for e in dispositions}}
             selected={e.text for e in tree.findall('.//{*}includes/{*}include')}
             assert expected and selected==expected,(name,'test selection differs from inventory')
         if suite.get('factory'):

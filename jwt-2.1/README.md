@@ -7,8 +7,8 @@ Guiced runtime: `com.guicedee:jwt`. Engine: testng.
 This is the platform lane for the MicroProfile 7.1 target, which requires JWT 2.1. The [jwt](../jwt/README.md) module keeps
 the JWT 2.2 diagnostic result separately.
 
-Selection: the classes and groups of the JAR's own `suites/tck-base-suite.xml`. The module lists the same 46 classes,
-includes the groups `arquillian`, `utils`, `jwt`, `jaxrs`, `cdi`, `cdi-json`, `cdi-provider` and `config`, and excludes
+Selection: the classes and groups of the JAR's own `suites/tck-base-suite.xml`, less the one class that the suite itself
+excludes (see the applicability dispositions below). The module lists 45 classes, includes the groups `arquillian`, `utils`, `jwt`, `jaxrs`, `cdi`, `cdi-json`, `cdi-provider` and `config`, and excludes
 `utils-extra`. The `ee-security` group, which needs container role mapping, is outside the base suite and the target. A
 class filter such as `-Dtest=...` keeps the group selection, so each class can also run on its own.
 
@@ -25,8 +25,20 @@ public key location tests, call their own server over HTTP from a resource metho
 the Vert.x event loop by default, which cannot serve that nested request, so this mode moves blocking methods to workers.
 `--isolate-suite` is still advised so that a hung class ends at the class deadline instead of the whole suite.
 
-Four classes of the selection report no results by design: `EjbTest`, `SubjectTest` and `ServletTest` test container
-integration that is not in the base suite, and every method of `TokenUtilsExtraTest` is in the excluded `utils-extra` group.
-The inventory lists them as candidates, so the run records them as `BLOCKED_NO_RESULTS` and the suite gate stays blocked.
+Four inventoried classes select no methods under the official base selection. They are recorded as explicit applicability
+dispositions in the `applicability` entries of [matrix.json](../matrix.json). The runner does not execute them, copies the
+dispositions into the suite result and the run `SUMMARY.md`, and never counts them as passes. `validate.py` rejects an entry
+that is incomplete or names an unknown class.
+
+| Class | Methods | Disposition | Reason |
+| --- | ---: | --- | --- |
+| `EjbTest` | 3 | `NOT_APPLICABLE_OPTIONAL_CONTAINER` | Group `ejb-optional`. Not in the base suite. The full suite runs it only as optional EJB container integration. |
+| `SubjectTest` | 1 | `NOT_APPLICABLE_OPTIONAL_CONTAINER` | Group `jacc-optional`. Not in the base suite. Optional JACC integration. |
+| `ServletTest` | 2 | `NOT_APPLICABLE_OPTIONAL_CONTAINER` | Group `servlet-optional`. Not in the base suite. Optional Servlet container integration. |
+| `TokenUtilsExtraTest` | 6 | `EXCLUDED_BY_OFFICIAL_SUITE` | The base suite lists the class but excludes its group `utils-extra`, which carries all 6 methods. |
+
+These dispositions follow the approved target, which keeps the base groups and exclusions and places full-suite EE container
+integrations outside it. They do not change that scope. Running the optional groups would need a different, maintainer-approved
+target.
 
 Blocked, skipped and unobserved tests do not count as passes.

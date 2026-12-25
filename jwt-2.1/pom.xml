@@ -116,10 +116,6 @@
             <include>org/eclipse/microprofile/jwt/tck/util/TokenUtilsTest.java</include>
             <include>org/eclipse/microprofile/jwt/tck/util/TokenUtilsEncryptTest.java</include>
             <include>org/eclipse/microprofile/jwt/tck/util/TokenUtilsSignEncryptTest.java</include>
-            <include>org/eclipse/microprofile/jwt/tck/util/TokenUtilsExtraTest.java</include>
-            <include>org/eclipse/microprofile/jwt/tck/container/ejb/EjbTest.java</include>
-            <include>org/eclipse/microprofile/jwt/tck/container/jacc/SubjectTest.java</include>
-            <include>org/eclipse/microprofile/jwt/tck/container/servlet/ServletTest.java</include>
             <include>org/eclipse/microprofile/jwt/tck/container/jaxrs/UnsecuredPingTest.java</include>
             <include>org/eclipse/microprofile/jwt/tck/container/jaxrs/RequiredClaimsTest.java</include>
             <include>org/eclipse/microprofile/jwt/tck/container/jaxrs/ClaimValueInjectionTest.java</include>

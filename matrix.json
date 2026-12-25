@@ -52,7 +52,37 @@
       "engine": "testng",
       "category": "platform",
       "classifier": "tests",
-      "runtimeGroup": "com.guicedee"
+      "runtimeGroup": "com.guicedee",
+      "applicability": [
+        {
+          "class": "org.eclipse.microprofile.jwt.tck.container.ejb.EjbTest",
+          "disposition": "NOT_APPLICABLE_OPTIONAL_CONTAINER",
+          "group": "ejb-optional",
+          "methods": 3,
+          "reason": "Optional EJB container integration. The class is not in the official base suite; the official full suite runs it only in the extended-tests group ejb-optional. Guiced provides no EJB container."
+        },
+        {
+          "class": "org.eclipse.microprofile.jwt.tck.container.jacc.SubjectTest",
+          "disposition": "NOT_APPLICABLE_OPTIONAL_CONTAINER",
+          "group": "jacc-optional",
+          "methods": 1,
+          "reason": "Optional JACC integration. The class is not in the official base suite; the official full suite runs it only in the extended-tests group jacc-optional. Guiced provides no JACC policy provider."
+        },
+        {
+          "class": "org.eclipse.microprofile.jwt.tck.container.servlet.ServletTest",
+          "disposition": "NOT_APPLICABLE_OPTIONAL_CONTAINER",
+          "group": "servlet-optional",
+          "methods": 2,
+          "reason": "Optional Servlet container integration. The class is not in the official base suite; the official full suite runs it only in the extended-tests group servlet-optional. Guiced is not a Servlet container."
+        },
+        {
+          "class": "org.eclipse.microprofile.jwt.tck.util.TokenUtilsExtraTest",
+          "disposition": "EXCLUDED_BY_OFFICIAL_SUITE",
+          "group": "utils-extra",
+          "methods": 6,
+          "reason": "The official base suite lists this class but excludes its group utils-extra, and all 6 methods carry that group, so the official selection runs none of them."
+        }
+      ]
     },
     {
       "id": "openapi",

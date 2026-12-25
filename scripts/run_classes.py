@@ -22,9 +22,14 @@ def selections(suite, inventory):
     return [suite['factory']] if suite.get('factory') else sorted(c['name'] for c in inventory['candidateClasses'])
 
 
+def not_applicable_classes(suite):
+    """Classes recorded in the matrix as outside the official selection, each with a stated disposition."""
+    return {entry['class'] for entry in suite.get('applicability', [])}
+
+
 def selection_candidates(suite,inventory):
     if suite['id']=='cdi-lite': return sorted(c['name'] for c in inventory['candidateClasses'])
-    return selections(suite,inventory)
+    return [name for name in selections(suite,inventory) if name not in not_applicable_classes(suite)]
 
 
 def split_cdi_xml(source,classes,directory):
@@ -92,6 +97,7 @@ def aggregate(suite, rows, elapsed):
     return dict(id=suite['id'],status=status,exitCode=int(status!='PASSED_DIAGNOSTIC'),elapsedSeconds=round(elapsed,2),
                 counts=counts,cases=cases,issues=issues,command=[r['command'] for r in rows],
                 executionMode='separate-class-processes',selectedClasses=[r['selectedClass'] for r in rows],
+                applicability=list(suite.get('applicability',[])),
                 classResults=[{k:r[k] for k in ['selectedClass','status','exitCode','counts','elapsedSeconds']} for r in rows])
 
 

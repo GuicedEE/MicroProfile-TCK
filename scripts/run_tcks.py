@@ -369,6 +369,12 @@ def write_run_summary(run, suites, rows, omitted=(), stackwalker_diagnostic=Fals
         counts = row['counts']
         lines.append(f"| {row['id']} | {row['status']} | {selection.get('expected', '—')} | "
                      f"{len(row['cases'])} | {counts['passed']} | {counts['failed']} | {counts['skipped']} |")
+    for row in rows:
+        if row.get('applicability'):
+            lines += ['', f"Applicability dispositions for {row['id']} (not executed, never counted as passes):", '',
+                      '| Class | Disposition | Group | Methods | Reason |', '| --- | --- | --- | ---: | --- |']
+            lines += [f"| {e['class']} | {e['disposition']} | {e['group']} | {e['methods']} | {e['reason']} |"
+                      for e in row['applicability']]
     lines += ['', '`PASSED_DIAGNOSTIC` carries no certification credit.', '',
               'Per-test records, failure signatures, commands and raw XML/logs are retained with the run evidence.', '']
     summary = '\n'.join(lines)
