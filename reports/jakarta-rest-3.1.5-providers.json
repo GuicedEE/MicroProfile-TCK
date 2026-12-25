@@ -1,240 +1,32 @@
 {
- "runId": "rest-final3",
+ "runId": "rest-final5",
  "label": "local run, not CI",
  "platform": "Windows 11 Pro 10.0.26300, Java(TM) SE Runtime Environment 25+37-LTS, Maven 4.0.0-rc-7 wrapper, Python 3.15.2",
  "selection": "Core Profile 10.0.1 rest-tck-suite (ee.jakarta.tck.coreprofile.rs.CoreProfileRestTCKSuite) over Jakarta REST TCK 3.1.5",
  "totals": {
   "tests": 2654,
-  "passed": 2342,
-  "failed": 180,
+  "passed": 2502,
+  "failed": 20,
   "skipped": 132
  },
  "source": {
-  "rest": "86b2905cdd515a2222f42d9fcd792e58f4e6f193",
-  "harness": "microprofile-tck 55431f23dd5f55d855e8f47d63a43ebf878cd9a8 plus two uncommitted local scratch patches (Windows tmpdir argument skip, retained runtime logs); not pushed",
+  "rest": "9f187af59a975086251f38a844c38540b24793d6",
+  "harness": "microprofile-tck 55431f23dd5f55d855e8f47d63a43ebf878cd9a8 plus two uncommitted local scratch patches (Windows tmpdir argument skip, retained runtime logs), with the SeBootstrapIT include removed from jakarta-rest/pom.xml as in aafa4c9; the official suite selection still runs the SeBootstrap class",
   "services": "fcc04c070d876e3c5a4b2849f037160fdbc8022d with uncommitted version bumps; resteasy-core 2.9.0-SNAPSHOT built locally",
-  "guiced": "2.9.0-SNAPSHOT private layer; rest jar sha256 e8f604172241bb3709797e0a4856a5b265631c85c287372c02608ef6aa73af86 built from git archive of the rest commit"
+  "guiced": "2.9.0-SNAPSHOT private layer; rest jar sha256 eec1ab820d653b3aa7514cd0bc957556ba9bfc55e3858c3573fab8f6f0180eda built from git archive of the rest commit"
  },
  "upstreamArtifacts": {
   "jakarta-restful-ws-tck-3.1.5.jar": "575f8dbd7e905ebd8d9f43a940e5726267106256f799bdcea2721f50c26cad5d",
   "rest-tck-suite-10.0.1.jar": "cbee185aba10cd5a74944eaba39e2725bb4cfc96c6c40ec350af3a01b2848af1"
  },
  "rawResults": {
-  "TEST-ee.jakarta.tck.coreprofile.rs.CoreProfileRestTCKSuite.xml": "20180507880b3de0bbfdcaa6eeea6ca07466c9d2a96b164a83609f53e173aec5"
+  "TEST-ee.jakarta.tck.coreprofile.rs.CoreProfileRestTCKSuite.xml": "eb1e0be1eb48d69af24ef8096dade71fb723edc78f3c342ccaabb3c3299d4a40"
  },
  "dispositions": [
   {
-   "gap": "interceptors",
+   "gap": "sebootstrap-excluded",
    "reasons": [
-    "ReaderInterceptor and WriterInterceptor chains are not implemented"
-   ],
-   "count": 44,
-   "tests": [
-    "ee.rs.ext.interceptor.clientwriter.interceptorcontext.JAXRSClientIT#getMediaTypeTest",
-    "ee.rs.ext.interceptor.containerreader.interceptorcontext.JAXRSClientIT#getGenericTypeTest",
-    "ee.rs.ext.interceptor.containerreader.interceptorcontext.JAXRSClientIT#getMediaTypeTest",
-    "ee.rs.ext.interceptor.containerreader.interceptorcontext.JAXRSClientIT#getPropertyIsNullTest",
-    "ee.rs.ext.interceptor.containerreader.interceptorcontext.JAXRSClientIT#getPropertyNamesIsReadOnlyTest",
-    "ee.rs.ext.interceptor.containerreader.interceptorcontext.JAXRSClientIT#getPropertyNamesTest",
-    "ee.rs.ext.interceptor.containerreader.interceptorcontext.JAXRSClientIT#getTypeTest",
-    "ee.rs.ext.interceptor.containerreader.interceptorcontext.JAXRSClientIT#removePropertyTest",
-    "ee.rs.ext.interceptor.containerreader.interceptorcontext.JAXRSClientIT#setAnnotationsNullThrowsNPETest",
-    "ee.rs.ext.interceptor.containerreader.interceptorcontext.JAXRSClientIT#setAnnotationsTest",
-    "ee.rs.ext.interceptor.containerreader.interceptorcontext.JAXRSClientIT#setGenericTypeTest",
-    "ee.rs.ext.interceptor.containerreader.interceptorcontext.JAXRSClientIT#setMediaTypeTest",
-    "ee.rs.ext.interceptor.containerreader.interceptorcontext.JAXRSClientIT#setPropertyNullTest",
-    "ee.rs.ext.interceptor.containerreader.interceptorcontext.JAXRSClientIT#setPropertyTest",
-    "ee.rs.ext.interceptor.containerreader.interceptorcontext.JAXRSClientIT#setTypeTest",
-    "ee.rs.ext.interceptor.containerreader.readerinterceptorcontext.JAXRSClientIT#getHeadersHeadersSetTest",
-    "ee.rs.ext.interceptor.containerreader.readerinterceptorcontext.JAXRSClientIT#getHeadersIsMutableTest",
-    "ee.rs.ext.interceptor.containerreader.readerinterceptorcontext.JAXRSClientIT#getHeadersOperationOnlyTest",
-    "ee.rs.ext.interceptor.containerreader.readerinterceptorcontext.JAXRSClientIT#proceedThrowsIOExceptionTest",
-    "ee.rs.ext.interceptor.containerreader.readerinterceptorcontext.JAXRSClientIT#proceedThrowsWebApplicationExceptionTest",
-    "ee.rs.ext.interceptor.containerreader.readerinterceptorcontext.JAXRSClientIT#setInputStreamTest",
-    "ee.rs.ext.interceptor.containerwriter.interceptorcontext.JAXRSClientIT#getAnnotationsTest",
-    "ee.rs.ext.interceptor.containerwriter.interceptorcontext.JAXRSClientIT#getGenericTypeTest",
-    "ee.rs.ext.interceptor.containerwriter.interceptorcontext.JAXRSClientIT#getMediaTypeTest",
-    "ee.rs.ext.interceptor.containerwriter.interceptorcontext.JAXRSClientIT#getPropertyIsNullTest",
-    "ee.rs.ext.interceptor.containerwriter.interceptorcontext.JAXRSClientIT#getPropertyNamesIsReadOnlyTest",
-    "ee.rs.ext.interceptor.containerwriter.interceptorcontext.JAXRSClientIT#getPropertyNamesTest",
-    "ee.rs.ext.interceptor.containerwriter.interceptorcontext.JAXRSClientIT#getTypeTest",
-    "ee.rs.ext.interceptor.containerwriter.interceptorcontext.JAXRSClientIT#removePropertyTest",
-    "ee.rs.ext.interceptor.containerwriter.interceptorcontext.JAXRSClientIT#setAnnotationsNullThrowsNPETest",
-    "ee.rs.ext.interceptor.containerwriter.interceptorcontext.JAXRSClientIT#setAnnotationsTest",
-    "ee.rs.ext.interceptor.containerwriter.interceptorcontext.JAXRSClientIT#setGenericTypeTest",
-    "ee.rs.ext.interceptor.containerwriter.interceptorcontext.JAXRSClientIT#setMediaTypeTest",
-    "ee.rs.ext.interceptor.containerwriter.interceptorcontext.JAXRSClientIT#setPropertyNullTest",
-    "ee.rs.ext.interceptor.containerwriter.interceptorcontext.JAXRSClientIT#setPropertyTest",
-    "ee.rs.ext.interceptor.containerwriter.interceptorcontext.JAXRSClientIT#setTypeTest",
-    "ee.rs.ext.interceptor.containerwriter.writerinterceptorcontext.JAXRSClientIT#getHeadersIsMutableTest",
-    "ee.rs.ext.interceptor.containerwriter.writerinterceptorcontext.JAXRSClientIT#getHeadersOperationOnlyTest",
-    "ee.rs.ext.interceptor.containerwriter.writerinterceptorcontext.JAXRSClientIT#getHeadersTest",
-    "ee.rs.ext.interceptor.containerwriter.writerinterceptorcontext.JAXRSClientIT#getOutputStreamTest",
-    "ee.rs.ext.interceptor.containerwriter.writerinterceptorcontext.JAXRSClientIT#proceedThrowsIOExceptionTest",
-    "ee.rs.ext.interceptor.containerwriter.writerinterceptorcontext.JAXRSClientIT#proceedThrowsWebApplicationExceptionTest",
-    "ee.rs.ext.interceptor.containerwriter.writerinterceptorcontext.JAXRSClientIT#setEntityTest",
-    "ee.rs.ext.interceptor.containerwriter.writerinterceptorcontext.JAXRSClientIT#setOutputStreamTest"
-   ]
-  },
-  {
-   "gap": "entity-providers",
-   "reasons": [
-    "Application-provided JSON-B context for a writer",
-    "Custom client/server reader and writer for Date",
-    "Entity written by a custom MessageBodyWriter",
-    "Generic and class-typed entity providers are not implemented",
-    "Generic and null entity providers are not implemented",
-    "MessageBodyReader/MessageBodyWriter selection and the standard entity providers (Source, XML, form maps) are not implemented",
-    "MessageBodyReader/MessageBodyWriter selection for typed entities is not implemented",
-    "MessageBodyWriter-driven media types and default error entities are not implemented",
-    "RuntimeType-constrained readers need the reader registry"
-   ],
-   "count": 39,
-   "tests": [
-    "ee.resource.java2entity.JAXRSClientIT#directClassTypeTest",
-    "ee.resource.java2entity.JAXRSClientIT#genericEntityTest",
-    "ee.resource.java2entity.JAXRSClientIT#responseDirectClassTypeTest",
-    "ee.resource.java2entity.JAXRSClientIT#responseGenericEntityTest",
-    "ee.rs.constrainedto.JAXRSClientIT#serverSideReaderIsUsedOnServerTest",
-    "ee.rs.constrainedto.JAXRSClientIT#serverSideWriterIsUsedOnServerTest",
-    "ee.rs.core.responsebuilder.JAXRSClientIT#entityObjectTest",
-    "spec.client.typedentities.JAXRSClientIT#clientMultivaluedMapReaderTest",
-    "spec.contextprovider.JsonbContextProviderIT#shouldUseApplicationProvidedJsonbInstance",
-    "spec.provider.reader.JAXRSClientIT#iterateAllAppJavaReadersTest",
-    "spec.provider.reader.JAXRSClientIT#iterateFirstAppJavaReaderTest",
-    "spec.provider.reader.JAXRSClientIT#meadiaTypeDefaultTest",
-    "spec.provider.reader.JAXRSClientIT#noEntityProviderTest",
-    "spec.provider.sort.JAXRSClientIT#contentTypeTextHmtlGotTextWildCardTest",
-    "spec.provider.sort.JAXRSClientIT#contentTypeTextPlainGotTextPlainTest",
-    "spec.provider.sort.JAXRSClientIT#contentTypeTextXmlGotTextWildCardTest",
-    "spec.provider.standard.JAXRSClientIT#byteArrayProviderTest",
-    "spec.provider.standard.JAXRSClientIT#dataSourceProviderTest",
-    "spec.provider.standard.JAXRSClientIT#fileProviderTest",
-    "spec.provider.standard.JAXRSClientIT#inputStreamProviderTest",
-    "spec.provider.standard.JAXRSClientIT#readerProviderTest",
-    "spec.provider.standard.JAXRSClientIT#sourceProviderTest",
-    "spec.provider.standard.JAXRSClientIT#streamingOutputProviderTest",
-    "spec.provider.standard.JAXRSClientIT#stringProviderTest",
-    "spec.provider.standardwithjaxrsclient.JAXRSClientIT#mapElementProviderTest",
-    "spec.provider.visibility.JAXRSClientIT#bodyReaderTest",
-    "spec.provider.visibility.JAXRSClientIT#bodyWriterTest",
-    "spec.provider.visibility.JAXRSClientIT#contextResolverTest",
-    "spec.provider.visibility.JAXRSClientIT#exceptionMapperTest",
-    "spec.provider.writer.JAXRSClientIT#responseSubClassTest",
-    "spec.provider.writer.JAXRSClientIT#supportAllTest",
-    "spec.provider.writer.JAXRSClientIT#supportAppJavaTest",
-    "spec.provider.writer.JAXRSClientIT#supportXmlByDefaultWriterTest",
-    "spec.provider.writer.JAXRSClientIT#supportXmlByXmlWriterTest",
-    "spec.resource.locator.JAXRSClientIT#checkEntityIsNotSetTest",
-    "spec.resource.responsemediatype.JAXRSClientIT#defaultErrorTest",
-    "spec.resource.responsemediatype.JAXRSClientIT#defaultResponseErrorTest",
-    "spec.resource.responsemediatype.JAXRSClientIT#mesageBodyWriterProducesTest",
-    "spec.returntype.JAXRSClientIT#genericEntityTest"
-   ]
-  },
-  {
-   "gap": "sse",
-   "reasons": [
-    "Server-sent events (Sse, SseEventSink, SseBroadcaster, SseEventSource) are not implemented"
-   ],
-   "count": 28,
-   "tests": [
-    "jaxrs21.ee.sse.sseeventsink.JAXRSClientIT#bytearrayTest",
-    "jaxrs21.ee.sse.sseeventsink.JAXRSClientIT#charTest",
-    "jaxrs21.ee.sse.sseeventsink.JAXRSClientIT#closeTest",
-    "jaxrs21.ee.sse.sseeventsink.JAXRSClientIT#datasourceTest",
-    "jaxrs21.ee.sse.sseeventsink.JAXRSClientIT#doubleTest",
-    "jaxrs21.ee.sse.sseeventsink.JAXRSClientIT#fileTest",
-    "jaxrs21.ee.sse.sseeventsink.JAXRSClientIT#inputstreamTest",
-    "jaxrs21.ee.sse.sseeventsink.JAXRSClientIT#intTest",
-    "jaxrs21.ee.sse.sseeventsink.JAXRSClientIT#multivaluedMapTest",
-    "jaxrs21.ee.sse.sseeventsink.JAXRSClientIT#readerTest",
-    "jaxrs21.ee.sse.sseeventsink.JAXRSClientIT#sseStageCheckTest",
-    "jaxrs21.ee.sse.sseeventsink.JAXRSClientIT#streamingOutputTest",
-    "jaxrs21.ee.sse.sseeventsink.JAXRSClientIT#stringTest",
-    "jaxrs21.ee.sse.sseeventsink.JAXRSClientIT#transformSourceTest",
-    "jaxrs21.ee.sse.sseeventsource.JAXRSClientIT#byteArrayTest",
-    "jaxrs21.ee.sse.sseeventsource.JAXRSClientIT#closeTest",
-    "jaxrs21.ee.sse.sseeventsource.JAXRSClientIT#connectionLostFor1500msTest",
-    "jaxrs21.ee.sse.sseeventsource.JAXRSClientIT#dataSourceTest",
-    "jaxrs21.ee.sse.sseeventsource.JAXRSClientIT#defaultWaiting1s",
-    "jaxrs21.ee.sse.sseeventsource.JAXRSClientIT#fileTest",
-    "jaxrs21.ee.sse.sseeventsource.JAXRSClientIT#inputStreamTest",
-    "jaxrs21.ee.sse.sseeventsource.JAXRSClientIT#multivaluedMapTest",
-    "jaxrs21.ee.sse.sseeventsource.JAXRSClientIT#readerTest",
-    "jaxrs21.ee.sse.sseeventsource.JAXRSClientIT#reconnectByEventMethodTest",
-    "jaxrs21.ee.sse.sseeventsource.JAXRSClientIT#stringTest",
-    "jaxrs21.ee.sse.sseeventsource.JAXRSClientIT#transformSourceTest",
-    "jaxrs21.ee.sse.sseeventsource.JAXRSClientIT#userReconnectByEventMethodTest",
-    "jaxrs21.ee.sse.sseeventsource.JAXRSClientIT#wait2Seconds"
-   ]
-  },
-  {
-   "gap": "request-filters",
-   "reasons": [
-    "ContainerRequestFilter and request context are not implemented",
-    "ContainerRequestFilter, pre-matching, DynamicFeature and interceptor/filter ordering are not implemented (only ContainerResponseFilter exists)"
-   ],
-   "count": 27,
-   "tests": [
-    "ee.rs.container.requestcontext.illegalstate.JAXRSClientIT#setEntityStreamTest",
-    "ee.rs.container.requestcontext.illegalstate.JAXRSClientIT#setMethodTest",
-    "ee.rs.container.requestcontext.illegalstate.JAXRSClientIT#setRequestUriOneUriTest",
-    "ee.rs.container.requestcontext.illegalstate.JAXRSClientIT#setRequestUriTwoUrisTest",
-    "spec.filter.dynamicfeature.JAXRSClientIT#dynamicBindingTest",
-    "spec.filter.exception.JAXRSClientIT#noNameBoundInterceptorTest",
-    "spec.filter.exception.JAXRSClientIT#throwExceptionOnInterceptorTest",
-    "spec.filter.exception.JAXRSClientIT#throwExceptionOnPostMatchingFilterTest",
-    "spec.filter.exception.JAXRSClientIT#throwExceptionOnPreMatchingFilterTest",
-    "spec.filter.exception.JAXRSClientIT#throwNoExceptionFromPostMatchingFilterFirstFromInterceptorTest",
-    "spec.filter.exception.JAXRSClientIT#throwNoExceptionFromPostMatchingFilterFirstFromPostMatchingFilterTest",
-    "spec.filter.exception.JAXRSClientIT#throwNoExceptionFromPostMatchingFilterFirstFromPreMatchingFilterTest",
-    "spec.filter.exception.JAXRSClientIT#throwSecondExceptionFromInterceptorFirstFromInterceptorTest",
-    "spec.filter.exception.JAXRSClientIT#throwSecondExceptionFromInterceptorFirstFromPostMatchingFilterTest",
-    "spec.filter.exception.JAXRSClientIT#throwSecondExceptionFromInterceptorFirstFromPreMatchingFilterTest",
-    "spec.filter.exception.JAXRSClientIT#throwSecondExceptionFromMapperFirstFromInterceptorTest",
-    "spec.filter.exception.JAXRSClientIT#throwSecondExceptionFromMapperFirstFromPostMatchingFilterTest",
-    "spec.filter.exception.JAXRSClientIT#throwSecondExceptionFromMapperFirstFromPreMatchingFilterTest",
-    "spec.filter.globalbinding.JAXRSClientIT#globalBoundResourceTest",
-    "spec.filter.globalbinding.JAXRSClientIT#nameBoundResourceTest",
-    "spec.filter.lastvalue.JAXRSClientIT#readerContextOnContainerTest",
-    "spec.filter.lastvalue.JAXRSClientIT#writerContextOnClientTest",
-    "spec.filter.lastvalue.JAXRSClientIT#writerContextOnContainerTest",
-    "spec.filter.namebinding.JAXRSClientIT#readerWriterInterceptorBoundTest",
-    "spec.filter.namebinding.JAXRSClientIT#resourceAnnotatedFirstMethodInterceptedTest",
-    "spec.filter.namebinding.JAXRSClientIT#resourceAnnotatedSecondMethodInterceptedTest",
-    "spec.filter.namebinding.JAXRSClientIT#singleInterceptorBoundTest"
-   ]
-  },
-  {
-   "gap": "provider-registry",
-   "reasons": [
-    "Providers @Context (getMessageBodyReader/Writer, getExceptionMapper, getContextResolver, isRegistered) needs a MessageBodyReader/Writer registry"
-   ],
-   "count": 16,
-   "tests": [
-    "ee.rs.ext.providers.JAXRSProvidersClientIT#isRegisteredAppJsonContextResolverTest",
-    "ee.rs.ext.providers.JAXRSProvidersClientIT#isRegisteredExceptionMapperNullExceptionTest",
-    "ee.rs.ext.providers.JAXRSProvidersClientIT#isRegisteredIOExceptionExceptionMapperTest",
-    "ee.rs.ext.providers.JAXRSProvidersClientIT#isRegisteredMessageBodReaderXmlTest",
-    "ee.rs.ext.providers.JAXRSProvidersClientIT#isRegisteredMessageBodyReaderWildcardTest",
-    "ee.rs.ext.providers.JAXRSProvidersClientIT#isRegisteredMessageBodyWriterWildcardTest",
-    "ee.rs.ext.providers.JAXRSProvidersClientIT#isRegisteredMessageBodyWriterXmlTest",
-    "ee.rs.ext.providers.JAXRSProvidersClientIT#isRegisteredRuntimeExceptionExceptionMapperTest",
-    "ee.rs.ext.providers.JAXRSProvidersClientIT#isRegisteredTextPlainContextResolverTest",
-    "ee.rs.ext.providers.JAXRSProvidersClientIT#readEntityFromHeaderTest",
-    "ee.rs.ext.providers.JAXRSProvidersClientIT#readEntityIOExceptionTest",
-    "ee.rs.ext.providers.JAXRSProvidersClientIT#readEntityWebException400Test",
-    "ee.rs.ext.providers.JAXRSProvidersClientIT#readEntityWebException410Test",
-    "ee.rs.ext.providers.JAXRSProvidersClientIT#writeBodyEntityUsingWriterTest",
-    "ee.rs.ext.providers.JAXRSProvidersClientIT#writeHeaderEntityUsingWriterTest",
-    "ee.rs.ext.providers.JAXRSProvidersClientIT#writeIOExceptionUsingWriterTest"
-   ]
-  },
-  {
-   "gap": "sebootstrap",
-   "reasons": [
-    "SeBootstrap is intentionally unsupported; Guiced REST is started by the Vert.x web server"
+    "SeBootstrap is unsupported by design. Guiced REST is started by the Guiced Vert.x web server and registers no SeBootstrap provider. Recorded as an applicability exclusion in matrix.json"
    ],
    "count": 7,
    "tests": [
@@ -248,39 +40,26 @@
    ]
   },
   {
-   "gap": "context-injection",
+   "gap": "multipart-raw-entity",
    "reasons": [
-    "@Context injection of Providers, Configuration, Sse and ResourceContext is not implemented",
-    "Constructor parameters annotated @Context (Providers, Configuration, ResourceContext) are not injected"
+    "Fails only on the multipart/form-data iteration: the Guiced web server body handler consumes multipart bodies as uploads, so no raw entity reaches the entity providers. Jakarta REST defines no multipart parsing"
    ],
-   "count": 6,
+   "count": 7,
    "tests": [
-    "spec.context.server.JAXRSClientIT#applicationInjectionTest",
-    "spec.context.server.JAXRSClientIT#methodArgumentsInjectionTest",
-    "spec.context.server.JAXRSClientIT#resourceInjectionTest",
-    "spec.context.server.JAXRSClientIT#serverReaderInjectionTest",
-    "spec.context.server.JAXRSClientIT#serverWriterInjectionTest",
-    "spec.resourceconstructor.JAXRSClientIT#visibleTest"
+    "spec.provider.standard.JAXRSClientIT#byteArrayProviderTest",
+    "spec.provider.standard.JAXRSClientIT#dataSourceProviderTest",
+    "spec.provider.standard.JAXRSClientIT#fileProviderTest",
+    "spec.provider.standard.JAXRSClientIT#inputStreamProviderTest",
+    "spec.provider.standard.JAXRSClientIT#readerProviderTest",
+    "spec.provider.standard.JAXRSClientIT#streamingOutputProviderTest",
+    "spec.provider.standard.JAXRSClientIT#stringProviderTest"
    ]
   },
   {
-   "gap": "param-converter",
+   "gap": "test-client",
    "reasons": [
-    "ParamConverterProvider is not implemented",
-    "ParamConverterProvider priority is not implemented"
-   ],
-   "count": 4,
-   "tests": [
-    "ee.rs.ext.paramconverter.JAXRSClientIT#atomicIntegerPassesTest",
-    "ee.rs.ext.paramconverter.JAXRSClientIT#isParamCoverterInApplicationSingletonsUsedTest",
-    "jaxrs21.ee.priority.JAXRSClientIT#paramConverterPriorityTest",
-    "servlet3.rs.ext.paramconverter.autodiscovery.JAXRSClientIT#isParamCoverterFoundByAutodiscoveryUsedTest"
-   ]
-  },
-  {
-   "gap": "client-api",
-   "reasons": [
-    "Client-side API behaviour in the test JVM"
+    "Client-side filter tests in the test JVM that read a Locale header from an aborted Response built by the Guiced RuntimeDelegate. Not investigated further; the Locale object stored in the header map is the suspected cause and is not verified",
+    "Client-side status exceptions in the test JVM; the deployment carries no server resource"
    ],
    "count": 3,
    "tests": [
@@ -290,34 +69,23 @@
    ]
   },
   {
-   "gap": "feature-configuration",
+   "gap": "test-client-writer",
    "reasons": [
-    "Feature registration is not implemented"
-   ],
-   "count": 2,
-   "tests": [
-    "jaxrs31.spec.extensions.JAXRSClientIT#dynamicFeatureIsRegisteredTest",
-    "jaxrs31.spec.extensions.JAXRSClientIT#featureIsRegisteredTest"
-   ]
-  },
-  {
-   "gap": "response-context",
-   "reasons": [
-    "ContainerResponseContext.setEntity with a MessageBodyWriter needs the writer registry"
+    "The RESTEasy client in the test JVM has no JSON-B writer for the application POJO; the server side is not involved"
    ],
    "count": 1,
    "tests": [
-    "ee.rs.container.responsecontext.JAXRSClientIT#setEntityTest"
+    "spec.contextprovider.JsonbContextProviderIT#shouldUseApplicationProvidedJsonbInstance"
    ]
   },
   {
-   "gap": "annotation-inheritance",
+   "gap": "no-client-in-server",
    "reasons": [
-    "Resource and HTTP method annotations declared on a superclass or interface are not inherited"
+    "The Application subclass calls ClientBuilder.newClient() inside the server JVM, which has no Jakarta REST client implementation"
    ],
    "count": 1,
    "tests": [
-    "spec.inheritance.JAXRSClientIT#test1"
+    "spec.context.server.JAXRSClientIT#applicationInjectionTest"
    ]
   },
   {
@@ -328,16 +96,6 @@
    "count": 1,
    "tests": [
     "signaturetest.jaxrs.JAXRSSigTestIT#signatureTest"
-   ]
-  },
-  {
-   "gap": "application-path",
-   "reasons": [
-    "Percent-encoded characters in @ApplicationPath are not matched"
-   ],
-   "count": 1,
-   "tests": [
-    "servlet3.rs.applicationpath.JAXRSClientIT#applicationPathAnnotationEncodedTest"
    ]
   }
  ],
@@ -352,75 +110,8 @@
    "passed": 27,
    "failed": 1
   },
-  "ee.resource.java2entity.JAXRSClientIT": {
-   "failed": 4
-  },
-  "ee.rs.constrainedto.JAXRSClientIT": {
-   "failed": 2,
-   "passed": 6
-  },
-  "ee.rs.container.requestcontext.illegalstate.JAXRSClientIT": {
-   "failed": 4,
-   "passed": 2
-  },
-  "ee.rs.container.responsecontext.JAXRSClientIT": {
-   "passed": 53,
-   "failed": 1,
-   "skipped": 3
-  },
-  "ee.rs.core.responsebuilder.JAXRSClientIT": {
-   "failed": 1
-  },
-  "ee.rs.ext.interceptor.clientwriter.interceptorcontext.JAXRSClientIT": {
-   "failed": 1,
-   "passed": 14
-  },
-  "ee.rs.ext.interceptor.containerreader.interceptorcontext.JAXRSClientIT": {
-   "failed": 14,
-   "passed": 1
-  },
-  "ee.rs.ext.interceptor.containerreader.readerinterceptorcontext.JAXRSClientIT": {
-   "failed": 6,
-   "passed": 1
-  },
-  "ee.rs.ext.interceptor.containerwriter.interceptorcontext.JAXRSClientIT": {
-   "failed": 15
-  },
-  "ee.rs.ext.interceptor.containerwriter.writerinterceptorcontext.JAXRSClientIT": {
-   "passed": 1,
-   "failed": 8
-  },
-  "ee.rs.ext.paramconverter.JAXRSClientIT": {
-   "passed": 25,
-   "failed": 2
-  },
-  "ee.rs.ext.providers.JAXRSProvidersClientIT": {
-   "failed": 16,
-   "passed": 5
-  },
-  "jaxrs21.ee.priority.JAXRSClientIT": {
-   "passed": 1,
-   "failed": 1
-  },
-  "jaxrs21.ee.sse.sseeventsink.JAXRSClientIT": {
-   "failed": 14
-  },
-  "jaxrs21.ee.sse.sseeventsource.JAXRSClientIT": {
-   "failed": 14,
-   "skipped": 1
-  },
-  "jaxrs31.spec.extensions.JAXRSClientIT": {
-   "failed": 2
-  },
   "sebootstrap.SeBootstrapIT": {
    "failed": 7
-  },
-  "servlet3.rs.applicationpath.JAXRSClientIT": {
-   "failed": 1,
-   "passed": 1
-  },
-  "servlet3.rs.ext.paramconverter.autodiscovery.JAXRSClientIT": {
-   "failed": 1
   },
   "signaturetest.jaxrs.JAXRSSigTestIT": {
    "failed": 1
@@ -428,127 +119,16 @@
   "spec.client.exceptions.ClientExceptionsIT": {
    "failed": 1
   },
-  "spec.client.typedentities.JAXRSClientIT": {
-   "passed": 18,
-   "failed": 1
-  },
   "spec.context.server.JAXRSClientIT": {
-   "failed": 5
+   "passed": 4,
+   "failed": 1
   },
   "spec.contextprovider.JsonbContextProviderIT": {
    "failed": 1
   },
-  "spec.filter.dynamicfeature.JAXRSClientIT": {
-   "passed": 1,
-   "failed": 1
-  },
-  "spec.filter.exception.JAXRSClientIT": {
-   "failed": 13
-  },
-  "spec.filter.globalbinding.JAXRSClientIT": {
-   "failed": 2
-  },
-  "spec.filter.lastvalue.JAXRSClientIT": {
-   "failed": 3,
-   "passed": 1
-  },
-  "spec.filter.namebinding.JAXRSClientIT": {
-   "failed": 4,
-   "passed": 2
-  },
-  "spec.inheritance.JAXRSClientIT": {
-   "failed": 1,
-   "passed": 1
-  },
-  "spec.provider.reader.JAXRSClientIT": {
-   "failed": 4,
-   "passed": 1
-  },
-  "spec.provider.sort.JAXRSClientIT": {
-   "failed": 3,
-   "passed": 1
-  },
   "spec.provider.standard.JAXRSClientIT": {
-   "failed": 8
-  },
-  "spec.provider.standardwithjaxrsclient.JAXRSClientIT": {
-   "passed": 10,
-   "failed": 1
-  },
-  "spec.provider.visibility.JAXRSClientIT": {
-   "failed": 4
-  },
-  "spec.provider.writer.JAXRSClientIT": {
-   "failed": 5
-  },
-  "spec.resource.locator.JAXRSClientIT": {
-   "failed": 1
-  },
-  "spec.resource.responsemediatype.JAXRSClientIT": {
-   "passed": 14,
-   "failed": 3
-  },
-  "spec.resourceconstructor.JAXRSClientIT": {
-   "passed": 8,
-   "failed": 1
-  },
-  "spec.returntype.JAXRSClientIT": {
-   "passed": 9,
-   "failed": 1
+   "passed": 1,
+   "failed": 7
   }
- },
- "commits": {
-  "rest": [
-   "6c175d7a23528b0b98ee8764474a99a5edd19e84",
-   "3dbc159aedf864b7fc77dc92c6cb79b1c3702498",
-   "0bdbf36071878ba7721eac199c034c811070b52d",
-   "86b2905cdd515a2222f42d9fcd792e58f4e6f193"
-  ]
- },
- "comparison": {
-  "priorLedgerLinux112Jar": {
-   "passed": 1815,
-   "failed": 707,
-   "skipped": 132,
-   "note": "jakarta-rest-3.1.5-matched-uri.json, rest 0275035"
-  },
-  "localBaselineBeforeThisWork": {
-   "runId": "rest-base-2",
-   "passed": 1784,
-   "failed": 738,
-   "skipped": 132,
-   "rest": "2b39400"
-  },
-  "afterThisWork": {
-   "runId": "rest-final3",
-   "passed": 2342,
-   "failed": 180,
-   "skipped": 132,
-   "regressionsAgainstBaseline": 0,
-   "newlyPassing": 558
-  }
- },
- "unitTests": {
-  "module": "GuicedEE/rest",
-  "before": 127,
-  "after": 146,
-  "result": "all passed from a git archive of 86b2905"
- },
- "runtime": {
-  "modulePathJars": 97,
-  "manifestSha256": "ab76add75bd6e7c27693c63a17d7a9b68d6148e721689c187080dd0c0e782e34 (runtime manifest input manifest-in.json)",
-  "jsonB": "not shipped; Jackson 3 renders by default; Yasson is test scope for the TCK lane only"
- },
- "providerOrdering": {
-  "exceptionMappers": "closest exception type, then lowest @Priority",
-  "responseFilters": "descending @Priority",
-  "jsonRenderer": "Jackson 3 by default; a registered ContextResolver<Jsonb> opts an entity type into JSON-B"
- },
- "aborted": [
-  {
-   "runId": "rest-final2",
-   "reason": "bind failures (Address already in use) from port-base 53000 reused after an earlier run; rerun on port-base 41000 as rest-final3"
-  }
- ],
- "wider": "The wider published-artifact selection (jakarta-rest/pom.xml includes list) was not re-run for this issue; it is reported separately by the earlier ledgers."
+ }
 }

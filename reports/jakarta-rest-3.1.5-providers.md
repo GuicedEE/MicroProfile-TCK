@@ -1,34 +1,26 @@
 # Jakarta REST 3.1.5 provider and response run (Core Profile 10 selection)
 
-Run `rest-final3`, local run, not CI. Windows 11 Pro 10.0.26300, Java(TM) SE Runtime Environment 25+37-LTS, Maven 4.0.0-rc-7 wrapper, Python 3.15.2.
+Run `rest-final5`, local run, not CI. Windows 11 Pro 10.0.26300, Java(TM) SE Runtime Environment 25+37-LTS, Maven 4.0.0-rc-7 wrapper, Python 3.15.2.
 
-Selection: Core Profile 10.0.1 rest-tck-suite (ee.jakarta.tck.coreprofile.rs.CoreProfileRestTCKSuite) over Jakarta REST TCK 3.1.5. Totals: 2654 methods, 2342 passed, 180 failed, 132 skipped.
+Selection: Core Profile 10.0.1 rest-tck-suite (ee.jakarta.tck.coreprofile.rs.CoreProfileRestTCKSuite) over Jakarta REST TCK 3.1.5. Totals: 2654 methods, 2502 passed, 20 failed, 132 skipped. The 132 skipped methods are `@Disabled` in the upstream TCK sources.
 
-Sources: rest `86b2905` (commits `6c175d7`, `3dbc159`, `0bdbf36`, `86b2905`), MicroProfile-TCK `55431f2` with two local scratch patches that are not pushed (Windows tmpdir argument, retained runtime logs). The rest jar was built from a `git archive` of the rest commit and its 146 unit tests passed in that export. Raw surefire hashes and every failing method with its disposition are in `jakarta-rest-3.1.5-providers.json`.
+Sources: rest `9f187af59a975086251f38a844c38540b24793d6` (the Jakarta REST provider subsystem, built from a `git archive` of that commit; 162 of its 163 unit tests ran and passed in that export; the opt-in timing test is skipped unless requested), rest jar sha256 `eec1ab820d653b3aa7514cd0bc957556ba9bfc55e3858c3573fab8f6f0180eda`. MicroProfile-TCK `55431f2` plus two local scratch patches that are not pushed (Windows tmpdir argument, retained runtime logs). Raw surefire hash and every failing method with its disposition are in `jakarta-rest-3.1.5-providers.json`.
 
-Before this work the same local setup passed 1784 of 2654 (`rest-base-2`). The run now passes 2342, with no method that passed before failing now.
+Previous run `rest-final3` (rest `86b2905`) passed 2342 of 2654 with 180 failures, and `rest-base-2` (before the first round of work) passed 1784. This run passes 160 more methods than `rest-final3`, and no method that passed in either earlier run fails now.
 
-## Dispositions of the 180 failed methods
+## Dispositions of the 20 failed methods
 
 | Gap | Methods | Reason |
 |---|---|---|
-| interceptors | 44 | ReaderInterceptor and WriterInterceptor chains are not implemented |
-| entity-providers | 39 | Application-provided JSON-B context for a writer; Custom client/server reader and writer for Date; Entity written by a custom MessageBodyWriter; Generic and class-typed entity providers are not implemented; Generic and null entity providers are not implemented; MessageBodyReader/MessageBodyWriter selection and the standard entity providers (Source, XML, form maps) are not implemented; MessageBodyReader/MessageBodyWriter selection for typed entities is not implemented; MessageBodyWriter-driven media types and default error entities are not implemented; RuntimeType-constrained readers need the reader registry |
-| sse | 28 | Server-sent events (Sse, SseEventSink, SseBroadcaster, SseEventSource) are not implemented |
-| request-filters | 27 | ContainerRequestFilter and request context are not implemented; ContainerRequestFilter, pre-matching, DynamicFeature and interceptor/filter ordering are not implemented (only ContainerResponseFilter exists) |
-| provider-registry | 16 | Providers @Context (getMessageBodyReader/Writer, getExceptionMapper, getContextResolver, isRegistered) needs a MessageBodyReader/Writer registry |
-| sebootstrap | 7 | SeBootstrap is intentionally unsupported; Guiced REST is started by the Vert.x web server |
-| context-injection | 6 | @Context injection of Providers, Configuration, Sse and ResourceContext is not implemented; Constructor parameters annotated @Context (Providers, Configuration, ResourceContext) are not injected |
-| param-converter | 4 | ParamConverterProvider is not implemented; ParamConverterProvider priority is not implemented |
-| client-api | 3 | Client-side API behaviour in the test JVM |
-| feature-configuration | 2 | Feature registration is not implemented |
-| response-context | 1 | ContainerResponseContext.setEntity with a MessageBodyWriter needs the writer registry |
-| annotation-inheritance | 1 | Resource and HTTP method annotations declared on a superclass or interface are not inherited |
+| sebootstrap-excluded | 7 | SeBootstrap is unsupported by design. Guiced REST is started by the Guiced Vert.x web server and registers no SeBootstrap provider. Recorded as an applicability exclusion in matrix.json |
+| multipart-raw-entity | 7 | Fails only on the multipart/form-data iteration: the Guiced web server body handler consumes multipart bodies as uploads, so no raw entity reaches the entity providers. Jakarta REST defines no multipart parsing |
+| test-client | 3 | Client-side filter tests in the test JVM that read a Locale header from an aborted Response built by the Guiced RuntimeDelegate. Not investigated further; the Locale object stored in the header map is the suspected cause and is not verified; Client-side status exceptions in the test JVM; the deployment carries no server resource |
+| test-client-writer | 1 | The RESTEasy client in the test JVM has no JSON-B writer for the application POJO; the server side is not involved |
+| no-client-in-server | 1 | The Application subclass calls ClientBuilder.newClient() inside the server JVM, which has no Jakarta REST client implementation |
 | signature | 1 | Jakarta REST signature test: the runtime lacks API classes the signature check requires |
-| application-path | 1 | Percent-encoded characters in @ApplicationPath are not matched |
 
-The 132 skipped methods are `@Disabled` in the upstream TCK sources.
+`sebootstrap-excluded` is recorded in `matrix.json` as an applicability disposition (`UNSUPPORTED_BY_DESIGN`) for `ee.jakarta.tck.ws.rs.sebootstrap.SeBootstrapIT`. The official suite selection still runs the class, so the seven methods are reported here as failures rather than counted as passes.
 
-The aborted attempt `rest-final2` failed on bind errors (ports reused from an earlier run) and was rerun on a different port block.
+`multipart-raw-entity` is a product gap. `application/x-www-form-urlencoded` bodies are rebuilt from the form attributes, but multipart bodies are consumed by the web server body handler and never reach the entity providers.
 
-The wider published-artifact selection was not re-run here.
+The three `test-client` entries and `test-client-writer` run in the test JVM against the RESTEasy client. They were triaged, not fixed, and the Locale header cause is a suspicion that was not verified.
