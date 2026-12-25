@@ -57,10 +57,6 @@ def deployment_arguments(suite, roots, in_memory_telemetry=False):
         # RsaAndEcSignatureAlgorithmTest (2.2) names /rs256es256.jwk but its archive does not add it. The file is the
         # public key set inside the official TCK tests JAR, which an embedded container sees on its flat classpath.
         arguments.append('-Dtck.deployment.test.resources=rs256es256.jwk')
-        # The key location tests make the resource method fetch a URL served by the same deployment, so blocking
-        # resource methods must run on workers rather than on the event loop that has to answer that request.
-        arguments.append('-Dguicedee.rest.blocking=worker')
-        properties.append('guicedee.rest.blocking')
     if suite == 'config':
         # Negative deployments can omit Arquillian auxiliaries while still containing test classes.
         arguments.append('-Dtck.deployment.support=' + ','.join([

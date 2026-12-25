@@ -24,8 +24,8 @@ the archive content, so `prepare_jpms.py` sets `-Dtck.deployment.test.resources=
 public fixture unchanged from the controller classpath into the module. Without it the two methods fail with 401.
 The upstream artifact is not altered, the Guiced product needs no WAR support, and the gap is not reported upstream.
 Note for the eventual TCK submission: these two methods depend on the harness supplying that file.
-The two public key location classes call their own server from a resource method. `prepare_jpms.py` therefore starts the
-deployments with `-Dguicedee.rest.blocking=worker`, which moves blocking resource methods to Vert.x workers. Keep
+The two public key location classes call their own server from a resource method. Guiced REST dispatches by return type by
+default, so blocking resource methods run on Vert.x workers and the lane sets no `guicedee.rest.blocking` option. Keep
 `--isolate-suite` so that a hung class ends at the class deadline.
 See the [baseline](../reports/baseline-2026-10-23/README.md) and [work register](../reports/WORK_REGISTER.md).
 Blocked, skipped and unobserved tests do not count as passes.

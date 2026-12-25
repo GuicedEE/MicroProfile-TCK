@@ -20,9 +20,9 @@ python scripts/prepare_jpms.py --suite jwt --with-cdi
 python scripts/run_tcks.py --suite jwt-2.1 --with-cdi --isolate-suite jwt-2.1 --jvm-args-file target/jpms-jwt-with-cdi/jvm.args
 ```
 
-The lane starts the deployments with `-Dguicedee.rest.blocking=worker` (set by `prepare_jpms.py`). Two classes, the
-public key location tests, call their own server over HTTP from a resource method. Guiced REST runs resource methods on
-the Vert.x event loop by default, which cannot serve that nested request, so this mode moves blocking methods to workers.
+The lane sets no `guicedee.rest.blocking` option. Two classes, the public key location tests, call their own server over
+HTTP from a resource method. Guiced REST dispatches by return type by default (`Uni`/`Future` methods on the event loop, every
+other method on a Vert.x worker), so the nested request is served by the free event loop.
 `--isolate-suite` is still advised so that a hung class ends at the class deadline instead of the whole suite.
 
 Four inventoried classes select no methods under the official base selection. They are recorded as explicit applicability
