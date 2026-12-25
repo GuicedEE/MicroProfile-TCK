@@ -237,7 +237,6 @@
             <include>ee/jakarta/tck/ws/rs/api/rs/redirectexception/JAXRSClientIT.java</include>
             <include>ee/jakarta/tck/ws/rs/uribuilder/UriBuilderIT.java</include>
             <include>ee/jakarta/tck/ws/rs/jaxrs31/spec/extensions/JAXRSClientIT.java</include>
-            <include>ee/jakarta/tck/ws/rs/sebootstrap/SeBootstrapIT.java</include>
           </includes>
           <excludes>
             <exclude>**/package-info.class</exclude>

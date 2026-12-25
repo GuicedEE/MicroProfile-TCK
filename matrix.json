@@ -239,7 +239,16 @@
       "version": "3.1.5",
       "runtime": "rest",
       "engine": "junit5",
-      "category": "jakarta-core-prerequisite"
+      "category": "jakarta-core-prerequisite",
+      "applicability": [
+        {
+          "class": "ee.jakarta.tck.ws.rs.sebootstrap.SeBootstrapIT",
+          "disposition": "UNSUPPORTED_BY_DESIGN",
+          "group": "sebootstrap",
+          "methods": 7,
+          "reason": "Jakarta REST SeBootstrap starts an application through a bootstrap provider found with ServiceLoader. Guiced REST is started by the Guiced Vert.x web server from the application lifecycle and does not register a SeBootstrap.Provider, so SeBootstrap is intentionally unsupported and no code changes for it."
+        }
+      ]
     },
     {
       "id": "jsonb",
