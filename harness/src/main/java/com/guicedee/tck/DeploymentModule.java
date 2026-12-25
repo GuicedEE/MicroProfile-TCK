@@ -60,6 +60,20 @@ final class DeploymentModule {
                     }
                 }
             }
+            // Some official deployments name a classpath resource that their own archive does not add, because embedded
+            // containers share one flat classpath with the TCK tests JAR (the JWT 2.2 RsaAndEcSignatureAlgorithmTest names
+            // /rs256es256.jwk). The suite lists such resources here. Each is copied unchanged from the controller's
+            // classpath, which holds the official TCK artifact, into the deployment module. A missing one is skipped.
+            for (String resource : System.getProperty("tck.deployment.test.resources", "").split(",")) {
+                String name = resource.trim();
+                if (name.isEmpty() || name.startsWith("/") || name.contains("..") || !deployment.entries.add(name)) continue;
+                try (var stream = DeploymentModule.class.getClassLoader().getResourceAsStream(name)) {
+                    if (stream == null) { deployment.entries.remove(name); continue; }
+                    output.putNextEntry(new JarEntry(name));
+                    stream.transferTo(output);
+                    output.closeEntry();
+                }
+            }
             // The root of a WAR is a resource root of its deployment, which is where MicroProfile deployments keep
             // their configuration. It is carried into the module only for suites that ask for it.
             Path rootConfig = root.resolve("META-INF/microprofile-config.properties");
