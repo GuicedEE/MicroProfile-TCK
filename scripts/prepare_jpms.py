@@ -89,6 +89,11 @@ def runtime_inputs(suite, with_cdi=False):
     if suite in COMPONENT_MODULES:
         artifacts.append('metrics' if suite == 'metrics-api' else suite)
         roots.append(COMPONENT_MODULES[suite])
+    if suite == 'openapi':
+        # com.guicedee:openapi treats microprofile-openapi as optional and serves the MicroProfile model only when it
+        # is present, so this lane adds it explicitly.
+        artifacts.append('microprofile-openapi')
+        roots.append('com.guicedee.microprofile.openapi')
     if suite in ('jakarta-rest', 'core-profile', 'jwt'):
         artifacts.append('rest')
         roots.append('com.guicedee.rest')
