@@ -169,13 +169,15 @@ export MAVEN_ARGS="-Dmaven.repo.local=$runtime_repository -nsu"
 ./mvnw -f "$devsuite/tools/tck-runtime/core-profile-10/pom.xml" dependency:build-classpath \
   -Dmdep.includeScope=runtime -Dmdep.outputFile="$runtime_repository/core-profile-10.classpath"
 python scripts/runtime_manifest.py "$runtime_repository/core-profile-10.classpath" "$runtime_repository/core-profile-10-modulepath.json"
+# the plain lane has no CDI bridge on its module path
+python scripts/runtime_manifest.py "$runtime_repository/core-profile-10.classpath" "$runtime_repository/plain-modulepath.json" --exclude com/guicedee/cdi
 ```
 
-3. Prepare the module path and run the suite. The plain lane is the headline: it has no CDI bridge on the module path. Add `--with-cdi` to both commands for the lane with the bridge; `check_launch_graph` refuses an argument file whose CDI root differs from the requested lane.
+3. Prepare the module path and run the suite. The plain lane is the headline: it has no CDI bridge on the module path. Add `--with-cdi` to both commands, and use `core-profile-10-modulepath.json`, for the lane with the bridge; `check_launch_graph` refuses an argument file whose CDI root differs from the requested lane.
 
 ```sh
 python scripts/prepare_jpms.py --suite jakarta-rest \
-  --runtime-manifest "$runtime_repository/core-profile-10-modulepath.json" --runtime-repository "$runtime_repository"
+  --runtime-manifest "$runtime_repository/plain-modulepath.json" --runtime-repository "$runtime_repository"
 python scripts/run_tcks.py --suite jakarta-rest --run-id candidate-rest --port-base 45300 \
   --jvm-args-file target/jpms-jakarta-rest/jvm.args
 ```
