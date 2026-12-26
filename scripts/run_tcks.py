@@ -50,13 +50,14 @@ def reconcile_inject(row, folder, inventory, factory):
     (folder / 'result.json').write_text(json.dumps(row, indent=2) + '\n')
 
 
-def reconcile_rest(row, folder, inventory, jvm_args_file):
+def reconcile_rest(row, folder, inventory, jvm_args_file, suite=None):
+    row['applicability'] = list((suite or {}).get('applicability', []))
     selection = folder / 'selected-methods.txt'
     classpath_file = folder / 'classpath.txt'
     if classpath_file.is_file():
         classpath = os.pathsep.join([str(ROOT / 'jakarta-rest/target/test-classes'), classpath_file.read_text().strip()])
         with selection.open('w') as methods, (folder / 'selection.log').open('w') as log:
-            result = subprocess.run(['java', '@' + str(jvm_args_file), '-cp', classpath,
+            result = subprocess.run(['java', '@' + str(jvm_args_file), rest_exclusion(suite or {}), '-cp', classpath,
                                      'com.guicedee.tck.rest.RestSuiteSelection'], stdout=methods, stderr=log,
                                     cwd=ROOT, timeout=120)
         expected = Counter(selection.read_text().splitlines()) if result.returncode == 0 else Counter()
@@ -116,10 +117,15 @@ def select_suites(suites, names, with_cdi):
     return [dict(row, withCdi=with_cdi) for row in suites if with_cdi or row['id'] not in CDI_SUITES]
 
 
+def rest_exclusion(suite):
+    # Classes that matrix.json records as not applicable are left out of the suite run and of the selection discovery.
+    return '-Dtck.rest.excluded=' + ':'.join(entry['class'] for entry in suite.get('applicability', []))
+
+
 def suite_maven_options(suite, jvm_args_file):
     options = ['-Dtck.withCdi=true'] if suite.get('withCdi') and suite['id'] not in CDI_SUITES else []
     if suite['id'] == 'jakarta-rest' and jvm_args_file:
-        return options + ['-Pjakarta-rest-core-profile']
+        return options + ['-Pjakarta-rest-core-profile', rest_exclusion(suite)]
     if suite['id'] != 'core-profile':
         return options
     profiles = 'core-profile-cdi-client,core-profile-jpms-client' if jvm_args_file else 'core-profile-cdi-client'
@@ -250,9 +256,17 @@ def execute(suite, run, timeout, port, test_class=None, suite_xml=None, jvm_args
     if jvm_args_file:
         jvm_arguments = f'@"{Path(jvm_args_file).as_posix()}"'
         if name == 'jakarta-rest':
+            # Each run owns its temporary directory. The options travel in an argument file, not on the Maven command
+            # line, because a second quoted option in -Dtck.jvm.args is rejected by mvnw.cmd on Windows ("The syntax
+            # of the command is incorrect"). The TCK client resets java.io.tmpdir to the cts.tmp property (default
+            # /tmp, which does not exist on Windows) when each test class starts, so cts.tmp names the same directory.
             temporary = folder / 'tmp'
             temporary.mkdir()
-            jvm_arguments += f' "-Djava.io.tmpdir={temporary.as_posix()}"'
+            run_arguments = folder / 'jvm.args'
+            run_arguments.write_text(Path(jvm_args_file).read_text(encoding='utf-8').rstrip('\n') + '\n'
+                                     + f'"-Djava.io.tmpdir={temporary.as_posix()}"\n"-Dcts.tmp={temporary.as_posix()}"\n',
+                                     encoding='utf-8')
+            jvm_arguments = f'@"{run_arguments.as_posix()}"'
         command.append(f'-Dtck.jvm.args={jvm_arguments}')
     start=time.monotonic()
     with log.open('w',encoding='utf-8') as stream:
@@ -459,7 +473,7 @@ def main():
         try:
             row = future.result()
             if row['id'] == 'jakarta-rest' and args.jvm_args_file:
-                reconcile_rest(row, run / 'jakarta-rest', inventories['jakarta-rest'], args.jvm_args_file)
+                reconcile_rest(row, run / 'jakarta-rest', inventories['jakarta-rest'], args.jvm_args_file, suite)
             if row['id'] == 'jakarta-inject':
                 reconcile_inject(row, run / 'jakarta-inject', inventories['jakarta-inject'], suite['factory'])
             if row['id'] == 'core-profile':

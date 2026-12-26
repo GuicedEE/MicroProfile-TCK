@@ -99,7 +99,9 @@ def runtime_inputs(suite, with_cdi=False):
         roots.append('com.guicedee.microprofile.config')
         # The endpoints and the JsonValue claim types use Jakarta JSON Processing, which Guiced does not bundle.
         roots.append('org.eclipse.parsson')
-    if suite == 'core-profile':
+    if suite in ('core-profile', 'jakarta-rest'):
+        # JSON-B is opt-in: the REST runtime selects it for an application that supplies a ContextResolver<Jsonb> when the
+        # API is resolved, and renders JSON with Jackson otherwise. The Core Profile graph carries the API and Yasson.
         roots.extend(['jakarta.json', 'jakarta.json.bind'])
     return artifacts, roots
 

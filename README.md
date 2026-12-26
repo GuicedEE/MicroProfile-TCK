@@ -157,6 +157,33 @@ python scripts/run_tcks.py --suite core-profile --isolate-suite core-profile \
 
 The runner checks each runtime JAR against the manifest and launches deployments with the full module path. The worker loads each application archive in a child module layer so its service providers can be found alongside the platform defaults. The Arquillian controller uses the RESTEasy client and JSON-B binding for its HTTP requests, following the example in the official distribution. The archive worker receives the product modules and the packaged test support. Its classpath excludes the controller dependencies. The run reconciles Surefire's method names against the 13 pinned integration methods and retains the raw XML under `target/runs/<run-id>/`.
 
+### Jakarta REST lane
+
+The `jakarta-rest` suite runs the upstream Core Profile REST selection (`CoreProfileRestTCKSuite` over the Jakarta REST TCK 3.1.5) against the product runtime on the same module path as the Core Profile lane. Reproduce it from pushed repositories only:
+
+1. Check out DevelopmentSuite and initialize the submodules at the recorded revisions, then build and install the runtime graph from `tools/tck-runtime/core-profile-10/pom.xml` into a private Maven repository (the `tools/tck-runtime/replay.py` replay does this). Install this harness and the official TCK artifacts into the same repository.
+2. Resolve the runtime classpath of that graph and record it as the manifest:
+
+```sh
+export MAVEN_ARGS="-Dmaven.repo.local=$runtime_repository -nsu"
+./mvnw -f "$devsuite/tools/tck-runtime/core-profile-10/pom.xml" dependency:build-classpath \
+  -Dmdep.includeScope=runtime -Dmdep.outputFile="$runtime_repository/core-profile-10.classpath"
+python scripts/runtime_manifest.py "$runtime_repository/core-profile-10.classpath" "$runtime_repository/core-profile-10-modulepath.json"
+```
+
+3. Prepare the module path and run the suite. The plain lane is the headline: it has no CDI bridge on the module path. Add `--with-cdi` to both commands for the lane with the bridge; `check_launch_graph` refuses an argument file whose CDI root differs from the requested lane.
+
+```sh
+python scripts/prepare_jpms.py --suite jakarta-rest \
+  --runtime-manifest "$runtime_repository/core-profile-10-modulepath.json" --runtime-repository "$runtime_repository"
+python scripts/run_tcks.py --suite jakarta-rest --run-id candidate-rest --port-base 45300 \
+  --jvm-args-file target/jpms-jakarta-rest/jvm.args
+```
+
+The run reconciles the invocations Surefire reports against the discovery of the upstream suite, so a class that is not applicable to Guiced REST is left out of both the same way: `matrix.json` records it under `applicability`, and `RestApplicabilityFilter` removes it from the suite run and the discovery (`SeBootstrapIT` is recorded as unsupported by design). Each run keeps its temporary directory under `target/runs/<run-id>/jakarta-rest/tmp`, and the TCK's own `cts.tmp` setting points at it.
+
+Reading the summary: the gate is `BLOCKED` while any invocation fails or is skipped, and the skips are upstream `@Disabled` methods. Surefire's suite header declares different `tests=` and `skipped=` totals than the per-invocation records it writes for the same suite (a full run declared 1689 and 4 against 2654 and 132 records, while failures plus errors agreed), so `REPORT_COUNT_MISMATCH` is recorded; the cause is in how Surefire totals a JUnit Platform suite and is not something the harness can correct; the authoritative count is the reconciliation with the upstream discovery in `result.json` (`selection.expected` equals `selection.reported` with no missing or unexpected invocation).
+
 #### StackWalker diagnostic on JDK 25
 
 The Core Profile 10.0.1 helper that records JSON provider calls creates a `StackWalker` without `RETAIN_CLASS_REFERENCE` and then tries to read each frame's method descriptor. Three methods stop there on JDK 25. Jakarta accepted the corresponding challenge for Core Profile 11. [Upstream correction](https://github.com/jakartaee/platform-tck/commit/9597841d73e5ad16569161a9ae5951fb0665e707) · [Challenge #2730](https://github.com/jakartaee/platform-tck/issues/2730)
