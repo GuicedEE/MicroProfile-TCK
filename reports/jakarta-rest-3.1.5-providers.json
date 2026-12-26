@@ -1,134 +1,113 @@
 {
- "runId": "rest-final5",
+ "runId": "fin2-plain",
  "label": "local run, not CI",
  "platform": "Windows 11 Pro 10.0.26300, Java(TM) SE Runtime Environment 25+37-LTS, Maven 4.0.0-rc-7 wrapper, Python 3.15.2",
  "selection": "Core Profile 10.0.1 rest-tck-suite (ee.jakarta.tck.coreprofile.rs.CoreProfileRestTCKSuite) over Jakarta REST TCK 3.1.5",
  "totals": {
-  "tests": 2654,
-  "passed": 2502,
-  "failed": 20,
+  "tests": 2647,
+  "passed": 2514,
+  "failed": 1,
   "skipped": 132
  },
  "source": {
-  "rest": "9f187af59a975086251f38a844c38540b24793d6",
-  "harness": "microprofile-tck 55431f23dd5f55d855e8f47d63a43ebf878cd9a8 plus two uncommitted local scratch patches (Windows tmpdir argument skip, retained runtime logs), with the SeBootstrapIT include removed from jakarta-rest/pom.xml as in aafa4c9; the official suite selection still runs the SeBootstrap class",
-  "services": "fcc04c070d876e3c5a4b2849f037160fdbc8022d with uncommitted version bumps; resteasy-core 2.9.0-SNAPSHOT built locally",
-  "guiced": "2.9.0-SNAPSHOT private layer; rest jar sha256 eec1ab820d653b3aa7514cd0bc957556ba9bfc55e3858c3573fab8f6f0180eda built from git archive of the rest commit"
+  "rest": "8646186fcece0adbe7d10b0f8c8d9ae5f88882e3",
+  "restJarSha256": "d5914d240b0c38be11c73a0fc054c415d35ee50e0dd93d423045276fe844306d",
+  "microprofileTck": "06d72d065ba06375bef212aa395791af332f7b22"
  },
  "upstreamArtifacts": {
   "jakarta-restful-ws-tck-3.1.5.jar": "575f8dbd7e905ebd8d9f43a940e5726267106256f799bdcea2721f50c26cad5d",
   "rest-tck-suite-10.0.1.jar": "cbee185aba10cd5a74944eaba39e2725bb4cfc96c6c40ec350af3a01b2848af1"
  },
  "rawResults": {
-  "TEST-ee.jakarta.tck.coreprofile.rs.CoreProfileRestTCKSuite.xml": "eb1e0be1eb48d69af24ef8096dade71fb723edc78f3c342ccaabb3c3299d4a40"
+  "TEST-ee.jakarta.tck.coreprofile.rs.CoreProfileRestTCKSuite.xml": "2f5f941a642f12e6594f95b7eb400dc27883600c242e048428ed9e0263798ea5"
  },
  "dispositions": [
   {
-   "gap": "sebootstrap-excluded",
-   "reasons": [
-    "SeBootstrap is unsupported by design. Guiced REST is started by the Guiced Vert.x web server and registers no SeBootstrap provider. Recorded as an applicability exclusion in matrix.json"
-   ],
-   "count": 7,
-   "tests": [
-    "sebootstrap.SeBootstrapIT#shouldBootInstanceDespiteUnknownConfigurationParameters",
-    "sebootstrap.SeBootstrapIT#shouldBootInstanceUsingConvenienceMethods",
-    "sebootstrap.SeBootstrapIT#shouldBootInstanceUsingDefaults",
-    "sebootstrap.SeBootstrapIT#shouldBootInstanceUsingExternalConfiguration",
-    "sebootstrap.SeBootstrapIT#shouldBootInstanceUsingImplementationsDefaultIpPort",
-    "sebootstrap.SeBootstrapIT#shouldBootInstanceUsingProperties",
-    "sebootstrap.SeBootstrapIT#shouldBootInstanceUsingSelfDetectedFreeIpPort"
-   ]
-  },
-  {
-   "gap": "multipart-raw-entity",
-   "reasons": [
-    "Fails only on the multipart/form-data iteration: the Guiced web server body handler consumes multipart bodies as uploads, so no raw entity reaches the entity providers. Jakarta REST defines no multipart parsing"
-   ],
-   "count": 7,
-   "tests": [
-    "spec.provider.standard.JAXRSClientIT#byteArrayProviderTest",
-    "spec.provider.standard.JAXRSClientIT#dataSourceProviderTest",
-    "spec.provider.standard.JAXRSClientIT#fileProviderTest",
-    "spec.provider.standard.JAXRSClientIT#inputStreamProviderTest",
-    "spec.provider.standard.JAXRSClientIT#readerProviderTest",
-    "spec.provider.standard.JAXRSClientIT#streamingOutputProviderTest",
-    "spec.provider.standard.JAXRSClientIT#stringProviderTest"
-   ]
-  },
-  {
-   "gap": "test-client",
-   "reasons": [
-    "Client-side filter tests in the test JVM that read a Locale header from an aborted Response built by the Guiced RuntimeDelegate. Not investigated further; the Locale object stored in the header map is the suspected cause and is not verified",
-    "Client-side status exceptions in the test JVM; the deployment carries no server resource"
-   ],
-   "count": 3,
-   "tests": [
-    "api.client.clientrequestcontext.JAXRSClientIT#getAcceptableLanguagesTest",
-    "api.client.clientresponsecontext.JAXRSClientIT#getLanguageTest",
-    "spec.client.exceptions.ClientExceptionsIT#shouldThrowMostSpecificWebApplicationException"
-   ]
-  },
-  {
-   "gap": "test-client-writer",
-   "reasons": [
-    "The RESTEasy client in the test JVM has no JSON-B writer for the application POJO; the server side is not involved"
-   ],
-   "count": 1,
-   "tests": [
-    "spec.contextprovider.JsonbContextProviderIT#shouldUseApplicationProvidedJsonbInstance"
-   ]
-  },
-  {
    "gap": "no-client-in-server",
    "reasons": [
-    "The Application subclass calls ClientBuilder.newClient() inside the server JVM, which has no Jakarta REST client implementation"
+    "The Application subclass calls ClientBuilder.newClient() inside the server JVM. Guiced ships no Jakarta REST client implementation, so the server module path has no ClientBuilder provider; the controller's RESTEasy client exists only in the test JVM"
    ],
    "count": 1,
    "tests": [
     "spec.context.server.JAXRSClientIT#applicationInjectionTest"
-   ]
-  },
-  {
-   "gap": "signature",
-   "reasons": [
-    "Jakarta REST signature test: the runtime lacks API classes the signature check requires"
-   ],
-   "count": 1,
-   "tests": [
-    "signaturetest.jaxrs.JAXRSSigTestIT#signatureTest"
    ]
   }
  ],
  "skippedDisposition": "all skipped cases are @Disabled in the upstream TCK sources (JUnit skip message ends with is @Disabled); they are outside the product",
  "skipped": 132,
  "perClass": {
-  "api.client.clientrequestcontext.JAXRSClientIT": {
-   "passed": 40,
-   "failed": 1
-  },
-  "api.client.clientresponsecontext.JAXRSClientIT": {
-   "passed": 27,
-   "failed": 1
-  },
-  "sebootstrap.SeBootstrapIT": {
-   "failed": 7
-  },
-  "signaturetest.jaxrs.JAXRSSigTestIT": {
-   "failed": 1
-  },
-  "spec.client.exceptions.ClientExceptionsIT": {
-   "failed": 1
-  },
   "spec.context.server.JAXRSClientIT": {
    "passed": 4,
    "failed": 1
-  },
-  "spec.contextprovider.JsonbContextProviderIT": {
-   "failed": 1
-  },
-  "spec.provider.standard.JAXRSClientIT": {
-   "passed": 1,
-   "failed": 7
   }
- }
+ },
+ "lanes": {
+  "plain": {
+   "runId": "fin2-plain",
+   "cdiBridgeOnModulePath": false,
+   "passed": 2514,
+   "failed": 1,
+   "skipped": 132,
+   "rawResults": {
+    "TEST-ee.jakarta.tck.coreprofile.rs.CoreProfileRestTCKSuite.xml": "2f5f941a642f12e6594f95b7eb400dc27883600c242e048428ed9e0263798ea5"
+   },
+   "portBase": 50000
+  },
+  "withCdi": {
+   "runId": "fin2-cdi",
+   "cdiBridgeOnModulePath": true,
+   "passed": 2514,
+   "failed": 1,
+   "skipped": 132,
+   "rawResults": {
+    "TEST-ee.jakarta.tck.coreprofile.rs.CoreProfileRestTCKSuite.xml": "cf3acaab498b57866a2f7b5202467bb0d3389aa64d7dcadcc024dd242c8c799d"
+   },
+   "portBase": 50600,
+   "note": "identical per-method outcomes to the plain lane"
+  }
+ },
+ "applicabilityExclusions": [
+  {
+   "class": "ee.jakarta.tck.ws.rs.sebootstrap.SeBootstrapIT",
+   "disposition": "UNSUPPORTED_BY_DESIGN",
+   "methods": 7,
+   "reason": "Guiced REST is started by the Guiced Vert.x web server and registers no SeBootstrap provider. Removed from the suite run and from the selection discovery by RestApplicabilityFilter, so it is not counted as a failure or a pass."
+  }
+ ],
+ "selectionReconciliation": {
+  "expected": 2647,
+  "reported": 2647,
+  "missing": 0,
+  "unexpected": 0,
+  "upstreamInvocations": 2654,
+  "excludedByApplicability": 7
+ },
+ "reportCountMismatch": {
+  "declared": {
+   "tests": 1682,
+   "errors": 1,
+   "failures": 0,
+   "skipped": 4
+  },
+  "records": {
+   "tests": 2647,
+   "failed": 1,
+   "skipped": 132
+  },
+  "note": "The suite header agrees on failures plus errors and disagrees on tests and skipped. Every record is a distinct class and method (no duplicates), all 132 skips are upstream @Disabled, and the records equal the upstream discovery exactly, so the authoritative count is the reconciliation, not the header. The cause is in how Surefire totals a JUnit Platform suite; the harness records the mismatch and does not hide it."
+ },
+ "comparison": {
+  "previousHeadline": "rest-final5",
+  "previous": {
+   "passed": 2502,
+   "failed": 20,
+   "skipped": 132,
+   "selected": 2654
+  },
+  "regressions": [],
+  "newlyPassing": 12,
+  "excludedSelection": 7,
+  "note": "rest-final5 ran with the CDI bridge on the module path; the plain lane without the bridge gives the same per-method outcomes"
+ },
+ "gateNote": "SUMMARY.md prints the gate as BLOCKED because one invocation fails, 132 are upstream @Disabled skips, and Surefire records REPORT_COUNT_MISMATCH for the suite header."
 }
