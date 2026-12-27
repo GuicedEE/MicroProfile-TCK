@@ -79,7 +79,8 @@ final class ArchiveRuntime implements AutoCloseable {
 
         String moduleName = deployment.name();
         boolean deploymentLayer = Boolean.getBoolean("tck.deployment.layered");
-        String modulePath = System.getProperty("jdk.module.path");
+        // A lane may keep modules off the controller's own module path (its classpath carries them) and still give them to the deployment.
+        String modulePath = System.getProperty("tck.deployment.module.path", System.getProperty("jdk.module.path"));
         String modules = System.getProperty("tck.deployment.modules");
         var command = new ArrayList<>(List.of(Path.of(System.getProperty("java.home"), "bin", "java").toString(),
                 "-ea", "-XX:ActiveProcessorCount=" + Runtime.getRuntime().availableProcessors(),
