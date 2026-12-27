@@ -15,7 +15,41 @@ import org.jboss.arquillian.test.spi.TestResult;
 public final class ArchiveWorker {
     static boolean active;
 
-    public static void main(String[] args) throws Exception {
+    public static void main(String[] args) {
+        int status = 0;
+        try {
+            run(args);
+        } catch (Throwable failure) {
+            failure.printStackTrace();
+            status = 1;
+        }
+        conclude(status);
+    }
+
+    /**
+     * Ends the worker once its context is destroyed. A deployment may leave non-daemon threads of its own behind, a
+     * test fixture's executor for one, and in a container they would not keep the server alive. Left alone they hold the
+     * JVM until a garbage collection happens to find the executor unreachable, which an idle JVM may never run.
+     * The exit is the ordinary one, so shutdown hooks still run and a deployment that hangs while it is destroyed or in
+     * a hook still reaches the controller's shutdown timeout as a failure.
+     */
+    static void conclude(int status) {
+        var leaked = leakedThreads();
+        if (!leaked.isEmpty())
+            System.err.println("Deployment left non-daemon threads running at shutdown: " + String.join(", ", leaked));
+        System.exit(status);
+    }
+
+    /** The live non-daemon threads of the application, which would keep a JVM running if the worker only returned. */
+    static List<String> leakedThreads() {
+        var self = Thread.currentThread();
+        return Thread.getAllStackTraces().keySet().stream()
+                .filter(thread -> thread != self && thread.isAlive() && !thread.isDaemon())
+                .filter(thread -> thread.getThreadGroup() != null && !"system".equals(thread.getThreadGroup().getName()))
+                .map(Thread::getName).sorted().toList();
+    }
+
+    private static void run(String[] args) throws Exception {
         Path directory = Path.of(args[0]);
         String moduleName = args[1];
         boolean layered = args.length > 2;

@@ -16,7 +16,7 @@ The `com.guicedee.tck` reactor contains a shared harness and 27 suite modules. [
 | Legacy Metrics | API, REST, optional |
 | Jakarta Core prerequisites | Core integration, CDI Lite, CDI language model, REST, JSON-B, JSON-P, JSON-P pluggability, injection, annotations signatures |
 
-The platform reference is [MicroProfile 7.1](https://microprofile.io/releases/7-1/). JWT 2.2 follows Guiced's current API. This is a diagnostic matrix, not a claim that Guiced's Jakarta API versions align with Core Profile 10. The signature check makes that mismatch visible. Jakarta REST runs the full published test artifact, a superset of Core requirements. CDI Lite uses the Core Profile group selection and applies the accepted upstream Java 21+ exclusion for `ManagedBeanTypesTest`. [CDI TCK challenge #485](https://github.com/jakartaee/cdi-tck/issues/485)
+The platform reference is [MicroProfile 7.1](https://microprofile.io/releases/7-1/). JWT 2.2 follows Guiced's current API. This is a diagnostic matrix, not a claim that Guiced's Jakarta API versions align with Core Profile 10. The signature check makes that mismatch visible. Jakarta REST runs the Core Profile selection of the published test artifact (see the Jakarta REST lane below); the wider artifact is a separate inventory diagnostic. CDI Lite uses the Core Profile group selection and applies the accepted upstream Java 21+ exclusion for `ManagedBeanTypesTest`. [CDI TCK challenge #485](https://github.com/jakartaee/cdi-tck/issues/485)
 
 ## Run
 
@@ -161,12 +161,26 @@ The runner checks each runtime JAR against the manifest and launches deployments
 
 The `jakarta-rest` suite runs the upstream Core Profile REST selection (`CoreProfileRestTCKSuite` over the Jakarta REST TCK 3.1.5) against the product runtime on the same module path as the Core Profile lane. Reproduce it from pushed repositories only:
 
-1. Check out DevelopmentSuite and initialize the submodules at the recorded revisions, then build and install the runtime graph from `tools/tck-runtime/core-profile-10/pom.xml` into a private Maven repository (the `tools/tck-runtime/replay.py` replay does this). Install this harness and the official TCK artifacts into the same repository.
-2. Resolve the runtime classpath of that graph and record it as the manifest:
+1. Check out DevelopmentSuite and initialize the submodules at the recorded revisions, then build and install the runtime graph from `tools/tck-runtime/core-profile-10/pom.xml` into a private Maven repository (the `tools/tck-runtime/replay.py` replay does this). Install this harness and the official TCK artifacts into the same repository. On Windows run `git config core.longpaths true` (in DevelopmentSuite, or `git -c core.longpaths=true submodule update ...`) first, because the nested submodules have paths longer than the 260 character Windows limit and the checkout fails without it.
+
+   `replay.py` builds into one fresh repository and has no hook for a read-only repository of released third-party jars (it requires every module path jar to sit in its own repository), so a reader who keeps one runs its steps directly from the DevelopmentSuite root, with the same flags. The private repository receives the Guiced `2.9.0-SNAPSHOT` jars and Maven reads the released ones from the tail, which it never writes to:
+
+   ```sh
+   python -c "import sys; sys.path.insert(0, 'tools/tck-runtime'); import replay; replay.checkout_sources()"
+   export MAVEN_ARGS="-Dmaven.repo.local=$runtime_repository -Dmaven.repo.local.tail=$released_repository -nsu"
+   build="-B -ntp -s tools/native-toolchain/central-settings.xml -is tools/native-toolchain/central-settings.xml -Dmaven.test.skip=true -Dmaven.javadoc.skip=true -Dgpg.skip=true -Dspotless.skip=true -Dmaven.consumer.pom=false"
+   ./mvnw $build -f GuicedEE/services/Maven/flatten-maven-plugin/pom.xml clean install
+   ./mvnw $build -Pguicedee-boms clean install
+   ./mvnw $build -Ptck-runtime clean install
+   ```
+
+   Then, from this checkout, `python scripts/prepare_core.py` and `./mvnw -pl harness -am install` install the official artifacts and the harness into the same private repository. These direct commands do not run the replay's signature, probe and fixture checks.
+2. Resolve the runtime classpath of that graph and record it as the manifest. Maven 4 writes the reactor-built SNAPSHOTs of step 1 to `<DevelopmentSuite>/.mvn/target/project-local-repo` as well and resolves from there when asked to build a classpath, which gives `runtime_manifest.py` paths under a different repository (`--exclude com/guicedee/cdi` then misses the bridge and `prepare_jpms.py` stops at "CDI bridge on the module path must match suite requirements and --with-cdi"). Point `maven.reactor.outputRepository` at an empty directory, as `replay.py` does, so the jars resolve from the private repository (on a shell that parses `-D` arguments, such as PowerShell, quote the `-Dmdep.*` and `-Dmaven.*` arguments):
 
 ```sh
-export MAVEN_ARGS="-Dmaven.repo.local=$runtime_repository -nsu"
+export MAVEN_ARGS="-Dmaven.repo.local=$runtime_repository -nsu"   # add -Dmaven.repo.local.tail=$released_repository if you keep one
 ./mvnw -f "$devsuite/tools/tck-runtime/core-profile-10/pom.xml" dependency:build-classpath \
+  -Dmaven.reactor.outputRepository="$(mktemp -d)" \
   -Dmdep.includeScope=runtime -Dmdep.outputFile="$runtime_repository/core-profile-10.classpath"
 python scripts/runtime_manifest.py "$runtime_repository/core-profile-10.classpath" "$runtime_repository/core-profile-10-modulepath.json"
 # the plain lane has no CDI bridge on its module path
@@ -185,6 +199,17 @@ python scripts/run_tcks.py --suite jakarta-rest --run-id candidate-rest --port-b
 The run reconciles the invocations Surefire reports against the discovery of the upstream suite, so a class that is not applicable to Guiced REST is left out of both the same way: `matrix.json` records it under `applicability`, and `RestApplicabilityFilter` removes it from the suite run and the discovery (`SeBootstrapIT` is recorded as unsupported by design). Each run keeps its temporary directory under `target/runs/<run-id>/jakarta-rest/tmp`, and the TCK's own `cts.tmp` setting points at it.
 
 Reading the summary: the gate is `BLOCKED` while any invocation fails or is skipped, and the skips are upstream `@Disabled` methods. Surefire's suite header declares different `tests=` and `skipped=` totals than the per-invocation records it writes for the same suite (a full run declared 1689 and 4 against 2654 and 132 records, while failures plus errors agreed), so `REPORT_COUNT_MISMATCH` is recorded; the cause is in how Surefire totals a JUnit Platform suite and is not something the harness can correct; the authoritative count is the reconciliation with the upstream discovery in `result.json` (`selection.expected` equals `selection.reported` with no missing or unexpected invocation).
+
+The per-method statuses of a run are kept with `scripts/record_ledger.py`, which reads a run's `result.json` and writes one sorted `class#method<TAB>status` line per recorded invocation. It also compares two runs per method, which is how the plain and with-CDI lanes are shown to be identical:
+
+```sh
+python scripts/record_ledger.py target/runs/candidate-rest/jakarta-rest/result.json --out reports/jakarta-rest-3.1.5-ledger.tsv \
+  --providers reports/jakarta-rest-3.1.5-providers.json
+python scripts/record_ledger.py target/runs/candidate-rest/jakarta-rest/result.json \
+  --compare target/runs/candidate-rest-cdi/jakarta-rest/result.json
+```
+
+Each deployment JVM ends when its context is destroyed: `ArchiveWorker` exits the ordinary way (shutdown hooks run) instead of returning from `main`, and lists any non-daemon thread the deployment left behind on its console. A fixture can leave one, as the upstream `completionstage` resource does with an executor it creates per request and never shuts down, and such a thread would otherwise keep an idle JVM alive until a garbage collection happens to find the executor unreachable, which made a teardown error ("Deployment did not stop within 35 seconds") depend on GC timing. A deployment that hangs while it is destroyed, or in a shutdown hook, still fails at the controller's 35 second limit.
 
 The runtime graph carries a Jakarta REST client (the RESTEasy client with the Guiced `resteasy-core` and `httpclient` wrappers) for deployments whose code calls `ClientBuilder`, as `spec.context.server.JAXRSClientIT#applicationInjectionTest` does inside its `Application`. The Arquillian controller carries its own copy of that client on its test classpath, and the same argument file is applied to the controller JVM and to the deployment JVMs. Resolving the product's client modules in the controller JVM as well split their packages between its boot layer and its classpath (an `IllegalAccessError` between `org.jboss.resteasy.core` and the unnamed module). `prepare_jpms.py` therefore lists the client jars in `DEPLOYMENT_ONLY`, leaves them off the controller's `--module-path`, refuses a controller path on which any `org.jboss.resteasy.client`, `core` or `spi` module resolves, and writes the complete path as `-Dtck.deployment.module.path`, which `ArchiveRuntime` hands to the deployment JVM in place of its own `jdk.module.path`. `manifest.json` marks those jars `deploymentOnly`.
 
