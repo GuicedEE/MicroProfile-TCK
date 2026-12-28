@@ -66,7 +66,9 @@ public final class ArchiveWorker {
                 } else {
                     deployment = boot.findModule(moduleName).orElseThrow();
                 }
-                Thread.currentThread().setContextClassLoader(deployment.getClassLoader());
+                ClassLoader loader = deployment.getClassLoader();
+                if (Boolean.getBoolean("tck.deployment.leading.slash")) loader = new SlashTolerantLoader(loader);
+                Thread.currentThread().setContextClassLoader(loader);
                 context = IGuiceContext.instance();
                 if (layered) {
                     IGuiceContext.registerModule(deployment);

@@ -44,5 +44,30 @@ class RestLaneTest(unittest.TestCase):
         self.assertFalse(prepare_jpms.CONTROLLER_FORBIDDEN.search('root org.jboss.resteasy.tracing.api file:///x.jar'))
 
 
+class RestClientLaneTest(unittest.TestCase):
+    def test_the_deployment_reads_the_fixture_settings_and_resolves_resources_with_a_leading_slash(self):
+        arguments = prepare_jpms.deployment_arguments('rest-client', 'com.guicedee.rest.client')
+        forwarded = next(argument for argument in arguments if argument.startswith('-Dtck.deployment.properties='))
+        for name in (*prepare_jpms.REST_CLIENT_PROPERTIES, 'tck.deployment.leading.slash'):
+            self.assertIn(name, forwarded.split('=', 1)[1].split(','))
+        self.assertIn('-Dtck.deployment.leading.slash=true', arguments)
+
+    def test_the_other_lanes_keep_the_standard_resource_lookup(self):
+        for suite in ('jakarta-rest', 'core-profile', 'config'):
+            self.assertNotIn('-Dtck.deployment.leading.slash=true', prepare_jpms.deployment_arguments(suite, 'x'))
+
+    def test_the_resteasy_client_and_the_servlet_six_api_are_left_off_the_lane(self):
+        for part in ('org/jboss/resteasy/', 'jakarta/servlet/jakarta.servlet-api/'):
+            self.assertTrue(any(part in excluded or excluded in part for excluded in prepare_jpms.REST_CLIENT_EXCLUDED
+                                + prepare_jpms.REST_CLIENT_NOT_FIXTURE), part)
+
+    def test_the_lane_runs_with_the_reactive_streams_api_resolved(self):
+        self.assertIn('org.reactivestreams', prepare_jpms.runtime_inputs('rest-client', False)[1])
+
+    def test_no_fixture_is_started_for_another_suite(self):
+        with run_tcks.rest_client_fixtures([dict(id='jakarta-rest')], Path('jvm.args'), Path('unused')):
+            pass
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -75,6 +75,11 @@ final class ArchiveRuntime implements AutoCloseable {
         for (String support : System.getProperty("tck.deployment.support", "").split(",")) {
             if (!support.isBlank()) classpath.add(location(Class.forName(support.trim(), false, ArchiveRuntime.class.getClassLoader())));
         }
+        // Libraries a suite's own fixtures need inside the deployment (WireMock and Jetty for the REST Client TCK),
+        // named by the lane as jar paths because they are not part of the product runtime.
+        for (String library : System.getProperty("tck.deployment.classpath", "").split(File.pathSeparator)) {
+            if (!library.isBlank()) classpath.add(Path.of(library.trim()));
+        }
         classpath.addAll(deployment.extraResources);
 
         String moduleName = deployment.name();
@@ -195,8 +200,19 @@ final class ArchiveRuntime implements AutoCloseable {
             if (process.isAlive())
                 throw new IOException("Deployment process " + process.pid() + " is still alive after forced shutdown");
         }
+        keepLog();
         deleteDirectory(directory);
         closed = true;
+    }
+
+    /** Copies the deployment's console output to the directory a run names, so its evidence outlives the deployment. */
+    private void keepLog() throws IOException {
+        String logs = System.getProperty("tck.deployment.logs");
+        Path log = directory.resolve("runtime.log");
+        if (logs == null || logs.isBlank() || !Files.isRegularFile(log)) return;
+        Path target = Path.of(logs);
+        Files.createDirectories(target);
+        Files.copy(log, target.resolve(directory.getFileName() + ".log"), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
     }
 
     private static void deleteDirectory(Path directory) throws IOException {

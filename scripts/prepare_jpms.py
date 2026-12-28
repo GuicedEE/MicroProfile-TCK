@@ -22,6 +22,20 @@ DEPLOYMENT_ONLY = ('org/jboss/resteasy/resteasy-client/', 'org/jboss/resteasy/re
                    'com/guicedee/services/httpclient/', 'com/guicedee/services/httpcore/',
                    'com/guicedee/services/reactive-streams/', 'com/guicedee/services/jandex/',
                    'commons-codec/', 'commons-logging/', 'jakarta/servlet/')
+# The REST Client TCK's own fixtures (WireMock, Jetty, the Reactive Streams TCK) are test libraries, not product runtime.
+# The deployments need them on their classpath, so the lane resolves them from the suite's test classpath and passes
+# every jar the product runtime does not already carry as tck.deployment.classpath. The TCK jar itself is left out:
+# each deployment archive packages the test classes it needs.
+REST_CLIENT_NOT_FIXTURE = ('org/eclipse/microprofile/rest/client/microprofile-rest-client-tck/', 'com/guicedee/tck/harness/',
+                           'jakarta/servlet/jakarta.servlet-api/')
+# The Core Profile graph carries the RESTEasy client for the Jakarta REST lane. The REST Client lane tests the Guiced client
+# in its place, and its Jetty fixtures need the Servlet 5 API that comes with them, which the Servlet 6.1 module of that
+# graph would hide, so this lane's runtime leaves the RESTEasy client, its wrappers and the Servlet API out.
+REST_CLIENT_EXCLUDED = ('org/jboss/resteasy/', 'com/guicedee/services/resteasy-core/', 'com/guicedee/services/httpclient/',
+                        'com/guicedee/services/httpcore/', 'com/guicedee/services/jandex/', 'commons-codec/',
+                        'commons-logging/', 'jakarta/servlet/')
+REST_CLIENT_PROPERTIES = ('wiremock.server.host', 'wiremock.server.port', 'org.eclipse.microprofile.rest.client.ssl.port',
+                          'sse.server.port', 'org.eclipse.microprofile.rest.client.tck.unusedURL')
 CONTROLLER_FORBIDDEN = re.compile(r'\borg\.jboss\.resteasy\.(client|core|spi)\b')
 
 
@@ -51,6 +65,34 @@ def rest_signature_arguments(paths, folder):
     return [f'"-Djimage.dir={image.as_posix()}"', f'"-Dsignature.sigTestClasspath={signature_path}"']
 
 
+def artifact_key(path):
+    """The repository directory of an artifact without its version, which identifies it across versions."""
+    return Path(path).parent.parent.as_posix()
+
+
+def rest_client_arguments(paths, folder, port_base):
+    """Ports and fixture libraries for the REST Client TCK, which runs WireMock, Jetty and Reactive Streams fixtures."""
+    classpath_file = folder / 'suite.classpath'
+    classpath_file.unlink(missing_ok=True)
+    with (folder / 'suite-classpath.log').open('w') as log:
+        subprocess.run([MAVEN, '-B', '-ntp', '-f', str(ROOT / 'rest-client/pom.xml'),
+                        'org.apache.maven.plugins:maven-dependency-plugin:3.11.0:build-classpath',
+                        f'-Dmdep.outputFile={classpath_file}'], cwd=ROOT, stdout=log, stderr=subprocess.STDOUT,
+                       check=True, timeout=300)
+    runtime = {artifact_key(path) for path in paths}
+    fixtures = [jar.as_posix() for jar in map(Path, classpath_file.read_text().strip().split(os.pathsep))
+                if artifact_key(jar) not in runtime and not any(part in jar.as_posix() for part in REST_CLIENT_NOT_FIXTURE)]
+    return [
+        f'"-Dtck.deployment.classpath={os.pathsep.join(fixtures)}"',
+        f'"-Dtck.fixture.classpath.file={classpath_file.as_posix()}"',
+        f'"-Dtck.deployment.logs={(folder / "deployment-logs").as_posix()}"',
+        '-Dwiremock.server.host=127.0.0.1', f'-Dwiremock.server.port={port_base}',
+        f'-Dorg.eclipse.microprofile.rest.client.ssl.port={port_base + 1}', f'-Dsse.server.port={port_base + 2}',
+        # A host no route leads to, so a connect timeout elapses instead of a lookup or a refusal failing at once.
+        f'-Dorg.eclipse.microprofile.rest.client.tck.unusedURL=http://10.255.255.1:{port_base + 3}/null',
+    ]
+
+
 def deployment_arguments(suite, roots, in_memory_telemetry=False):
     if suite == 'jakarta-inject':
         return ['--add-reads=com.google.guice=jakarta.inject.tck']
@@ -75,6 +117,17 @@ def deployment_arguments(suite, roots, in_memory_telemetry=False):
             'org.hamcrest.Matcher', 'org.jboss.arquillian.testng.Arquillian',
             'org.jboss.shrinkwrap.api.Archive', 'org.testng.ITestResult',
         ]))
+    if suite == 'rest-client':
+        # The deployments run the TestNG tests, which extend Arquillian, and read the fixture settings below.
+        arguments.append('-Dtck.deployment.support=' + ','.join([
+            'org.hamcrest.Matcher', 'org.jboss.arquillian.testng.Arquillian',
+            'org.jboss.shrinkwrap.api.Archive', 'org.testng.ITestResult',
+        ]))
+        properties.extend(REST_CLIENT_PROPERTIES)
+        # The SSL tests read /META-INF/certificates-dir.txt through the context class loader. Application servers accept
+        # the leading slash that ClassLoader.getResource rejects, so the deployment loader is made to as well.
+        arguments.append('-Dtck.deployment.leading.slash=true')
+        properties.append('tck.deployment.leading.slash')
     if suite == 'jwt':
         # The official deployments keep mp.jwt.* in the WAR root META-INF, a resource root of the deployment.
         arguments.append('-Dtck.deployment.war.root.config=true')
@@ -117,6 +170,12 @@ def runtime_inputs(suite, with_cdi=False):
     if suite in ('jakarta-rest', 'core-profile', 'jwt'):
         artifacts.append('rest')
         roots.append('com.guicedee.rest')
+    if suite == 'rest-client':
+        # The client under test, the Jakarta REST runtime that supplies its RuntimeDelegate, MicroProfile Config for the
+        # configuration-key tests, and the JSON APIs with their implementations for the JSON-P and JSON-B providers.
+        artifacts.extend(['rest-client', 'rest', 'config'])
+        roots.extend(['com.guicedee.rest.client', 'com.guicedee.rest', 'com.guicedee.microprofile.config',
+                      'jakarta.json', 'jakarta.json.bind', 'org.eclipse.parsson', 'org.reactivestreams'])
     if suite == 'jwt':
         # Key and claim configuration comes from MicroProfile Config, and the TCK endpoints are Jakarta REST resources.
         artifacts.append('config')
@@ -146,10 +205,12 @@ def output_folder(suite, with_cdi):
     return ROOT / 'target' / f'jpms-{name}'
 
 
-def prepare_runtime_manifest(suite, manifest, repository, with_cdi=False):
+def prepare_runtime_manifest(suite, manifest, repository, with_cdi=False, port_base=18100):
     nodes = json.loads(manifest.read_text(encoding='utf-8'))
     if not nodes:
         raise ValueError('The Core Profile runtime manifest is empty')
+    if suite == 'rest-client':
+        nodes = [node for node in nodes if not any('/' + part in node['path'] for part in REST_CLIENT_EXCLUDED)]
     paths = []
     for node in nodes:
         path = (repository / node['path']).resolve(strict=True)
@@ -184,6 +245,8 @@ def prepare_runtime_manifest(suite, manifest, repository, with_cdi=False):
     suite_arguments = deployment_arguments(suite, roots, in_memory_telemetry=True)
     if suite == 'jakarta-rest':
         suite_arguments.extend(rest_signature_arguments([Path(path) for path in paths], folder))
+    if suite == 'rest-client':
+        suite_arguments.extend(rest_client_arguments(paths, folder, port_base))
     if split:
         suite_arguments.append(f'"-Dtck.deployment.module.path={module_path}"')
     args_file.write_text('\n'.join([
@@ -195,9 +258,11 @@ def prepare_runtime_manifest(suite, manifest, repository, with_cdi=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--suite', choices=['inject', 'cdi-lite', 'cdi-lang-model', 'jakarta-inject', 'config', 'health', 'openapi', 'jwt', 'metrics-api', 'core-profile', 'jakarta-rest'], default='cdi-lite')
+    parser.add_argument('--suite', choices=['inject', 'cdi-lite', 'cdi-lang-model', 'jakarta-inject', 'config', 'health', 'openapi', 'jwt', 'metrics-api', 'core-profile', 'jakarta-rest', 'rest-client'], default='cdi-lite')
     parser.add_argument('--rest-smoke', action='store_true', help='Startup only, no REST signature artifacts')
     parser.add_argument('--with-cdi', action='store_true', help='Add the Guiced CDI bridge to an optional runtime')
+    parser.add_argument('--port-base', type=int, default=18100,
+                        help='First of four ports the REST Client TCK fixtures use: WireMock, SSL, SSE and the unused URL')
     parser.add_argument('--runtime-manifest', type=Path)
     parser.add_argument('--runtime-repository', type=Path)
     args = parser.parse_args()
@@ -205,11 +270,11 @@ def main():
     if args.rest_smoke and (suite != 'jakarta-rest' or args.runtime_manifest or args.runtime_repository):
         parser.error('--rest-smoke requires --suite jakarta-rest without replay inputs')
     if (suite in ('core-profile', 'jakarta-rest') and not args.rest_smoke) or args.runtime_manifest or args.runtime_repository:
-        if suite not in ('core-profile', 'jakarta-inject', 'jakarta-rest', *COMPONENT_MODULES):
+        if suite not in ('core-profile', 'jakarta-inject', 'jakarta-rest', 'rest-client', *COMPONENT_MODULES):
             parser.error('Runtime manifest inputs apply only to core-profile, jakarta-inject, jakarta-rest, config, metrics-api and health')
         if not args.runtime_manifest or not args.runtime_repository:
             parser.error('Provide --runtime-manifest and --runtime-repository from the DevSuite replay')
-        prepare_runtime_manifest(suite, args.runtime_manifest, args.runtime_repository.resolve(strict=True), args.with_cdi)
+        prepare_runtime_manifest(suite, args.runtime_manifest, args.runtime_repository.resolve(strict=True), args.with_cdi, args.port_base)
         return
     component = 'cdi' if suite in ('cdi-lite', 'cdi-lang-model', 'jakarta-inject') else suite
     folder = output_folder('rest-smoke' if args.rest_smoke else suite, args.with_cdi)
@@ -243,6 +308,8 @@ def main():
         subprocess.run(['java','--module-path',modulepath,'--add-modules',roots,'--show-module-resolution','-version'],
                        stdout=log,stderr=subprocess.STDOUT,check=True,timeout=60)
     arguments = deployment_arguments(suite, roots, in_memory_telemetry=suite == 'jakarta-rest')
+    if suite == 'rest-client':
+        arguments.extend(rest_client_arguments(paths, folder, args.port_base))
     (folder/'jvm.args').write_text('\n'.join([
         *arguments, '--module-path', f'"{modulepath}"', '--add-modules', roots,
     ]) + '\n', encoding='utf-8')

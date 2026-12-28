@@ -227,6 +227,26 @@ python scripts/run_tcks.py --suite core-profile --isolate-suite core-profile \
 
 The diagnostic compiles the Apache-licensed integration sources from the checksum-verified distribution into a separate local Maven artifact. The one-line change is confined to the StackWalker helper. The evidence records the official binary, source and diagnostic JAR checksums and the upstream correction. Use the official lane for acceptance evidence. The diagnostic results carry no Core Profile 10 compatibility credit.
 
+### REST Client lane
+
+The `rest-client` suite runs the official MicroProfile REST Client 4.0 TCK (`microprofile-rest-client-tck`, TestNG and Arquillian) against `com.guicedee:rest-client` on the same runtime graph as the Jakarta REST lane. Build and install the graph and the manifests exactly as above (the recipe in step 1 and 2), then:
+
+```sh
+python scripts/prepare_jpms.py --suite rest-client --port-base 45400 \
+  --runtime-manifest "$runtime_repository/plain-modulepath.json" --runtime-repository "$runtime_repository"
+python scripts/run_tcks.py --suite rest-client --isolate-suite rest-client --class-jobs 1 --class-timeout 300 \
+  --run-id candidate-rest-client --port-base 45400 --jvm-args-file target/jpms-rest-client/jvm.args
+```
+
+The lane differs from the others in what the TCK needs around the deployment:
+
+- **Fixtures.** The tests call an external WireMock server, an SSL server and an SSE server. `run_tcks.py` starts WireMock once for the run (`scripts/WireMockFixture.java`, launched with the suite's test classpath) and stops it afterwards. The ports are `--port-base` for WireMock, then the SSL, SSE and unreachable-address ports at the next three numbers, and the per-class Arquillian ports follow from `--port-base` as in the other lanes. `--class-jobs` stays at 1 because the stubs are shared.
+- **Test classpath.** The deployment JVM adds the TCK's test libraries (Jetty, WireMock, Hamcrest and the others, resolved from `rest-client/pom.xml`) as a classpath through `tck.deployment.classpath`, because they are not Guiced modules. The RESTEasy client and the Servlet 6.1 API are left off this lane's module path: the TCK's own servers need Servlet 5, and the lane must test the Guiced client rather than a second one.
+- **Leading-slash resources.** The SSL tests read `/META-INF/certificates-dir.txt` through the context class loader, which application servers accept and `ClassLoader` does not. The deployment loader of this lane tolerates the slash (`tck.deployment.leading.slash`).
+- **Diagnostics.** `tck.deployment.logs` keeps each deployment JVM's console output under `target/jpms-rest-client/deployment-logs`, because TestNG reports a Jetty or fixture failure only as a failed assertion.
+
+The plain lane has no CDI bridge, so the tests that inject a `@RestClient` or a `BeanManager` fail there by construction; the lane with the bridge (`--with-cdi` on both commands, with `core-profile-10-modulepath.json`) is the one that carries the whole selection. `com.guicedee:rest-client` binds `@RestClient` injection through Guice (`MicroProfileRestClientModule`) and the CDI module reports the scope and the bean metadata. The skipped Reactive Streams invocations are the ones that `PublisherVerification` itself skips: optional multicast requirements, rules it marks "Not verified by this TCK", and two that need a failed publisher the MicroProfile TCK does not supply.
+
 ## Change policy
 
 During baseline establishment, edit this repository only. Guiced implementation repairs are a later phase. Do not suppress failures, introduce reference implementations to obtain green results, or treat missing reports as success. Distinguish harness defects, API-version mismatches and confirmed runtime failures.

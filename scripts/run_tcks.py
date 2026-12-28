@@ -1,11 +1,13 @@
 """Run every selected suite independently; never turn missing/failed tests into success."""
 import argparse
 import concurrent.futures
+import contextlib
 from collections import Counter
 import datetime
 import hashlib
 import json
 import os
+import socket
 import subprocess
 import time
 import traceback
@@ -108,6 +110,52 @@ def check_launch_graph(args_file, suites):
             if any(line.startswith('root com.guicedee.cdi ') for line in resolution.splitlines()) != expected:
                 raise ValueError('CDI resolution does not match requested runtime')
             checked.add(expected)
+
+
+@contextlib.contextmanager
+def rest_client_fixtures(suites, jvm_args_file, run):
+    """The REST Client TCK needs a WireMock server the way its Arquillian setup would run one. It lives for the whole run."""
+    if not jvm_args_file or not any(suite['id'] == 'rest-client' for suite in suites):
+        yield
+        return
+    settings = {}
+    for line in jvm_args_file.read_text(encoding='utf-8').splitlines():
+        line = line.strip().strip('"')
+        if line.startswith('-D') and '=' in line:
+            name, value = line[2:].split('=', 1)
+            settings[name] = value
+    port, host = int(settings['wiremock.server.port']), settings.get('wiremock.server.host', '127.0.0.1')
+    root = run / 'wiremock'
+    root.mkdir()
+    with (run / 'wiremock.log').open('w', encoding='utf-8') as log:
+        # The server is a plain classpath process, so it takes the suite's whole test classpath, modules or not.
+        fixture_classpath = Path(settings['tck.fixture.classpath.file']).read_text(encoding='utf-8').strip()
+        process = subprocess.Popen(['java', '-cp', fixture_classpath,
+                                    str(Path(__file__).with_name('WireMockFixture.java')), '--port', str(port),
+                                    '--bind-address', host, '--root-dir', str(root), '--disable-banner'],
+                                   stdout=log, stderr=subprocess.STDOUT)
+        try:
+            deadline = time.monotonic() + 60
+            while True:
+                try:
+                    socket.create_connection((host, port), timeout=1).close()
+                    break
+                except OSError:
+                    if process.poll() is not None or time.monotonic() > deadline:
+                        raise RuntimeError(f'WireMock did not start on {host}:{port}, see {run / "wiremock.log"}')
+                    time.sleep(0.5)
+            yield
+        finally:
+            if os.name == 'nt':
+                # terminate() leaves the server running when it was started through the single-file source launcher.
+                subprocess.run(['taskkill', '/PID', str(process.pid), '/T', '/F'], stdout=subprocess.DEVNULL,
+                               stderr=subprocess.DEVNULL)
+            else:
+                process.terminate()
+            try:
+                process.wait(timeout=15)
+            except subprocess.TimeoutExpired:
+                process.kill()
 
 
 def select_suites(suites, names, with_cdi):
@@ -462,7 +510,7 @@ def main():
                   jvmArgumentsFile=str(args.jvm_args_file) if args.jvm_args_file else None,
                   jvmArgumentsSha256=hashlib.sha256(args.jvm_args_file.read_bytes()).hexdigest() if args.jvm_args_file else None)
     (run/'environment.json').write_text(json.dumps(metadata,indent=2)+'\n')
-    with concurrent.futures.ThreadPoolExecutor(max_workers=args.jobs) as pool:
+    with rest_client_fixtures(suites, args.jvm_args_file, run), concurrent.futures.ThreadPoolExecutor(max_workers=args.jobs) as pool:
         futures=[pool.submit(execute_classes,suite,run,args.class_timeout,ports[suite['id']],args.class_jobs,args.jvm_args_file)
                  if suite['id'] in args.isolate_suite else pool.submit(
                      execute, suite, run, args.timeout, ports[suite['id']],
