@@ -1,26 +1,26 @@
 {
- "runId": "c-plain",
+ "runId": "w-plain",
  "label": "local run, not CI",
  "platform": "Windows 11 Pro 10.0.26300, Java(TM) SE Runtime Environment 25+37-LTS, Maven 4.0.0-rc-7 wrapper, Python 3.15.2",
  "selection": "Core Profile 10.0.1 rest-tck-suite (ee.jakarta.tck.coreprofile.rs.CoreProfileRestTCKSuite) over Jakarta REST TCK 3.1.5",
  "totals": {
   "tests": 2647,
-  "passed": 2515,
-  "failed": 0,
+  "passed": 2514,
+  "failed": 1,
   "skipped": 132
  },
  "source": {
-  "rest": "390f2cd3d75a282a55b3042288c817563af8df65",
-  "restJarSha256": "02c896cfb1414488e1521306c510b82dabd4d4a91b860e0289698bf3a41f2ae9",
-  "microprofileTck": "cdd7260f761faa937568ad739016bf2cccf0bca3",
-  "developmentSuiteRuntimeGraph": "002cbed940ca1457f687afa2608335a0d1875c10 (tools/tck-runtime/core-profile-10, run with the uncommitted guiced.version 2.9.0-SNAPSHOT)"
+  "rest": "fd6440ce2ef8c89bf41049b4de4574a115449186",
+  "restJarSha256": "b8fed04117feb625619bd74bede5c5eef86e6b55b7f6f0b18fbba2aad8e70249",
+  "microprofileTck": "6ab335dc3772dfd2e677f00a8b95cbc75ff35dac",
+  "developmentSuiteRuntimeGraph": "9dba4d0 (tools/tck-runtime/core-profile-10, without the RESTEasy client; guiced.version 2.9.0-SNAPSHOT is committed)"
  },
  "upstreamArtifacts": {
   "jakarta-restful-ws-tck-3.1.5.jar": "575f8dbd7e905ebd8d9f43a940e5726267106256f799bdcea2721f50c26cad5d",
   "rest-tck-suite-10.0.1.jar": "cbee185aba10cd5a74944eaba39e2725bb4cfc96c6c40ec350af3a01b2848af1"
  },
  "rawResults": {
-  "TEST-ee.jakarta.tck.coreprofile.rs.CoreProfileRestTCKSuite.xml": "8cc5537d0264e0072764f2e0ece1866107c681a36d02463b3e4cd2fbf16ce42d"
+  "TEST-ee.jakarta.tck.coreprofile.rs.CoreProfileRestTCKSuite.xml": "c167d3b92b9c8b63bd7b0e86e9bfd39040ad469b252714a4c2908b551f1d8fb3"
  },
  "dispositions": [],
  "skippedDisposition": "all skipped cases are @Disabled in the upstream TCK sources (JUnit skip message ends with is @Disabled); they are outside the product",
@@ -429,7 +429,8 @@
    "passed": 2
   },
   "ee.jakarta.tck.ws.rs.spec.context.server.JAXRSClientIT": {
-   "passed": 5
+   "failed": 1,
+   "passed": 4
   },
   "ee.jakarta.tck.ws.rs.spec.contextprovider.JsonbContextProviderIT": {
    "passed": 1
@@ -506,27 +507,71 @@
  },
  "lanes": {
   "plain": {
-   "runId": "c-plain",
+   "runId": "w-plain",
    "cdiBridgeOnModulePath": false,
-   "passed": 2515,
-   "failed": 0,
+   "passed": 2514,
+   "failed": 1,
    "skipped": 132,
-   "portBase": 43000,
+   "portBase": 30200,
    "rawResults": {
-    "TEST-ee.jakarta.tck.coreprofile.rs.CoreProfileRestTCKSuite.xml": "8cc5537d0264e0072764f2e0ece1866107c681a36d02463b3e4cd2fbf16ce42d"
+    "TEST-ee.jakarta.tck.coreprofile.rs.CoreProfileRestTCKSuite.xml": "c167d3b92b9c8b63bd7b0e86e9bfd39040ad469b252714a4c2908b551f1d8fb3"
    }
   },
   "withCdi": {
-   "runId": "c-cdi",
+   "runId": "w-cdi",
    "cdiBridgeOnModulePath": true,
-   "passed": 2515,
-   "failed": 0,
+   "passed": 2514,
+   "failed": 1,
    "skipped": 132,
-   "portBase": 43700,
+   "portBase": 30600,
    "rawResults": {
-    "TEST-ee.jakarta.tck.coreprofile.rs.CoreProfileRestTCKSuite.xml": "236579ea2cdc408490b6e8fefba66d4a2ff7f46a804a0a7b128b3b0b12c68f00"
+    "TEST-ee.jakarta.tck.coreprofile.rs.CoreProfileRestTCKSuite.xml": "3b8ecdf484b1054e5fd94b8da402a3aeacf58b1a4d318dfb802189c98387a652"
    },
-   "note": "identical per-method outcomes to the plain lane"
+   "note": "identical per-method outcomes to the plain lane (0 differences over 2647 methods); no class-level teardown record"
+  },
+  "historicalWithClient": {
+   "runId": "c-plain",
+   "totals": {
+    "tests": 2647,
+    "passed": 2515,
+    "failed": 0,
+    "skipped": 132
+   },
+   "source": {
+    "rest": "390f2cd3d75a282a55b3042288c817563af8df65",
+    "restJarSha256": "02c896cfb1414488e1521306c510b82dabd4d4a91b860e0289698bf3a41f2ae9",
+    "microprofileTck": "cdd7260f761faa937568ad739016bf2cccf0bca3",
+    "developmentSuiteRuntimeGraph": "002cbed940ca1457f687afa2608335a0d1875c10 (tools/tck-runtime/core-profile-10, run with the uncommitted guiced.version 2.9.0-SNAPSHOT)"
+   },
+   "rawResults": {
+    "TEST-ee.jakarta.tck.coreprofile.rs.CoreProfileRestTCKSuite.xml": "8cc5537d0264e0072764f2e0ece1866107c681a36d02463b3e4cd2fbf16ce42d"
+   },
+   "lanes": {
+    "plain": {
+     "runId": "c-plain",
+     "cdiBridgeOnModulePath": false,
+     "passed": 2515,
+     "failed": 0,
+     "skipped": 132,
+     "portBase": 43000,
+     "rawResults": {
+      "TEST-ee.jakarta.tck.coreprofile.rs.CoreProfileRestTCKSuite.xml": "8cc5537d0264e0072764f2e0ece1866107c681a36d02463b3e4cd2fbf16ce42d"
+     }
+    },
+    "withCdi": {
+     "runId": "c-cdi",
+     "cdiBridgeOnModulePath": true,
+     "passed": 2515,
+     "failed": 0,
+     "skipped": 132,
+     "portBase": 43700,
+     "rawResults": {
+      "TEST-ee.jakarta.tck.coreprofile.rs.CoreProfileRestTCKSuite.xml": "236579ea2cdc408490b6e8fefba66d4a2ff7f46a804a0a7b128b3b0b12c68f00"
+     },
+     "note": "identical per-method outcomes to the plain lane"
+    }
+   },
+   "note": "Superseded: the RESTEasy client was in the Core Profile runtime graph. Removed by the maintainer on 28 Dec 2026."
   },
   "control": {
    "runId": "ctl-plain",
@@ -573,28 +618,27 @@
   "note": "The suite header agrees on failures plus errors and disagrees on tests and skipped. Every record is a distinct class and method (no duplicates), all 132 skips are upstream @Disabled, and the records equal the upstream discovery exactly, so the authoritative count is the reconciliation, not the header. The cause is in how Surefire totals a JUnit Platform suite; the harness records the mismatch and does not hide it."
  },
  "comparison": {
-  "previousHeadline": "fin2-plain / fin3b-plain",
+  "previousHeadline": "c-plain / c-cdi (RESTEasy client in the graph, superseded)",
   "previous": {
-   "passed": 2514,
-   "failed": 1,
+   "passed": 2515,
+   "failed": 0,
    "skipped": 132,
    "selected": 2647
   },
-  "regressions": [],
-  "newlyPassing": [
+  "regressions": [
    "spec.context.server.JAXRSClientIT#applicationInjectionTest"
   ],
-  "differencesFromControl": 1,
-  "note": "Per-method outcomes of the plain lane without and with the client in the graph differ in that one method only; the with-CDI lane equals the plain lane."
+  "newlyPassing": [],
+  "differencesFromControl": 0,
+  "note": "Removing the client returns the plain lane to the earlier ctl-plain/fin3b-plain result: 2514 passed, 1 failed, 132 skipped. The ledgers of the graph with and without the client differ in applicationInjectionTest only; the with-CDI lane equals the plain lane."
  },
- "gateNote": "SUMMARY.md prints the gate as BLOCKED because 132 invocations are upstream @Disabled skips and Surefire records REPORT_COUNT_MISMATCH for the suite header; no invocation fails.",
+ "gateNote": "SUMMARY.md prints the gate as BLOCKED because applicationInjectionTest fails (the open ClientBuilder gap), 132 invocations are upstream @Disabled skips, and Surefire records REPORT_COUNT_MISMATCH for the suite header.",
  "runtimeGraph": {
-  "clientImplementation": "org.jboss.resteasy:resteasy-client 6.2.20.Final with the Guiced resteasy-core and httpclient wrappers (jandex, reactive-streams, httpcore, commons-codec, commons-logging, jakarta.servlet as their dependencies)",
-  "controller": "The controller JVM keeps its own copy of the client on its test classpath; these 11 jars are not on its --module-path and reach only the deployment JVMs through -Dtck.deployment.module.path.",
+  "clientImplementation": "none. No org.jboss.resteasy jar and no com.guicedee.services resteasy-core, httpclient or httpcore wrapper is in the graph.",
+  "controller": "The Arquillian controller keeps the TCK test-scoped RESTEasy client on its own test classpath (jakarta-rest-core-profile profile); it is test infrastructure, not part of the product graph, and the controller and the deployments now share one module path.",
   "jars": {
-   "plain": 114,
-   "withCdi": 115,
-   "control": 103
+   "plain": 103,
+   "withCdi": 104
   }
  },
  "submissionNotes": {
@@ -603,12 +647,21 @@
  },
  "perMethodLedger": {
   "file": "jakarta-rest-3.1.5-ledger.tsv",
-  "sha256": "4d8f4e4d42920cc05fd7d77a1d4e04880acb3b0e2b538bafcaad208629ab8795",
+  "sha256": "0f6ca8cd2350cf974f6d669a31e0c531864da6f6b256390d3c84da332a03abe0",
   "invocations": 2647,
-  "source": "Verification runs v-plain and v-cdi of MicroProfile-TCK c7c73d142f76828a3bdb0f51d738d892d1f327ee (git archive, fresh directory) on the same hosts and toolchain as the accepted runs, written by scripts/record_ledger.py. Both lanes give 2515 passed, 0 failed, 132 skipped over 2647 selected with 0 per-method differences between them, and 0 against the independent confirmation run cjr-plain; the accepted run c-plain was compared by the confirmer (0 differences).",
-  "verificationRawResults": {
-   "v-plain": "7c3a207bafdd1df36ba6c8bd3c9b3f381b1150ac941e2c0bf4e07e4633990695",
-   "v-cdi": "be03cad74d88ee86bced77d2d54cce6f217ae0d414528405c34cb685d8fd172a"
+  "source": "Runs w-plain and w-cdi of MicroProfile-TCK 6ab335dc3772dfd2e677f00a8b95cbc75ff35dac (git archive, fresh directory) with DevelopmentSuite tools/tck-runtime at 9dba4d0, written by scripts/record_ledger.py from the plain lane. 2514 passed, 1 failed (applicationInjectionTest), 132 skipped over 2647 selected; 0 per-method differences between the lanes. The previous ledger (RESTEasy client in the graph, 2515 passed) differed in that one method only.",
+  "rawResults": {
+   "w-plain": "c167d3b92b9c8b63bd7b0e86e9bfd39040ad469b252714a4c2908b551f1d8fb3",
+   "w-cdi": "3b8ecdf484b1054e5fd94b8da402a3aeacf58b1a4d318dfb802189c98387a652"
   }
- }
+ },
+ "openGaps": [
+  {
+   "method": "ee.jakarta.tck.ws.rs.spec.context.server.JAXRSClientIT#applicationInjectionTest",
+   "status": "failed",
+   "disposition": "OPEN_REQUIRED_CASE_GAP (not an exclusion, not NOT_APPLICABLE)",
+   "cause": "Provider for jakarta.ws.rs.client.ClientBuilder cannot be found: the Guiced Core Profile graph carries no Jakarta REST client implementation (RESTEasy client removed by the maintainer, 28 Dec 2026).",
+   "openDecision": "Guiced ships its own Vert.x-based, CDI-free ClientBuilder, or the method is accepted as a gap for the TCK submission."
+  }
+ ]
 }

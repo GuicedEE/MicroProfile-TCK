@@ -2448,7 +2448,7 @@ ee.jakarta.tck.ws.rs.spec.client.webtarget.JAXRSClientIT#mutableWithRespectToCon
 ee.jakarta.tck.ws.rs.spec.client.webtarget.JAXRSClientIT#webTargetConfigNotImpactClientTest	passed
 ee.jakarta.tck.ws.rs.spec.context.client.JAXRSClientIT#clientReaderTest	passed
 ee.jakarta.tck.ws.rs.spec.context.client.JAXRSClientIT#clientWriterTest	passed
-ee.jakarta.tck.ws.rs.spec.context.server.JAXRSClientIT#applicationInjectionTest	passed
+ee.jakarta.tck.ws.rs.spec.context.server.JAXRSClientIT#applicationInjectionTest	failed
 ee.jakarta.tck.ws.rs.spec.context.server.JAXRSClientIT#methodArgumentsInjectionTest	passed
 ee.jakarta.tck.ws.rs.spec.context.server.JAXRSClientIT#resourceInjectionTest	passed
 ee.jakarta.tck.ws.rs.spec.context.server.JAXRSClientIT#serverReaderInjectionTest	passed
