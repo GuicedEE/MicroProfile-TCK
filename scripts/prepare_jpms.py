@@ -4,7 +4,6 @@ import hashlib
 import json
 import os
 from pathlib import Path
-import re
 import subprocess
 from maven import MAVEN, ROOT, CDI_SUITES
 from prepare_core import INJECT_ARTIFACT_SHA256, prepare_inject_artifact
@@ -13,43 +12,20 @@ from prepare_core import INJECT_ARTIFACT_SHA256, prepare_inject_artifact
 COMPONENT_MODULES = {'metrics-api': 'com.guicedee.metrics', 'config': 'com.guicedee.microprofile.config', 'health': 'com.guicedee.health', 'openapi': 'com.guicedee.openapi', 'jwt': 'com.guicedee.microprofile.jwt'}
 JSON_PROCESSING_VERSION = '1.1.7'
 REST_SIGNATURE_MODULES = ('java.base', 'java.rmi', 'java.sql', 'java.naming')
-# The product's Jakarta REST client (RESTEasy, its Guiced wrappers and what they require) serves the deployments, which
-# may call ClientBuilder. The Arquillian controller carries its own copy of that client on the test classpath, so
-# resolving these modules in the controller JVM as well would split their packages between the boot layer and the
-# classpath. Their jars are therefore handed to the deployments only, through tck.deployment.module.path.
-DEPLOYMENT_ONLY = ('org/jboss/resteasy/resteasy-client/', 'org/jboss/resteasy/resteasy-client-api/',
-                   'org/jboss/resteasy/resteasy-core-spi/', 'com/guicedee/services/resteasy-core/',
-                   'com/guicedee/services/httpclient/', 'com/guicedee/services/httpcore/',
-                   'com/guicedee/services/reactive-streams/', 'com/guicedee/services/jandex/',
-                   'commons-codec/', 'commons-logging/', 'jakarta/servlet/')
 # The REST Client TCK's own fixtures (WireMock, Jetty, the Reactive Streams TCK) are test libraries, not product runtime.
 # The deployments need them on their classpath, so the lane resolves them from the suite's test classpath and passes
 # every jar the product runtime does not already carry as tck.deployment.classpath. The TCK jar itself is left out:
 # each deployment archive packages the test classes it needs.
 REST_CLIENT_NOT_FIXTURE = ('org/eclipse/microprofile/rest/client/microprofile-rest-client-tck/', 'com/guicedee/tck/harness/',
                            'jakarta/servlet/jakarta.servlet-api/')
-# The Core Profile graph carries the RESTEasy client for the Jakarta REST lane. The REST Client lane tests the Guiced client
-# in its place, and its Jetty fixtures need the Servlet 5 API that comes with them, which the Servlet 6.1 module of that
-# graph would hide, so this lane's runtime leaves the RESTEasy client, its wrappers and the Servlet API out.
+# The Core Profile graph carries no RESTEasy client. The REST Client lane tests the Guiced client, and its Jetty fixtures
+# need the Servlet 5 API, which a Servlet 6.1 module on the path would hide, so this lane's runtime keeps the RESTEasy
+# client, its wrappers and the Servlet API out should a graph bring them.
 REST_CLIENT_EXCLUDED = ('org/jboss/resteasy/', 'com/guicedee/services/resteasy-core/', 'com/guicedee/services/httpclient/',
                         'com/guicedee/services/httpcore/', 'com/guicedee/services/jandex/', 'commons-codec/',
                         'commons-logging/', 'jakarta/servlet/')
 REST_CLIENT_PROPERTIES = ('wiremock.server.host', 'wiremock.server.port', 'org.eclipse.microprofile.rest.client.ssl.port',
                           'sse.server.port', 'org.eclipse.microprofile.rest.client.tck.unusedURL')
-CONTROLLER_FORBIDDEN = re.compile(r'\borg\.jboss\.resteasy\.(client|core|spi)\b')
-
-
-def controller_paths(paths):
-    """The runtime jars the controller JVM resolves: everything except the deployments' Jakarta REST client."""
-    return [path for path in paths if not any('/' + part in path for part in DEPLOYMENT_ONLY)]
-
-
-def verify_controller(module_path, roots):
-    resolution = subprocess.check_output(['java', '--module-path', module_path, '--add-modules', roots,
-                                          '--show-module-resolution', '-version'],
-                                         stderr=subprocess.STDOUT, text=True, timeout=60)
-    if CONTROLLER_FORBIDDEN.search(resolution):
-        raise ValueError('The controller module path resolves a RESTEasy client module that its classpath also carries')
 
 
 def rest_signature_arguments(paths, folder):
@@ -228,17 +204,13 @@ def prepare_runtime_manifest(suite, manifest, repository, with_cdi=False, port_b
     fixture = None
     if suite == 'jakarta-inject':
         module_path, roots, fixture = add_inject_fixture(module_path, roots)
-    split = suite in ('core-profile', 'jakarta-rest') and len(controller_paths(paths)) != len(paths)
-    controller_path = os.pathsep.join(controller_paths(paths)) if split else module_path
-    if split:
-        verify_controller(controller_path, roots)
     command = ['java', '--module-path', module_path, '--add-modules', roots]
     with (folder / 'module-resolution.log').open('w') as log:
         subprocess.run([*command, '--validate-modules'], check=True, stdout=log, stderr=subprocess.STDOUT, timeout=60)
         subprocess.run([*command, '--show-module-resolution', '-version'], check=True, stdout=log,
                        stderr=subprocess.STDOUT, timeout=60)
     (folder / 'manifest.json').write_text(json.dumps(dict(roots=roots.split(','), fixtureModule=fixture, artifacts=[
-        dict(path=path, sha256=node['sha256'], deploymentOnly=split and path not in controller_path.split(os.pathsep))
+        dict(path=path, sha256=node['sha256'])
         for path, node in zip(paths, nodes, strict=True)
     ]), indent=2) + '\n', encoding='utf-8')
     args_file = folder / 'jvm.args'
@@ -247,11 +219,9 @@ def prepare_runtime_manifest(suite, manifest, repository, with_cdi=False, port_b
         suite_arguments.extend(rest_signature_arguments([Path(path) for path in paths], folder))
     if suite == 'rest-client':
         suite_arguments.extend(rest_client_arguments(paths, folder, port_base))
-    if split:
-        suite_arguments.append(f'"-Dtck.deployment.module.path={module_path}"')
     args_file.write_text('\n'.join([
         *suite_arguments,
-        '--module-path', f'"{controller_path}"', '--add-modules', roots,
+        '--module-path', f'"{module_path}"', '--add-modules', roots,
     ]) + '\n', encoding='utf-8')
     print(f'{suite} JPMS argument file for {len(paths)} runtime JARs: {args_file}')
 
