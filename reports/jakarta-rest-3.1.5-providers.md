@@ -47,3 +47,9 @@ Only the sub-resource locator (ranges do not overlap: after worst 28989 against 
 ## Gate and count mismatch
 
 `SUMMARY.md` prints the gate as `BLOCKED` while any invocation is skipped or the report has issues. Here no invocation fails, 132 are upstream `@Disabled` skips, and Surefire records `REPORT_COUNT_MISMATCH` for the suite header: it declares tests=1682 and skipped=4 against 2647 and 132 distinct per-invocation records (failures plus errors agree at 0). The records are the authoritative count because they equal the upstream discovery exactly; the discrepancy is in how Surefire totals a JUnit Platform suite and is not corrected by the harness.
+
+## Scope and submission notes
+
+- `SeBootstrapIT` (7 methods) is `UNSUPPORTED_BY_DESIGN` by the maintainer's scope decision of 28 Dec 2026: Guiced REST runs on Vert.x, started by the Guiced web server from the application lifecycle, so `SeBootstrap` (starting an `Application` from plain Java SE) is intentionally not provided. The 7 methods get no pass credit and are listed as a submission note. Whether Quarkus REST supports `SeBootstrap` is unconfirmed (searched, nothing found); that is a known gap to note for the TCK submission, not something to build. Nothing else is excluded by applicability.
+- The upstream Core selector tags out 142 further methods of the 3.1.5 artifact, which are not part of the selected profile and were not run: 96 `xml_binding`, 39 `servlet` and 7 `security`. Servlets, WARs and CDI are not part of the base product.
+- The per-method statuses of the lane are in `jakarta-rest-3.1.5-ledger.tsv` and the per-class counts in `perClass` of the JSON report.

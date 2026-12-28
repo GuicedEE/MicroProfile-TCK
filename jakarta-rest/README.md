@@ -25,3 +25,10 @@ The [matched URI rerun](../reports/jakarta-rest-3.1.5-matched-uri.md) covers the
 Run `python scripts/run_tcks.py --suite jakarta-rest` for the wider inventory diagnostic.
 See the [baseline](../reports/baseline-2026-10-23/README.md) and [work register](../reports/WORK_REGISTER.md).
 Blocked, skipped and unobserved tests do not count as passes.
+
+## Scope of the selection and submission notes
+
+The selection is the upstream Core Profile REST selection: 2647 methods, of which 2515 pass, none fail and 132 are upstream `@Disabled` skips. Two groups of the published artifact are not in it, and neither gets pass credit:
+
+- **`SeBootstrapIT`, 7 methods, `UNSUPPORTED_BY_DESIGN`.** Maintainer scope decision of 28 Dec 2026: Guiced REST runs on Vert.x, started by the Guiced web server from the application lifecycle, so `SeBootstrap` (starting an `Application` from plain Java SE) is intentionally not provided and no code changes for it. The class stays excluded from the run and from the discovery by `RestApplicabilityFilter`, and the 7 methods are listed as a submission note, not counted as passes. Whether Quarkus REST supports `SeBootstrap` is unconfirmed (searched, nothing found), so that is recorded as a known gap to note for the TCK submission, not something to build.
+- **142 methods the Core selector tags out, which are not part of the selected profile:** 96 `xml_binding`, 39 `servlet` and 7 `security`. Servlets, WARs and CDI are not part of the base product (CDI is an optional add-on bridge, and the plain lane without it is the headline). They are not run in this lane and no result is claimed for them.

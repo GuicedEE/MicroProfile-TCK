@@ -246,7 +246,7 @@
           "disposition": "UNSUPPORTED_BY_DESIGN",
           "group": "sebootstrap",
           "methods": 7,
-          "reason": "Jakarta REST SeBootstrap starts an application through a bootstrap provider found with ServiceLoader. Guiced REST is started by the Guiced Vert.x web server from the application lifecycle and does not register a SeBootstrap.Provider, so SeBootstrap is intentionally unsupported and no code changes for it."
+          "reason": "Maintainer scope decision, 28 Dec 2026: Guiced REST runs on Vert.x, started by the Guiced web server from the application lifecycle, so SeBootstrap (starting an Application from plain Java SE through a bootstrap provider found with ServiceLoader) is intentionally not provided and no code changes for it. Servlets, WARs and CDI are not part of the base product. The 7 methods get no pass credit and are listed as a submission note. Quarkus REST support for SeBootstrap is unconfirmed (searched, nothing found): a known gap to note for the TCK submission, not something to build."
         }
       ]
     },

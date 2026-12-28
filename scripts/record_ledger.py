@@ -58,7 +58,7 @@ def main():
     if args.providers:
         report = json.loads(args.providers.read_text(encoding='utf-8'))
         report['perClass'] = per_class(ledger)
-        args.providers.write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
+        args.providers.write_text(json.dumps(report, indent=1) + '\n', encoding='utf-8')
     if args.compare:
         difference = compare(ledger, load_ledger(args.compare))
         print({name: len(keys) for name, keys in difference.items()})

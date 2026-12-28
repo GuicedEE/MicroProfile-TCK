@@ -25,7 +25,485 @@
  "dispositions": [],
  "skippedDisposition": "all skipped cases are @Disabled in the upstream TCK sources (JUnit skip message ends with is @Disabled); they are outside the product",
  "skipped": 132,
- "perClass": {},
+ "perClass": {
+  "ee.jakarta.tck.ws.rs.api.client.client.JAXRSClientIT": {
+   "passed": 49
+  },
+  "ee.jakarta.tck.ws.rs.api.client.clientbuilder.JAXRSClientIT": {
+   "passed": 2
+  },
+  "ee.jakarta.tck.ws.rs.api.client.clientrequestcontext.JAXRSClientIT": {
+   "passed": 41
+  },
+  "ee.jakarta.tck.ws.rs.api.client.clientresponsecontext.JAXRSClientIT": {
+   "passed": 28
+  },
+  "ee.jakarta.tck.ws.rs.api.client.entity.JAXRSClientIT": {
+   "passed": 17
+  },
+  "ee.jakarta.tck.ws.rs.api.client.invocation.JAXRSClientIT": {
+   "passed": 26
+  },
+  "ee.jakarta.tck.ws.rs.api.client.invocationcallback.JAXRSClientIT": {
+   "passed": 2
+  },
+  "ee.jakarta.tck.ws.rs.api.client.responseprocessingexception.JAXRSClientIT": {
+   "passed": 11
+  },
+  "ee.jakarta.tck.ws.rs.api.client.webtarget.JAXRSClientIT": {
+   "passed": 47
+  },
+  "ee.jakarta.tck.ws.rs.api.rs.badrequestexception.JAXRSClientIT": {
+   "passed": 12
+  },
+  "ee.jakarta.tck.ws.rs.api.rs.bindingpriority.JAXRSClientIT": {
+   "passed": 2
+  },
+  "ee.jakarta.tck.ws.rs.api.rs.clienterrorexception.JAXRSClientIT": {
+   "passed": 32
+  },
+  "ee.jakarta.tck.ws.rs.api.rs.core.abstractmultivaluedmap.JAXRSClientIT": {
+   "passed": 32
+  },
+  "ee.jakarta.tck.ws.rs.api.rs.core.cachecontrol.JAXRSClientIT": {
+   "passed": 14
+  },
+  "ee.jakarta.tck.ws.rs.api.rs.core.configurable.JAXRSClientIT": {
+   "passed": 4
+  },
+  "ee.jakarta.tck.ws.rs.api.rs.core.configuration.JAXRSClientIT": {
+   "passed": 17
+  },
+  "ee.jakarta.tck.ws.rs.api.rs.core.cookie.JAXRSClientIT": {
+   "passed": 10
+  },
+  "ee.jakarta.tck.ws.rs.api.rs.core.entitytag.JAXRSClientIT": {
+   "passed": 6
+  },
+  "ee.jakarta.tck.ws.rs.api.rs.core.form.JAXRSClientIT": {
+   "passed": 3
+  },
+  "ee.jakarta.tck.ws.rs.api.rs.core.genericentity.JAXRSClientIT": {
+   "passed": 11
+  },
+  "ee.jakarta.tck.ws.rs.api.rs.core.generictype.JAXRSClientIT": {
+   "passed": 5
+  },
+  "ee.jakarta.tck.ws.rs.api.rs.core.link.JAXRSClientIT": {
+   "passed": 32
+  },
+  "ee.jakarta.tck.ws.rs.api.rs.core.linkbuilder.JAXRSClientIT": {
+   "passed": 32
+  },
+  "ee.jakarta.tck.ws.rs.api.rs.core.linkjaxblink.JAXRSClientIT": {
+   "passed": 3
+  },
+  "ee.jakarta.tck.ws.rs.api.rs.core.mediatype.JAXRSClientIT": {
+   "passed": 20
+  },
+  "ee.jakarta.tck.ws.rs.api.rs.core.multivaluedhashmap.JAXRSClientIT": {
+   "passed": 10
+  },
+  "ee.jakarta.tck.ws.rs.api.rs.core.multivaluedmap.JAXRSClientIT": {
+   "passed": 17
+  },
+  "ee.jakarta.tck.ws.rs.api.rs.core.newcookie.JAXRSClientIT": {
+   "passed": 31
+  },
+  "ee.jakarta.tck.ws.rs.api.rs.core.nocontentexception.JAXRSClientIT": {
+   "passed": 4
+  },
+  "ee.jakarta.tck.ws.rs.api.rs.core.responsebuilder.BuilderClientIT": {
+   "passed": 97
+  },
+  "ee.jakarta.tck.ws.rs.api.rs.core.responseclient.JAXRSClientIT": {
+   "passed": 85
+  },
+  "ee.jakarta.tck.ws.rs.api.rs.core.responsestatustype.JAXRSClientIT": {
+   "passed": 4
+  },
+  "ee.jakarta.tck.ws.rs.api.rs.core.uribuilder.JAXRSClientIT": {
+   "passed": 125,
+   "skipped": 1
+  },
+  "ee.jakarta.tck.ws.rs.api.rs.core.variant.JAXRSClientIT": {
+   "passed": 16
+  },
+  "ee.jakarta.tck.ws.rs.api.rs.core.variantlistbuilder.JAXRSClientIT": {
+   "passed": 6
+  },
+  "ee.jakarta.tck.ws.rs.api.rs.ext.interceptor.reader.interceptorcontext.JAXRSClientIT": {
+   "passed": 17
+  },
+  "ee.jakarta.tck.ws.rs.api.rs.ext.interceptor.reader.readerinterceptorcontext.JAXRSClientIT": {
+   "passed": 7
+  },
+  "ee.jakarta.tck.ws.rs.api.rs.ext.runtimedelegate.create.JAXRSClientIT": {
+   "passed": 12
+  },
+  "ee.jakarta.tck.ws.rs.api.rs.ext.runtimedelegate.setinstance.JAXRSClientIT": {
+   "passed": 2
+  },
+  "ee.jakarta.tck.ws.rs.api.rs.forbiddenexception.JAXRSClientIT": {
+   "passed": 12
+  },
+  "ee.jakarta.tck.ws.rs.api.rs.internalservererrorexception.JAXRSClientIT": {
+   "passed": 12
+  },
+  "ee.jakarta.tck.ws.rs.api.rs.notacceptableexception.JAXRSClientIT": {
+   "passed": 12
+  },
+  "ee.jakarta.tck.ws.rs.api.rs.notallowedexception.JAXRSClientIT": {
+   "passed": 20
+  },
+  "ee.jakarta.tck.ws.rs.api.rs.notauthorizedexception.JAXRSClientIT": {
+   "passed": 14
+  },
+  "ee.jakarta.tck.ws.rs.api.rs.notfoundexception.JAXRSClientIT": {
+   "passed": 12
+  },
+  "ee.jakarta.tck.ws.rs.api.rs.notsupportedexception.JAXRSClientIT": {
+   "passed": 1
+  },
+  "ee.jakarta.tck.ws.rs.api.rs.processingexception.JAXRSClientIT": {
+   "passed": 11
+  },
+  "ee.jakarta.tck.ws.rs.api.rs.redirectexception.JAXRSClientIT": {
+   "passed": 16
+  },
+  "ee.jakarta.tck.ws.rs.api.rs.runtimetype.JAXRSClientIT": {
+   "passed": 2
+  },
+  "ee.jakarta.tck.ws.rs.api.rs.servererrorexception.JAXRSClientIT": {
+   "passed": 32
+  },
+  "ee.jakarta.tck.ws.rs.api.rs.serviceunavailableexception.JAXRSClientIT": {
+   "passed": 1
+  },
+  "ee.jakarta.tck.ws.rs.api.rs.webapplicationexceptiontest.JAXRSClientIT": {
+   "passed": 14
+  },
+  "ee.jakarta.tck.ws.rs.ee.resource.java2entity.JAXRSClientIT": {
+   "passed": 4
+  },
+  "ee.jakarta.tck.ws.rs.ee.resource.webappexception.mapper.JAXRSClientIT": {
+   "passed": 11
+  },
+  "ee.jakarta.tck.ws.rs.ee.resource.webappexception.nomapper.JAXRSClientIT": {
+   "passed": 14
+  },
+  "ee.jakarta.tck.ws.rs.ee.rs.beanparam.cookie.plain.JAXRSClientIT": {
+   "passed": 16
+  },
+  "ee.jakarta.tck.ws.rs.ee.rs.beanparam.form.plain.JAXRSClientIT": {
+   "passed": 18
+  },
+  "ee.jakarta.tck.ws.rs.ee.rs.beanparam.header.plain.JAXRSClientIT": {
+   "passed": 16
+  },
+  "ee.jakarta.tck.ws.rs.ee.rs.beanparam.matrix.plain.JAXRSClientIT": {
+   "passed": 18
+  },
+  "ee.jakarta.tck.ws.rs.ee.rs.beanparam.path.plain.JAXRSClientIT": {
+   "passed": 18
+  },
+  "ee.jakarta.tck.ws.rs.ee.rs.beanparam.plain.JAXRSClientIT": {
+   "passed": 14
+  },
+  "ee.jakarta.tck.ws.rs.ee.rs.beanparam.query.plain.JAXRSClientIT": {
+   "passed": 18
+  },
+  "ee.jakarta.tck.ws.rs.ee.rs.client.asyncinvoker.JAXRSClientIT": {
+   "passed": 147
+  },
+  "ee.jakarta.tck.ws.rs.ee.rs.client.clientrequestcontext.JAXRSClientIT": {
+   "passed": 4
+  },
+  "ee.jakarta.tck.ws.rs.ee.rs.client.invocationbuilder.JAXRSClientIT": {
+   "passed": 15
+  },
+  "ee.jakarta.tck.ws.rs.ee.rs.client.syncinvoker.JAXRSClientIT": {
+   "passed": 98
+  },
+  "ee.jakarta.tck.ws.rs.ee.rs.constrainedto.JAXRSClientIT": {
+   "passed": 8
+  },
+  "ee.jakarta.tck.ws.rs.ee.rs.container.requestcontext.illegalstate.JAXRSClientIT": {
+   "passed": 6
+  },
+  "ee.jakarta.tck.ws.rs.ee.rs.container.resourceinfo.JAXRSClientIT": {
+   "passed": 2
+  },
+  "ee.jakarta.tck.ws.rs.ee.rs.container.responsecontext.JAXRSClientIT": {
+   "passed": 54,
+   "skipped": 3
+  },
+  "ee.jakarta.tck.ws.rs.ee.rs.cookieparam.JAXRSClientIT": {
+   "passed": 17
+  },
+  "ee.jakarta.tck.ws.rs.ee.rs.cookieparam.locator.JAXRSLocatorClientIT": {
+   "passed": 9
+  },
+  "ee.jakarta.tck.ws.rs.ee.rs.cookieparam.sub.JAXRSSubClientIT": {
+   "passed": 17
+  },
+  "ee.jakarta.tck.ws.rs.ee.rs.core.application.JAXRSClientIT": {
+   "passed": 4
+  },
+  "ee.jakarta.tck.ws.rs.ee.rs.core.configurable.JAXRSClientIT": {
+   "passed": 21
+  },
+  "ee.jakarta.tck.ws.rs.ee.rs.core.configuration.JAXRSClientIT": {
+   "passed": 4
+  },
+  "ee.jakarta.tck.ws.rs.ee.rs.core.headers.JAXRSClientIT": {
+   "passed": 10
+  },
+  "ee.jakarta.tck.ws.rs.ee.rs.core.request.JAXRSClientIT": {
+   "passed": 28
+  },
+  "ee.jakarta.tck.ws.rs.ee.rs.core.response.JAXRSClientIT": {
+   "passed": 68
+  },
+  "ee.jakarta.tck.ws.rs.ee.rs.core.responsebuilder.JAXRSClientIT": {
+   "passed": 1
+  },
+  "ee.jakarta.tck.ws.rs.ee.rs.core.uriinfo.JAXRSClientIT": {
+   "passed": 19,
+   "skipped": 1
+  },
+  "ee.jakarta.tck.ws.rs.ee.rs.delete.JAXRSClientIT": {
+   "passed": 4
+  },
+  "ee.jakarta.tck.ws.rs.ee.rs.ext.interceptor.clientwriter.interceptorcontext.JAXRSClientIT": {
+   "passed": 15
+  },
+  "ee.jakarta.tck.ws.rs.ee.rs.ext.interceptor.clientwriter.writerinterceptorcontext.JAXRSClientIT": {
+   "passed": 9
+  },
+  "ee.jakarta.tck.ws.rs.ee.rs.ext.interceptor.containerreader.interceptorcontext.JAXRSClientIT": {
+   "passed": 15
+  },
+  "ee.jakarta.tck.ws.rs.ee.rs.ext.interceptor.containerreader.readerinterceptorcontext.JAXRSClientIT": {
+   "passed": 7
+  },
+  "ee.jakarta.tck.ws.rs.ee.rs.ext.interceptor.containerwriter.interceptorcontext.JAXRSClientIT": {
+   "passed": 15
+  },
+  "ee.jakarta.tck.ws.rs.ee.rs.ext.interceptor.containerwriter.writerinterceptorcontext.JAXRSClientIT": {
+   "passed": 9
+  },
+  "ee.jakarta.tck.ws.rs.ee.rs.ext.paramconverter.JAXRSClientIT": {
+   "passed": 27
+  },
+  "ee.jakarta.tck.ws.rs.ee.rs.ext.providers.JAXRSProvidersClientIT": {
+   "passed": 21
+  },
+  "ee.jakarta.tck.ws.rs.ee.rs.formparam.JAXRSClientIT": {
+   "passed": 22
+  },
+  "ee.jakarta.tck.ws.rs.ee.rs.formparam.locator.JAXRSLocatorClientIT": {
+   "passed": 8
+  },
+  "ee.jakarta.tck.ws.rs.ee.rs.formparam.sub.JAXRSSubClientIT": {
+   "passed": 21
+  },
+  "ee.jakarta.tck.ws.rs.ee.rs.get.JAXRSClientIT": {
+   "passed": 9
+  },
+  "ee.jakarta.tck.ws.rs.ee.rs.head.JAXRSClientIT": {
+   "passed": 4
+  },
+  "ee.jakarta.tck.ws.rs.ee.rs.headerparam.JAXRSClientIT": {
+   "passed": 25
+  },
+  "ee.jakarta.tck.ws.rs.ee.rs.headerparam.locator.JAXRSLocatorClientIT": {
+   "passed": 17
+  },
+  "ee.jakarta.tck.ws.rs.ee.rs.headerparam.sub.JAXRSSubClientIT": {
+   "passed": 25
+  },
+  "ee.jakarta.tck.ws.rs.ee.rs.matrixparam.JAXRSClientIT": {
+   "passed": 26
+  },
+  "ee.jakarta.tck.ws.rs.ee.rs.matrixparam.locator.JAXRSLocatorClientIT": {
+   "passed": 17
+  },
+  "ee.jakarta.tck.ws.rs.ee.rs.matrixparam.sub.JAXRSSubClientIT": {
+   "passed": 26
+  },
+  "ee.jakarta.tck.ws.rs.ee.rs.options.JAXRSClientIT": {
+   "passed": 2
+  },
+  "ee.jakarta.tck.ws.rs.ee.rs.pathparam.JAXRSClientIT": {
+   "passed": 16
+  },
+  "ee.jakarta.tck.ws.rs.ee.rs.pathparam.locator.JAXRSLocatorClientIT": {
+   "passed": 13
+  },
+  "ee.jakarta.tck.ws.rs.ee.rs.pathparam.sub.JAXRSSubClientIT": {
+   "passed": 16
+  },
+  "ee.jakarta.tck.ws.rs.ee.rs.produceconsume.JAXRSClientIT": {
+   "passed": 20
+  },
+  "ee.jakarta.tck.ws.rs.ee.rs.put.JAXRSClientIT": {
+   "passed": 3
+  },
+  "ee.jakarta.tck.ws.rs.ee.rs.queryparam.JAXRSClientIT": {
+   "passed": 27
+  },
+  "ee.jakarta.tck.ws.rs.ee.rs.queryparam.sub.JAXRSSubClientIT": {
+   "passed": 27
+  },
+  "ee.jakarta.tck.ws.rs.jaxrs21.api.client.invocationbuilder.JAXRSClientIT": {
+   "passed": 4
+  },
+  "ee.jakarta.tck.ws.rs.jaxrs21.ee.client.executor.async.JAXRSClientIT": {
+   "skipped": 57
+  },
+  "ee.jakarta.tck.ws.rs.jaxrs21.ee.client.executor.rx.JAXRSClientIT": {
+   "passed": 2,
+   "skipped": 29
+  },
+  "ee.jakarta.tck.ws.rs.jaxrs21.ee.client.rxinvoker.JAXRSClientIT": {
+   "passed": 59,
+   "skipped": 39
+  },
+  "ee.jakarta.tck.ws.rs.jaxrs21.ee.patch.server.JAXRSClientIT": {
+   "passed": 1
+  },
+  "ee.jakarta.tck.ws.rs.jaxrs21.ee.priority.JAXRSClientIT": {
+   "passed": 2
+  },
+  "ee.jakarta.tck.ws.rs.jaxrs21.ee.sse.ssebroadcaster.JAXRSClientIT": {
+   "skipped": 1
+  },
+  "ee.jakarta.tck.ws.rs.jaxrs21.ee.sse.sseeventsink.JAXRSClientIT": {
+   "passed": 14
+  },
+  "ee.jakarta.tck.ws.rs.jaxrs21.ee.sse.sseeventsource.JAXRSClientIT": {
+   "passed": 14,
+   "skipped": 1
+  },
+  "ee.jakarta.tck.ws.rs.jaxrs21.spec.classsubresourcelocator.JAXRSClientIT": {
+   "passed": 1
+  },
+  "ee.jakarta.tck.ws.rs.jaxrs21.spec.completionstage.JAXRSClientIT": {
+   "passed": 1
+  },
+  "ee.jakarta.tck.ws.rs.jaxrs31.spec.extensions.JAXRSClientIT": {
+   "passed": 2
+  },
+  "ee.jakarta.tck.ws.rs.servlet3.rs.applicationpath.JAXRSClientIT": {
+   "passed": 2
+  },
+  "ee.jakarta.tck.ws.rs.servlet3.rs.core.streamingoutput.JAXRSClientIT": {
+   "passed": 3
+  },
+  "ee.jakarta.tck.ws.rs.servlet3.rs.ext.paramconverter.autodiscovery.JAXRSClientIT": {
+   "passed": 1
+  },
+  "ee.jakarta.tck.ws.rs.signaturetest.jaxrs.JAXRSSigTestIT": {
+   "passed": 1
+  },
+  "ee.jakarta.tck.ws.rs.spec.client.exceptions.ClientExceptionsIT": {
+   "passed": 1
+  },
+  "ee.jakarta.tck.ws.rs.spec.client.instance.JAXRSClientIT": {
+   "passed": 2
+  },
+  "ee.jakarta.tck.ws.rs.spec.client.invocations.JAXRSClientIT": {
+   "passed": 5
+  },
+  "ee.jakarta.tck.ws.rs.spec.client.resource.JAXRSClientIT": {
+   "passed": 1
+  },
+  "ee.jakarta.tck.ws.rs.spec.client.typedentities.JAXRSClientIT": {
+   "passed": 19
+  },
+  "ee.jakarta.tck.ws.rs.spec.client.webtarget.JAXRSClientIT": {
+   "passed": 6
+  },
+  "ee.jakarta.tck.ws.rs.spec.context.client.JAXRSClientIT": {
+   "passed": 2
+  },
+  "ee.jakarta.tck.ws.rs.spec.context.server.JAXRSClientIT": {
+   "passed": 5
+  },
+  "ee.jakarta.tck.ws.rs.spec.contextprovider.JsonbContextProviderIT": {
+   "passed": 1
+  },
+  "ee.jakarta.tck.ws.rs.spec.filter.dynamicfeature.JAXRSClientIT": {
+   "passed": 2
+  },
+  "ee.jakarta.tck.ws.rs.spec.filter.exception.JAXRSClientIT": {
+   "passed": 13
+  },
+  "ee.jakarta.tck.ws.rs.spec.filter.globalbinding.JAXRSClientIT": {
+   "passed": 2
+  },
+  "ee.jakarta.tck.ws.rs.spec.filter.lastvalue.JAXRSClientIT": {
+   "passed": 4
+  },
+  "ee.jakarta.tck.ws.rs.spec.filter.namebinding.JAXRSClientIT": {
+   "passed": 6
+  },
+  "ee.jakarta.tck.ws.rs.spec.inheritance.JAXRSClientIT": {
+   "passed": 2
+  },
+  "ee.jakarta.tck.ws.rs.spec.provider.exceptionmapper.JAXRSClientIT": {
+   "passed": 7
+  },
+  "ee.jakarta.tck.ws.rs.spec.provider.reader.JAXRSClientIT": {
+   "passed": 5
+  },
+  "ee.jakarta.tck.ws.rs.spec.provider.sort.JAXRSClientIT": {
+   "passed": 4
+  },
+  "ee.jakarta.tck.ws.rs.spec.provider.standard.JAXRSClientIT": {
+   "passed": 8
+  },
+  "ee.jakarta.tck.ws.rs.spec.provider.standardwithjaxrsclient.JAXRSClientIT": {
+   "passed": 11
+  },
+  "ee.jakarta.tck.ws.rs.spec.provider.visibility.JAXRSClientIT": {
+   "passed": 4
+  },
+  "ee.jakarta.tck.ws.rs.spec.provider.writer.JAXRSClientIT": {
+   "passed": 5
+  },
+  "ee.jakarta.tck.ws.rs.spec.resource.annotationprecedence.JAXRSClientIT": {
+   "passed": 10
+  },
+  "ee.jakarta.tck.ws.rs.spec.resource.annotationprecedence.subclass.JAXRSClientIT": {
+   "passed": 12
+  },
+  "ee.jakarta.tck.ws.rs.spec.resource.locator.JAXRSClientIT": {
+   "passed": 1
+  },
+  "ee.jakarta.tck.ws.rs.spec.resource.requestmatching.JAXRSClientIT": {
+   "passed": 39
+  },
+  "ee.jakarta.tck.ws.rs.spec.resource.responsemediatype.JAXRSClientIT": {
+   "passed": 17
+  },
+  "ee.jakarta.tck.ws.rs.spec.resource.valueofandfromstring.JAXRSClientIT": {
+   "passed": 10
+  },
+  "ee.jakarta.tck.ws.rs.spec.resourceconstructor.JAXRSClientIT": {
+   "passed": 9
+  },
+  "ee.jakarta.tck.ws.rs.spec.returntype.JAXRSClientIT": {
+   "passed": 10
+  },
+  "ee.jakarta.tck.ws.rs.spec.template.JAXRSClientIT": {
+   "passed": 6
+  },
+  "ee.jakarta.tck.ws.rs.uribuilder.UriBuilderIT": {
+   "passed": 4
+  }
+ },
  "lanes": {
   "plain": {
    "runId": "c-plain",
@@ -69,7 +547,7 @@
    "class": "ee.jakarta.tck.ws.rs.sebootstrap.SeBootstrapIT",
    "disposition": "UNSUPPORTED_BY_DESIGN",
    "methods": 7,
-   "reason": "Guiced REST is started by the Guiced Vert.x web server and registers no SeBootstrap provider. Removed from the suite run and from the selection discovery by RestApplicabilityFilter, so it is not counted as a failure or a pass."
+   "reason": "Maintainer scope decision, 28 Dec 2026: Guiced REST runs on Vert.x, started by the Guiced web server from the application lifecycle, so SeBootstrap is intentionally not provided. Removed from the suite run and from the selection discovery by RestApplicabilityFilter, so it is not counted as a failure or a pass. The 7 methods get no pass credit and are listed as a submission note."
   }
  ],
  "selectionReconciliation": {
@@ -117,6 +595,20 @@
    "plain": 114,
    "withCdi": 115,
    "control": 103
+  }
+ },
+ "submissionNotes": {
+  "seBootstrapIT": "7 methods, UNSUPPORTED_BY_DESIGN, no pass credit. Quarkus REST support for SeBootstrap is unconfirmed (searched, nothing found): a known gap to note for the TCK submission, not something to build.",
+  "notPartOfSelectedProfile": "142 methods tagged out by the Core selector, not run: 96 xml_binding, 39 servlet, 7 security."
+ },
+ "perMethodLedger": {
+  "file": "jakarta-rest-3.1.5-ledger.tsv",
+  "sha256": "4d8f4e4d42920cc05fd7d77a1d4e04880acb3b0e2b538bafcaad208629ab8795",
+  "invocations": 2647,
+  "source": "Verification runs v-plain and v-cdi of MicroProfile-TCK c7c73d142f76828a3bdb0f51d738d892d1f327ee (git archive, fresh directory) on the same hosts and toolchain as the accepted runs, written by scripts/record_ledger.py. Both lanes give 2515 passed, 0 failed, 132 skipped over 2647 selected with 0 per-method differences between them, and 0 against the independent confirmation run cjr-plain; the accepted run c-plain was compared by the confirmer (0 differences).",
+  "verificationRawResults": {
+   "v-plain": "7c3a207bafdd1df36ba6c8bd3c9b3f381b1150ac941e2c0bf4e07e4633990695",
+   "v-cdi": "be03cad74d88ee86bced77d2d54cce6f217ae0d414528405c34cb685d8fd172a"
   }
  }
 }
