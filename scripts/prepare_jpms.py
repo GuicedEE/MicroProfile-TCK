@@ -28,6 +28,10 @@ REST_CLIENT_EXCLUDED = ('org/jboss/resteasy/', 'com/guicedee/services/resteasy-c
 # automatic module in the same packages, so a graph that carries both splits them; the lane stops instead of choosing.
 REST_CLIENT_API_WRAPPER = 'com/guicedee/services/microprofile-rest-client-api/'
 REST_CLIENT_API_UPSTREAM = 'org/eclipse/microprofile/rest/client/microprofile-rest-client-api/'
+# The REST Client's Publisher return types need the Reactive Streams API, an optional dependency of com.guicedee:rest-client
+# that the Core Profile graph does not carry (it used to arrive with the RESTEasy client). The lane adds the Guiced
+# wrapper from the same private repository, so the Server-Sent Events tests run against a resolved module.
+REST_CLIENT_ADDITIONS = (('com/guicedee/services/reactive-streams', 'reactive-streams'),)
 REST_CLIENT_PROPERTIES = ('wiremock.server.host', 'wiremock.server.port', 'org.eclipse.microprofile.rest.client.ssl.port',
                           'sse.server.port', 'org.eclipse.microprofile.rest.client.tck.unusedURL')
 
@@ -48,6 +52,21 @@ def rest_signature_arguments(paths, folder):
 def artifact_key(path):
     """The repository directory of an artifact without its version, which identifies it across versions."""
     return Path(path).parent.parent.as_posix()
+
+
+def rest_client_additions(nodes, repository):
+    """Manifest entries for the optional jars the lane needs and the graph does not bring, from the runtime repository."""
+    additions = []
+    for directory, artifact in REST_CLIENT_ADDITIONS:
+        if any('/' + directory + '/' in Path(node['path']).as_posix() for node in nodes):
+            continue
+        jars = [jar for jar in (repository / directory).glob(f'*/{artifact}-*.jar')
+                if not jar.name.endswith(('-sources.jar', '-javadoc.jar'))]
+        if len(jars) != 1:
+            raise ValueError(f'The REST Client lane needs exactly one {artifact} JAR in {repository / directory}, found {len(jars)}')
+        with jars[0].open('rb') as jar:
+            additions.append(dict(path=jars[0].resolve().as_posix(), sha256=hashlib.file_digest(jar, 'sha256').hexdigest()))
+    return additions
 
 
 def verify_rest_client_api(paths, runtime=True):
@@ -204,6 +223,7 @@ def prepare_runtime_manifest(suite, manifest, repository, with_cdi=False, port_b
         raise ValueError('The Core Profile runtime manifest is empty')
     if suite == 'rest-client':
         nodes = [node for node in nodes if not any('/' + part in node['path'] for part in REST_CLIENT_EXCLUDED)]
+        nodes += rest_client_additions(nodes, repository)
     paths = []
     for node in nodes:
         path = (repository / node['path']).resolve(strict=True)

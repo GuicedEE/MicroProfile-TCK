@@ -57,6 +57,23 @@ class RestClientLaneTest(unittest.TestCase):
             prepare_jpms.verify_rest_client_api(['repo/com/guicedee/rest-client/x.jar'])
         prepare_jpms.verify_rest_client_api(['repo/com/guicedee/services/some-other.jar'], runtime=False)
 
+    def test_the_lane_adds_the_reactive_streams_wrapper_the_graph_no_longer_carries(self):
+        import hashlib, tempfile
+        with tempfile.TemporaryDirectory() as folder:
+            repository = Path(folder)
+            directory = repository / 'com/guicedee/services/reactive-streams/2.9.0-SNAPSHOT'
+            directory.mkdir(parents=True)
+            (directory / 'reactive-streams-2.9.0-SNAPSHOT.jar').write_bytes(b'jar')
+            (directory / 'reactive-streams-2.9.0-SNAPSHOT-sources.jar').write_bytes(b'sources')
+            added = prepare_jpms.rest_client_additions([dict(path='x/com/guicedee/client/c.jar', sha256='')], repository)
+            self.assertEqual(1, len(added))
+            self.assertTrue(added[0]['path'].endswith('reactive-streams-2.9.0-SNAPSHOT.jar'))
+            self.assertEqual(hashlib.sha256(b'jar').hexdigest(), added[0]['sha256'])
+            # A graph that already carries it gets nothing added.
+            self.assertEqual([], prepare_jpms.rest_client_additions([dict(path=added[0]['path'], sha256='')], repository))
+            with self.assertRaisesRegex(ValueError, 'exactly one'):
+                prepare_jpms.rest_client_additions([], repository / 'missing')
+
     def test_no_fixture_is_started_for_another_suite(self):
         with run_tcks.rest_client_fixtures([dict(id='jakarta-rest')], Path('jvm.args'), Path('unused')):
             pass
