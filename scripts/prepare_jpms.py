@@ -24,6 +24,10 @@ REST_CLIENT_NOT_FIXTURE = ('org/eclipse/microprofile/rest/client/microprofile-re
 REST_CLIENT_EXCLUDED = ('org/jboss/resteasy/', 'com/guicedee/services/resteasy-core/', 'com/guicedee/services/httpclient/',
                         'com/guicedee/services/httpcore/', 'com/guicedee/services/jandex/', 'commons-codec/',
                         'commons-logging/', 'jakarta/servlet/')
+# The MicroProfile REST Client API reaches the lane as the Guiced Services wrapper, a named module. The upstream jar is an
+# automatic module in the same packages, so a graph that carries both splits them; the lane stops instead of choosing.
+REST_CLIENT_API_WRAPPER = 'com/guicedee/services/microprofile-rest-client-api/'
+REST_CLIENT_API_UPSTREAM = 'org/eclipse/microprofile/rest/client/microprofile-rest-client-api/'
 REST_CLIENT_PROPERTIES = ('wiremock.server.host', 'wiremock.server.port', 'org.eclipse.microprofile.rest.client.ssl.port',
                           'sse.server.port', 'org.eclipse.microprofile.rest.client.tck.unusedURL')
 
@@ -46,6 +50,18 @@ def artifact_key(path):
     return Path(path).parent.parent.as_posix()
 
 
+def verify_rest_client_api(paths, runtime=True):
+    """The REST Client API must come from the wrapper alone: upstream on the module path or the fixture classpath is an error."""
+    names = [Path(path).as_posix() for path in paths]
+    upstream = [name for name in names if REST_CLIENT_API_UPSTREAM in name]
+    if upstream:
+        raise ValueError('The upstream microprofile-rest-client-api jar must not join the REST Client lane, which uses the '
+                         'com.guicedee.services wrapper: ' + ', '.join(upstream))
+    wrapper = [name for name in names if REST_CLIENT_API_WRAPPER in name]
+    if runtime and len(wrapper) != 1:
+        raise ValueError(f'The REST Client lane needs exactly one microprofile-rest-client-api wrapper JAR, found {len(wrapper)}')
+
+
 def rest_client_arguments(paths, folder, port_base):
     """Ports and fixture libraries for the REST Client TCK, which runs WireMock, Jetty and Reactive Streams fixtures."""
     classpath_file = folder / 'suite.classpath'
@@ -55,6 +71,7 @@ def rest_client_arguments(paths, folder, port_base):
                         'org.apache.maven.plugins:maven-dependency-plugin:3.11.0:build-classpath',
                         f'-Dmdep.outputFile={classpath_file}'], cwd=ROOT, stdout=log, stderr=subprocess.STDOUT,
                        check=True, timeout=300)
+    verify_rest_client_api(classpath_file.read_text().strip().split(os.pathsep), runtime=False)
     runtime = {artifact_key(path) for path in paths}
     fixtures = [jar.as_posix() for jar in map(Path, classpath_file.read_text().strip().split(os.pathsep))
                 if artifact_key(jar) not in runtime and not any(part in jar.as_posix() for part in REST_CLIENT_NOT_FIXTURE)]
@@ -196,6 +213,8 @@ def prepare_runtime_manifest(suite, manifest, repository, with_cdi=False, port_b
             raise ValueError(f'Core Profile runtime checksum mismatch for {path}')
         paths.append(path.as_posix())
 
+    if suite == 'rest-client':
+        verify_rest_client_api(paths)
     folder = output_folder(suite, with_cdi)
     folder.mkdir(parents=True, exist_ok=True)
     roots = ','.join(runtime_inputs(suite, with_cdi)[1])

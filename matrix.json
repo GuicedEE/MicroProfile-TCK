@@ -100,7 +100,25 @@
       "version": "4.0",
       "runtime": "rest-client",
       "engine": "testng",
-      "category": "platform"
+      "category": "platform",
+      "applicability": [
+        {
+          "class": "org.eclipse.microprofile.rest.client.tck.cditests.HasSessionScopeTest",
+          "disposition": "NOT_APPLICABLE",
+          "group": "session-scope",
+          "methods": 3,
+          "invocations": 7,
+          "reason": "Maintainer scope decision, 29 Dec 2026: Guiced runs on Vert.x with no servlets and no HTTP session, so the CDI Session scope is intentionally not provided and no code changes for it (a client interface that asks for @SessionScoped fails the deployment with a message that says so). The class has 3 test methods (7 invocations with the Arquillian configuration methods: 1 failed, 6 skipped when it was run); it is left out of the run, gets no pass credit and is listed as a submission note. Nothing else in this suite is excluded."
+        },
+        {
+          "class": "org.eclipse.microprofile.rest.client.tck.cditests.HasConversationScopeTest",
+          "disposition": "NOT_APPLICABLE",
+          "group": "conversation-scope",
+          "methods": 3,
+          "invocations": 7,
+          "reason": "Maintainer scope decision, 29 Dec 2026: Guiced runs on Vert.x with no servlets and no HTTP session, so the CDI Conversation scope is intentionally not provided and no code changes for it (a client interface that asks for @ConversationScoped fails the deployment with a message that says so). The class has 3 test methods (7 invocations with the Arquillian configuration methods: 1 failed, 6 skipped when it was run); it is left out of the run, gets no pass credit and is listed as a submission note. Nothing else in this suite is excluded."
+        }
+      ]
     },
     {
       "id": "context-propagation",

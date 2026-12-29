@@ -39,9 +39,11 @@
       <scope>test</scope>
     </dependency>
     <dependency>
-      <groupId>org.eclipse.microprofile.rest.client</groupId>
+      <!-- The Guiced Services wrapper of the MicroProfile REST Client API, the named module that rest-client requires.
+           The upstream jar is an automatic module in the same packages, so it must not join this lane's graph. -->
+      <groupId>com.guicedee.services</groupId>
       <artifactId>microprofile-rest-client-api</artifactId>
-      <version>4.0</version>
+      <version>${guiced.version}</version>
       <scope>test</scope>
     </dependency>
     <dependency>
@@ -49,6 +51,12 @@
       <artifactId>microprofile-rest-client-tck</artifactId>
       <version>4.0</version>
       <scope>test</scope>
+      <exclusions>
+        <exclusion>
+          <groupId>org.eclipse.microprofile.rest.client</groupId>
+          <artifactId>microprofile-rest-client-api</artifactId>
+        </exclusion>
+      </exclusions>
     </dependency>
     <dependency>
       <groupId>com.guicedee.tck</groupId>
@@ -135,9 +143,7 @@
             <include>org/eclipse/microprofile/rest/client/tck/cditests/ConfigKeyForMultipleInterfacesTest.java</include>
             <include>org/eclipse/microprofile/rest/client/tck/cditests/ConfigKeyTest.java</include>
             <include>org/eclipse/microprofile/rest/client/tck/cditests/HasAppScopeTest.java</include>
-            <include>org/eclipse/microprofile/rest/client/tck/cditests/HasConversationScopeTest.java</include>
             <include>org/eclipse/microprofile/rest/client/tck/cditests/HasRequestScopeTest.java</include>
-            <include>org/eclipse/microprofile/rest/client/tck/cditests/HasSessionScopeTest.java</include>
             <include>org/eclipse/microprofile/rest/client/tck/cditests/HasSingletonScopeTest.java</include>
             <include>org/eclipse/microprofile/rest/client/tck/jsonb/InvokeWithJsonBProviderTest.java</include>
             <include>org/eclipse/microprofile/rest/client/tck/sse/BasicReactiveStreamsTest.java</include>

@@ -45,9 +45,44 @@ class RestClientLaneTest(unittest.TestCase):
     def test_the_lane_runs_with_the_reactive_streams_api_resolved(self):
         self.assertIn('org.reactivestreams', prepare_jpms.runtime_inputs('rest-client', False)[1])
 
+    def test_the_api_comes_from_the_wrapper_and_never_from_the_upstream_jar(self):
+        wrapper = 'repo/com/guicedee/services/microprofile-rest-client-api/2.9.0-SNAPSHOT/microprofile-rest-client-api-2.9.0-SNAPSHOT.jar'
+        upstream = 'repo/org/eclipse/microprofile/rest/client/microprofile-rest-client-api/4.0/microprofile-rest-client-api-4.0.jar'
+        prepare_jpms.verify_rest_client_api(['repo/com/guicedee/rest-client/x.jar', wrapper])
+        with self.assertRaisesRegex(ValueError, 'upstream'):
+            prepare_jpms.verify_rest_client_api([wrapper, upstream])
+        with self.assertRaisesRegex(ValueError, 'upstream'):
+            prepare_jpms.verify_rest_client_api([upstream], runtime=False)
+        with self.assertRaisesRegex(ValueError, 'exactly one'):
+            prepare_jpms.verify_rest_client_api(['repo/com/guicedee/rest-client/x.jar'])
+        prepare_jpms.verify_rest_client_api(['repo/com/guicedee/services/some-other.jar'], runtime=False)
+
     def test_no_fixture_is_started_for_another_suite(self):
         with run_tcks.rest_client_fixtures([dict(id='jakarta-rest')], Path('jvm.args'), Path('unused')):
             pass
+
+
+class RestClientApplicabilityTest(unittest.TestCase):
+    def suite(self):
+        return next(row for row in json.loads((ROOT / 'matrix.json').read_text())['suites'] if row['id'] == 'rest-client')
+
+    def test_only_the_session_and_conversation_scope_classes_are_not_applicable(self):
+        entries = {entry['class']: entry for entry in self.suite()['applicability']}
+        self.assertEqual({'org.eclipse.microprofile.rest.client.tck.cditests.HasSessionScopeTest',
+                          'org.eclipse.microprofile.rest.client.tck.cditests.HasConversationScopeTest'}, set(entries))
+        for entry in entries.values():
+            self.assertEqual('NOT_APPLICABLE', entry['disposition'])
+            self.assertEqual((3, 7), (entry['methods'], entry['invocations']))
+            self.assertIn('29 Dec 2026', entry['reason'])
+
+    def test_the_class_run_leaves_those_two_out_and_keeps_every_other_class(self):
+        import run_classes
+        inventory = next(row for row in json.loads((ROOT / 'reports/inventory.json').read_text()) if row['id'] == 'rest-client')
+        everything = {candidate['name'] for candidate in inventory['candidateClasses']}
+        selected = set(run_classes.selection_candidates(self.suite(), inventory))
+        self.assertEqual({entry['class'] for entry in self.suite()['applicability']}, everything - selected)
+        self.assertIn('org.eclipse.microprofile.rest.client.tck.sse.ReactiveStreamsPublisherTckTest', selected)
+        self.assertEqual(62, len(everything))
 
 
 if __name__ == '__main__':
