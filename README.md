@@ -232,11 +232,20 @@ The diagnostic compiles the Apache-licensed integration sources from the checksu
 The `rest-client` suite runs the official MicroProfile REST Client 4.0 TCK (`microprofile-rest-client-tck`, TestNG and Arquillian) against `com.guicedee:rest-client` on the same runtime graph as the Jakarta REST lane. Build and install the graph and the manifests exactly as above (the recipe in step 1 and 2), then:
 
 ```sh
+# The lane with the CDI bridge carries the whole selection, so it is the one that gives the result.
+python scripts/prepare_jpms.py --suite rest-client --with-cdi --port-base 45400 \
+  --runtime-manifest "$runtime_repository/core-profile-10-modulepath.json" --runtime-repository "$runtime_repository"
+python scripts/run_tcks.py --suite rest-client --with-cdi --isolate-suite rest-client --class-jobs 1 --class-timeout 300 \
+  --run-id candidate-rest-client-cdi --port-base 45500 --jvm-args-file target/jpms-rest-client-with-cdi/jvm.args
+
+# The plain lane, without the CDI module on the module path.
 python scripts/prepare_jpms.py --suite rest-client --port-base 45400 \
   --runtime-manifest "$runtime_repository/plain-modulepath.json" --runtime-repository "$runtime_repository"
 python scripts/run_tcks.py --suite rest-client --isolate-suite rest-client --class-jobs 1 --class-timeout 300 \
-  --run-id candidate-rest-client --port-base 45400 --jvm-args-file target/jpms-rest-client/jvm.args
+  --run-id candidate-rest-client --port-base 45500 --jvm-args-file target/jpms-rest-client/jvm.args
 ```
+
+**The two `--port-base` values must differ.** `prepare_jpms.py` gives the fixtures the four ports from its base (WireMock, SSL, SSE and the unreachable address: 45400 to 45403 above) and writes them into `jvm.args`. `run_tcks.py` gives every test class its own Arquillian port from its base, one per class in order (45500 onward above, 62 classes). With the same value for both, the first class's deployment port is the one WireMock already listens on and that class fails with a `BindException`. Keep the two ranges apart, and keep the ports of a run free of any other process. `--with-cdi` goes on both commands, because the CDI lane's module path and `jvm.args` live in their own folder, `target/jpms-rest-client-with-cdi/`, and `run_tcks.py` reads the fixture ports from the file it is given.
 
 The lane differs from the others in what the TCK needs around the deployment:
 
@@ -246,7 +255,7 @@ The lane differs from the others in what the TCK needs around the deployment:
 - **API jar.** The MicroProfile REST Client API reaches the lane only as the Guiced Services wrapper `com.guicedee.services:microprofile-rest-client-api` (the named module `microprofile.rest.client.api`), the module `com.guicedee.rest.client` requires. The upstream jar is an automatic module in the same packages, so `rest-client/pom.xml` depends on the wrapper and excludes the upstream API from the TCK's own dependencies, and `prepare_jpms.py` stops when the upstream jar shows up on the module path or on the fixture classpath, or when the wrapper is missing.
 - **Diagnostics.** `tck.deployment.logs` keeps each deployment JVM's console output under `target/jpms-rest-client/deployment-logs`, because TestNG reports a Jetty or fixture failure only as a failed assertion.
 
-The plain lane has no CDI bridge, so the tests that inject a `@RestClient` or a `BeanManager` fail there by construction; the lane with the bridge (`--with-cdi` on both commands, with `core-profile-10-modulepath.json`) is the one that carries the whole selection. `com.guicedee:rest-client` binds `@RestClient` injection through Guice (`MicroProfileRestClientModule`) when no container supplies the clients; with the CDI module present, that module registers each `@RegisterRestClient` interface as a synthetic `@RestClient` bean with its scope, a creator, a disposer that closes the client and the CDI interceptors of the interface, and the Guice binding steps aside (`ClientInjectionProvider`). The skipped Reactive Streams invocations are the ones that `PublisherVerification` itself skips: optional multicast requirements, rules it marks "Not verified by this TCK", and two that need a failed publisher the MicroProfile TCK does not supply.
+The plain lane has no CDI bridge, so the tests that inject a `@RestClient` or a `BeanManager` fail there by construction; the lane with the bridge (`--with-cdi` on both commands, with `core-profile-10-modulepath.json` and `target/jpms-rest-client-with-cdi/jvm.args`) is the one that carries the whole selection. `com.guicedee:rest-client` binds `@RestClient` injection through Guice (`MicroProfileRestClientModule`) when no container supplies the clients; with the CDI module present, that module registers each `@RegisterRestClient` interface as a synthetic `@RestClient` bean with its scope, a creator, a disposer that closes the client and the CDI interceptors of the interface, and the Guice binding steps aside (`ClientInjectionProvider`). The skipped Reactive Streams invocations are the ones that `PublisherVerification` itself skips: optional multicast requirements, rules it marks "Not verified by this TCK", and two that need a failed publisher the MicroProfile TCK does not supply.
 
 #### REST Client scope dispositions
 

@@ -1,4 +1,5 @@
 import json
+import re
 import unittest
 from pathlib import Path
 
@@ -100,6 +101,58 @@ class RestClientApplicabilityTest(unittest.TestCase):
         self.assertEqual({entry['class'] for entry in self.suite()['applicability']}, everything - selected)
         self.assertIn('org.eclipse.microprofile.rest.client.tck.sse.ReactiveStreamsPublisherTckTest', selected)
         self.assertEqual(62, len(everything))
+
+
+class RestClientRecipeTest(unittest.TestCase):
+    """The README recipe is what an operator types, so it is checked the way the scripts read it."""
+
+    def commands(self):
+        text = (ROOT / 'README.md').read_text(encoding='utf-8')
+        section = text[text.index('### REST Client lane'):text.index('#### REST Client scope dispositions')]
+        block = section[section.index('```sh'):]
+        block = block[:block.index('```', 5)]
+        joined = re.sub(r'\\\r?\n\s*', ' ', block)
+        return [line.split() for line in joined.splitlines() if line.startswith('python scripts/')]
+
+    def lanes(self):
+        """Each lane as its prepare command and the run command that follows it."""
+        commands = self.commands()
+        self.assertEqual(['prepare_jpms.py', 'run_tcks.py', 'prepare_jpms.py', 'run_tcks.py'],
+                         [Path(command[1]).name for command in commands])
+        return [(commands[0], commands[1]), (commands[2], commands[3])]
+
+    @staticmethod
+    def option(command, name):
+        return command[command.index(name) + 1].strip('"')
+
+    def test_prepare_and_run_use_different_port_ranges(self):
+        for prepare, run in self.lanes():
+            fixtures = range(int(self.option(prepare, '--port-base')), int(self.option(prepare, '--port-base')) + 4)
+            classes = range(int(self.option(run, '--port-base')), int(self.option(run, '--port-base')) + 62)
+            self.assertFalse(set(fixtures) & set(classes), f'the fixture ports {fixtures} meet the class ports {classes}')
+
+    def test_the_cdi_lane_is_documented_with_its_flag_manifest_and_jvm_args(self):
+        cdi, plain = self.lanes()
+        for command in cdi:
+            self.assertIn('--with-cdi', command)
+        for command in plain:
+            self.assertNotIn('--with-cdi', command)
+        self.assertTrue(self.option(cdi[0], '--runtime-manifest').endswith('/core-profile-10-modulepath.json'))
+        self.assertTrue(self.option(plain[0], '--runtime-manifest').endswith('/plain-modulepath.json'))
+        # the file the run reads is the one the prepare step writes, in the folder the script names for the lane
+        for (prepare, run), with_cdi in ((cdi, True), (plain, False)):
+            folder = prepare_jpms.output_folder('rest-client', with_cdi)
+            self.assertEqual(str(folder.relative_to(ROOT)).replace('\\', '/') + '/jvm.args',
+                             self.option(run, '--jvm-args-file'))
+
+    def test_every_option_of_the_recipe_is_one_the_scripts_accept(self):
+        sources = {name: (Path(__file__).with_name(name)).read_text(encoding='utf-8')
+                   for name in ('prepare_jpms.py', 'run_tcks.py')}
+        for prepare, run in self.lanes():
+            for command in (prepare, run):
+                for argument in command:
+                    if argument.startswith('--'):
+                        self.assertIn(f"'{argument}'", sources[Path(command[1]).name], f'{argument} of {command[1]}')
 
 
 if __name__ == '__main__':
